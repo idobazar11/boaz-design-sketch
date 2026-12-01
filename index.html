@@ -1,0 +1,970 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>BO AZ DESIGN · פאזלים וסדנאות</title>
+<meta name="description" content="סטודיו לפאזלים תלת־ממדיים של המעצב התעשייתי בועז מתן. סדנאות, ימי הולדת, ימי גיבוש וחנות פאזלים בראש העין.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: סטודיו דיגיטלי־משחקי — חד, צבעוני, בטוח בעצמו
+IDEA: הפאזל המודפס בתלת־ממד — חלקים צבעוניים שמתחברים לקובייה אחת, כמו אנשים סביב שולחן
+PICTURE: וידאו תלת־ממד של קוביית פאזל שמתפרקת ומתחברת, ותמונות אמיתיות מהסדנאות
+COLOUR and TYPE: גרפיט עמוק, לבן גלריה, כתום הדפסה, סגול ומנטה מצבעי המוצרים · Rubik + Plex Mono למפרטים
+LAYOUT: אתר מלא בניתוב עמודים: בית, חנות, סדנאות, אודות, צור קשר, הזמנה · בוט וואטסאפ בכל מקום
+*/
+:root{
+  --bg:#0b0b0e;--bg2:#141419;--bg3:#1c1c23;--line:#26262e;
+  --paper:#f4f3f0;--white:#fff;--ink:#121216;--mute:#6c6c75;--mute-d:#9b9ba6;
+  --orange:#ff6a2b;--orange-d:#ea5416;--violet:#9a63f2;--mint:#8fd6b4;--red:#e8392d;
+  --wa:#25d366;--wa-d:#0f8a78;
+  --f:"Rubik",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,monospace;
+  --ease:cubic-bezier(.2,.75,.1,1);
+  --r:22px;
+  color-scheme:dark;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:90px}
+body{margin:0;background:var(--bg);color:#f3f3f5;font:17px/1.6 var(--f);overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}img,svg,video{display:block;max-width:100%}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--orange);outline-offset:3px;border-radius:8px}
+.wrap{max-width:1280px;margin-inline:auto;padding-inline:max(5vw,18px)}
+.band{padding-block:clamp(72px,9vw,140px)}
+.light{background:var(--paper);color:var(--ink);color-scheme:light}
+.white{background:#fff;color:var(--ink);color-scheme:light}
+h1,h2,h3{margin:0;font-weight:800;letter-spacing:-.035em;line-height:.98;text-wrap:balance}
+.h1{font-size:clamp(52px,7.4vw,124px)}
+.h2{font-size:clamp(40px,5.2vw,84px)}
+.h3{font-size:clamp(26px,2.4vw,36px);letter-spacing:-.02em;line-height:1.1}
+.lead{font-size:clamp(18px,1.5vw,21px);line-height:1.6;color:#c4c4cc;max-width:58ch}
+.light .lead,.white .lead{color:#4a4a52}
+.tag{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:500;padding:7px 14px;border-radius:999px;background:rgba(255,255,255,.08);color:#e9e9ee;backdrop-filter:blur(10px)}
+.light .tag,.white .tag{background:#e9e7e2;color:#3a3a42}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 4px rgba(143,214,180,.2)}
+.dot.off{background:#f2b04a;box-shadow:0 0 0 4px rgba(242,176,74,.2)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;border:0;font-weight:600;font-size:16px;text-decoration:none;transition:transform .35s var(--ease),background .25s,box-shadow .35s,color .25s;white-space:nowrap}
+.btn:hover{transform:translateY(-2px)}
+.btn svg{width:20px;height:20px;flex:none}
+.b-or{background:var(--orange);color:#fff;box-shadow:0 14px 34px -14px rgba(255,106,43,.9)}
+.b-or:hover{background:var(--orange-d)}
+.b-wh{background:#fff;color:var(--ink)}
+.b-dk{background:var(--ink);color:#fff}
+.b-gh{background:transparent;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}
+.b-wa{background:var(--wa);color:#05361f}
+.mono{font-family:var(--mono);font-size:13px;letter-spacing:.01em}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* NAV */
+.nav{position:fixed;inset:0 0 auto;z-index:50;transition:background .35s,box-shadow .35s}
+.nav.solid{background:rgba(11,11,14,.78);backdrop-filter:blur(18px) saturate(1.4);box-shadow:0 1px 0 var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:22px;height:76px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;letter-spacing:.16em;font-size:14.5px;direction:ltr;white-space:nowrap}
+.logo i{display:grid;grid-template-columns:repeat(2,9px);gap:2px}
+.logo i b{width:9px;height:9px;border-radius:2px}
+.links{display:flex;gap:4px;list-style:none;margin:0 auto 0 0;padding:4px;border-radius:999px;background:rgba(255,255,255,.06)}
+.links a{display:block;padding:9px 16px;border-radius:999px;text-decoration:none;font-size:15px;color:#cfcfd6;transition:background .25s,color .25s}
+.links a:hover{color:#fff}
+.links a.on{background:#fff;color:var(--ink);font-weight:500}
+.icon-btn{position:relative;width:46px;height:46px;border-radius:50%;border:0;background:rgba(255,255,255,.08);display:grid;place-items:center;flex:none}
+.icon-btn svg{width:21px;height:21px}
+.icon-btn .count{position:absolute;top:-2px;inset-inline-end:-2px;min-width:20px;height:20px;padding:0 5px;border-radius:999px;background:var(--orange);color:#fff;font-size:12px;font-weight:600;display:grid;place-items:center;transform:scale(0);transition:transform .3s var(--ease)}
+.icon-btn .count.has{transform:scale(1)}
+.nav .btn{min-height:46px;padding:0 20px;font-size:15px}
+.burger{display:none}
+@media(max-width:1020px){.links{display:none}.burger{display:grid}.nav .btn{display:none}.nav .wrap{gap:10px}.logo{margin-inline-end:auto}}
+.menu{position:fixed;inset:0;z-index:49;background:rgba(11,11,14,.97);backdrop-filter:blur(20px);padding:110px max(6vw,22px) 40px;display:flex;flex-direction:column;gap:6px;opacity:0;visibility:hidden;transition:opacity .35s,visibility 0s .35s}
+.menu.open{opacity:1;visibility:visible;transition:opacity .35s}
+.menu a{font-size:40px;font-weight:700;letter-spacing:-.03em;text-decoration:none;padding:6px 0;border-bottom:1px solid var(--line)}
+.menu .btn{margin-top:24px;align-self:flex-start}
+
+/* ROUTER */
+.page{display:none}
+.page.on{display:block;animation:pgIn .6s var(--ease)}
+@keyframes pgIn{from{opacity:0;transform:translateY(14px)}}
+
+/* HERO */
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden;isolation:isolate}
+.hero video,.hero .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,transparent 30%,rgba(11,11,14,.55) 70%),linear-gradient(0deg,var(--bg) 0,transparent 32%)}
+.hero .wrap{width:100%;padding-bottom:clamp(40px,7vh,90px)}
+.hero-copy{max-width:680px;display:grid;gap:24px;justify-items:start}
+.hero h1 .accent{background:linear-gradient(90deg,var(--orange),#ff9d5c 40%,var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .lead{margin:0}
+.cmd{display:flex;align-items:center;gap:6px;padding:7px;border-radius:999px;background:rgba(24,24,30,.72);backdrop-filter:blur(16px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1),0 30px 60px -30px #000;width:min(100%,640px)}
+.cmd label{flex:1;display:flex;flex-direction:column;padding:4px 18px;border-inline-start:1px solid rgba(255,255,255,.1);cursor:pointer}
+.cmd label:first-child{border:0}
+.cmd small{font-size:12px;color:var(--mute-d)}
+.cmd select{appearance:none;background:none;border:0;padding:0;font-size:16px;font-weight:500;cursor:pointer;outline:none;width:100%}
+.cmd select option{color:#111}
+.cmd .btn{min-height:54px}
+.stats{display:flex;gap:28px;flex-wrap:wrap;color:var(--mute-d);font-size:14px}
+.stats b{display:block;color:#fff;font-size:22px;font-weight:700;letter-spacing:-.02em}
+@media(max-width:760px){
+  .hero{align-items:flex-end}
+  .hero::after{background:linear-gradient(0deg,var(--bg) 8%,rgba(11,11,14,.75) 45%,transparent 70%)}
+  .cmd{flex-wrap:wrap;border-radius:24px}
+  .cmd label{flex:1 1 40%;border:0}
+  .cmd .btn{flex:1 1 100%}
+  .stats{display:none}
+}
+
+/* MARQUEE */
+.marquee{overflow:hidden;border-block:1px solid var(--line);padding:18px 0;background:var(--bg)}
+.track{display:flex;gap:44px;width:max-content;animation:mq 38s linear infinite;font-size:clamp(20px,2vw,28px);font-weight:700;letter-spacing:-.02em;white-space:nowrap}
+.track span{display:flex;align-items:center;gap:44px}
+.track span::after{content:"";width:14px;height:14px;border-radius:4px;background:var(--c,var(--orange))}
+@keyframes mq{to{transform:translateX(50%)}}
+
+/* SPLIT INTRO */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(36px,6vw,96px);align-items:center}
+.photo{border-radius:var(--r);overflow:hidden;position:relative}
+.photo img{width:100%;height:100%;object-fit:cover}
+.photo .chip{position:absolute;bottom:16px;inset-inline-start:16px}
+.split .lead{margin:22px 0 30px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:34px 0}
+.facts div{border-top:1px solid #d8d6d0;padding-top:14px}
+.facts b{display:block;font-size:clamp(28px,3vw,42px);font-weight:800;letter-spacing:-.03em;line-height:1}
+.facts span{font-size:14px;color:var(--mute)}
+@media(max-width:900px){.split{grid-template-columns:1fr}}
+
+/* EXPERIENCE PANELS */
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:clamp(34px,4vw,60px)}
+.sec-head p{max-width:42ch;margin:0;color:var(--mute-d)}
+.light .sec-head p,.white .sec-head p{color:var(--mute)}
+.panels{display:flex;gap:12px;height:clamp(460px,62vh,620px)}
+.panel{position:relative;flex:1;border-radius:var(--r);overflow:hidden;transition:flex .8s var(--ease);cursor:pointer;isolation:isolate;border:0;padding:0;text-align:start;background:var(--bg3);color:#fff}
+.panel img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform 1.2s var(--ease)}
+.panel::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(0,0,0,.82),rgba(0,0,0,.05) 60%)}
+.panel .in{position:absolute;inset:auto 0 0;padding:26px;display:grid;gap:10px}
+.panel h3{font-size:clamp(24px,2.2vw,34px)}
+.panel p{margin:0;font-size:15.5px;color:#d9d9df;max-width:38ch;opacity:0;max-height:0;transition:opacity .5s,max-height .6s var(--ease)}
+.panel .go{display:inline-flex;align-items:center;gap:8px;font-size:15px;font-weight:600;color:var(--orange);opacity:0;transition:opacity .5s}
+.panel .num{position:absolute;top:22px;inset-inline-start:22px;width:12px;height:12px;border-radius:3px;background:var(--c)}
+.panel.on{flex:2.6}
+.panel.on p{opacity:1;max-height:120px}.panel.on .go{opacity:1}
+.panel.on img{transform:scale(1.04)}
+@media(max-width:860px){.panels{flex-direction:column;height:auto}.panel{min-height:300px;flex:none}.panel p,.panel .go{opacity:1;max-height:none}}
+
+/* PRODUCTS */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:clamp(14px,1.6vw,22px)}
+.card{display:flex;flex-direction:column;gap:12px;text-decoration:none;cursor:pointer;border:0;background:none;padding:0;text-align:start;color:inherit}
+.card .im{position:relative;aspect-ratio:1;border-radius:20px;background:#fff;overflow:hidden}
+.card .im img{width:100%;height:100%;object-fit:contain;padding:6%;transition:transform .7s var(--ease)}
+.card:hover .im img{transform:scale(1.06) rotate(-1deg)}
+.card .badge{position:absolute;top:12px;inset-inline-start:12px;font-size:12.5px;font-weight:600;padding:5px 10px;border-radius:999px;background:var(--ink);color:#fff}
+.card .badge.sale{background:var(--orange)}
+.card .badge.oos{background:#e4e2dd;color:#5b5b63}
+.card .add{position:absolute;bottom:12px;inset-inline-end:12px;width:44px;height:44px;border-radius:50%;border:0;background:var(--ink);color:#fff;display:grid;place-items:center;opacity:0;transform:translateY(8px);transition:.4s var(--ease)}
+.card:hover .add,.card:focus-within .add{opacity:1;transform:none}
+.card .add svg{width:18px;height:18px}
+.card h3{font-size:16.5px;font-weight:600;letter-spacing:-.01em;line-height:1.3}
+.card .meta{display:flex;justify-content:space-between;gap:8px;align-items:baseline;font-size:15px}
+.price{font-weight:600;white-space:nowrap}
+.price s{color:var(--mute);font-weight:400;margin-inline-start:6px;font-size:.9em}
+.card.dim .im img{opacity:.55;filter:grayscale(.4)}
+@media(hover:none){.card .add{opacity:1;transform:none}}
+@media(max-width:600px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 12px}.card h3{font-size:15px}.card .meta{flex-direction:column;gap:2px}.card .im{border-radius:16px}.card .add{width:38px;height:38px;bottom:8px;inset-inline-end:8px}}
+.rail{display:grid;grid-auto-flow:column;grid-auto-columns:min(70vw,280px);gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.rail>*{scroll-snap-align:start}
+.arrows{display:flex;gap:10px}
+.arrows button{width:50px;height:50px;border-radius:50%;border:0;background:var(--ink);color:#fff;display:grid;place-items:center}
+.arrows svg{width:18px;height:18px}
+
+/* SHOP PAGE */
+.phead{padding:150px 0 50px}
+.phead .lead{margin-top:20px}
+.crumbs{font-size:14px;color:var(--mute);margin-bottom:18px}
+.crumbs a{text-decoration:none}
+.toolbar{position:sticky;top:76px;z-index:10;background:rgba(244,243,240,.88);backdrop-filter:blur(14px);padding:14px 0;margin-bottom:28px;border-bottom:1px solid #e2e0da}
+.toolbar .wrap{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.chips{display:flex;gap:8px;flex-wrap:wrap;overflow-x:auto}
+.fchip{border:0;min-height:42px;padding:0 18px;border-radius:999px;background:#e8e6e1;color:#2a2a30;font-size:15px;font-weight:500;white-space:nowrap;transition:background .25s,color .25s}
+.fchip.on{background:var(--ink);color:#fff}
+.fchip small{opacity:.55;margin-inline-start:4px}
+.tb-end{margin-inline-start:auto;display:flex;gap:12px;align-items:center}
+.switch{display:flex;align-items:center;gap:8px;font-size:15px;cursor:pointer;white-space:nowrap}
+.switch input{appearance:none;width:42px;height:24px;border-radius:999px;background:#cfcdc6;position:relative;cursor:pointer;transition:background .25s;margin:0}
+.switch input::after{content:"";position:absolute;top:3px;inset-inline-start:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:transform .3s var(--ease)}
+.switch input:checked{background:var(--ink)}
+.switch input:checked::after{transform:translateX(-18px)}
+.sel{min-height:42px;border-radius:999px;border:0;background:#e8e6e1;padding:0 16px;font-size:15px;color:#2a2a30}
+.empty{padding:60px 0;text-align:center;color:var(--mute)}
+@media(max-width:700px){.tb-end{margin:0;width:100%;justify-content:space-between}}
+
+/* DRAWERS */
+.scrim{position:fixed;inset:0;z-index:80;background:rgba(5,5,8,.55);backdrop-filter:blur(4px);opacity:0;visibility:hidden;transition:opacity .35s,visibility 0s .35s}
+.scrim.open{opacity:1;visibility:visible;transition:opacity .35s}
+.drawer{position:fixed;top:0;bottom:0;inset-inline-start:0;z-index:90;width:min(560px,100%);background:#fff;color:var(--ink);color-scheme:light;transform:translateX(105%);transition:transform .55s var(--ease);display:flex;flex-direction:column;box-shadow:30px 0 80px -20px rgba(0,0,0,.4)}
+.drawer.open{transform:none}
+.dr-top{display:flex;align-items:center;justify-content:space-between;padding:18px 22px;border-bottom:1px solid #eee}
+.dr-top b{font-size:18px}
+.x{width:44px;height:44px;border-radius:50%;border:0;background:#f1f0ed;display:grid;place-items:center}
+.x svg{width:18px;height:18px}
+.dr-body{flex:1;overflow-y:auto;padding:22px}
+.pd-img{aspect-ratio:1;border-radius:20px;background:#f6f5f2;overflow:hidden;margin-bottom:22px}
+.pd-img img{width:100%;height:100%;object-fit:contain;padding:5%}
+.pd h2{font-size:32px;letter-spacing:-.03em;margin:8px 0 10px}
+.pd .price{font-size:24px}
+.pd .specs{margin:20px 0;display:grid;gap:0;border-top:1px solid #eee}
+.pd .specs div{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid #eee;font-size:15px}
+.pd .specs span:first-child{color:var(--mute)}
+.qty{display:inline-flex;align-items:center;border-radius:999px;background:#f1f0ed;height:52px}
+.qty button{width:46px;height:52px;border:0;background:none;font-size:22px}
+.qty output{min-width:28px;text-align:center;font-weight:600}
+.pd-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+.pd-actions .btn{flex:1}
+.note{font-size:14px;color:var(--mute);margin-top:14px}
+.ci{display:grid;grid-template-columns:76px 1fr auto;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid #eee}
+.ci img{width:76px;height:76px;object-fit:contain;background:#f6f5f2;border-radius:14px;padding:6px}
+.ci b{font-weight:600;font-size:15.5px;display:block;line-height:1.3}
+.ci .qty{height:38px;margin-top:6px}.ci .qty button{width:34px;height:38px;font-size:18px}
+.ci .rm{border:0;background:none;color:var(--mute);font-size:13px;text-decoration:underline}
+.dr-foot{padding:20px 22px;border-top:1px solid #eee;display:grid;gap:12px}
+.total{display:flex;justify-content:space-between;font-size:18px;font-weight:600}
+.field{display:grid;gap:6px;font-size:14px;color:#55555d}
+.field input,.field textarea,.field select{min-height:50px;border-radius:14px;border:1.5px solid #e3e1dc;background:#fff;padding:0 14px;font-size:16px;color:var(--ink)}
+.field textarea{padding:12px 14px;min-height:120px;resize:vertical}
+.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--ink);outline:none}
+.seg{display:flex;gap:6px;background:#f1f0ed;border-radius:999px;padding:4px}
+.seg label{flex:1;text-align:center;cursor:pointer}
+.seg input{position:absolute;opacity:0}
+.seg span{display:block;padding:10px 8px;border-radius:999px;font-size:14.5px;transition:background .2s}
+.seg input:checked+span{background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.08);font-weight:600}
+.seg input:focus-visible+span{outline:2px solid var(--orange)}
+
+/* WORKSHOPS / GENERIC PAGE HEAD */
+.phead-img{position:relative;min-height:78svh;display:flex;align-items:flex-end;isolation:isolate;overflow:hidden}
+.phead-img>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.phead-img::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,var(--bg) 2%,rgba(11,11,14,.55) 50%,rgba(11,11,14,.35))}
+.phead-img .wrap{width:100%;padding-block:150px 60px}
+.phead-img .lead{margin-top:22px}
+.fmt{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,5vw,80px);align-items:center;padding-block:clamp(40px,5vw,70px);border-top:1px solid var(--line)}
+.fmt:nth-child(even) .photo{order:2}
+.fmt .photo{aspect-ratio:4/3}
+.fmt ul{list-style:none;padding:0;margin:22px 0 28px;display:grid;gap:10px}
+.fmt li{display:flex;gap:12px;color:#cfcfd6}
+.fmt li::before{content:"";flex:none;width:10px;height:10px;margin-top:9px;border-radius:3px;background:var(--c,var(--orange))}
+.fmt .lead{margin-top:16px}
+@media(max-width:860px){.fmt{grid-template-columns:1fr}.fmt:nth-child(even) .photo{order:0}}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,3vw,40px);margin-top:50px}
+.step{padding:28px;border-radius:var(--r);background:#fff}
+.step i{display:grid;place-items:center;width:52px;height:52px;border-radius:16px;background:var(--c);color:#fff;font-style:normal;margin-bottom:22px}
+.step i svg{width:24px;height:24px}
+.step h3{font-size:24px;margin-bottom:10px}
+.step p{margin:0;color:#4a4a52}
+@media(max-width:860px){.steps{grid-template-columns:1fr}}
+.gallery{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:260px 260px;gap:12px}
+.gallery .photo:first-child{grid-row:span 2}
+@media(max-width:760px){.gallery{grid-template-columns:1fr 1fr;grid-template-rows:auto}.gallery .photo{aspect-ratio:1}.gallery .photo:first-child{grid-column:span 2;grid-row:auto;aspect-ratio:4/3}}
+
+/* FAQ */
+.faq{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(30px,6vw,90px)}
+.faq details{border-bottom:1px solid var(--line);padding:22px 0}
+.light .faq details{border-color:#dcdad4}
+.faq summary{cursor:pointer;list-style:none;font-size:19px;font-weight:600;display:flex;justify-content:space-between;gap:20px;align-items:center}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";flex:none;width:30px;height:30px;border-radius:50%;background:var(--orange) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' stroke='%23fff' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M12 6v12M6 12h12'/%3E%3C/svg%3E") center/16px no-repeat;transition:transform .35s var(--ease)}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{margin:12px 0 0;color:var(--mute-d);max-width:60ch}
+.light .faq details p{color:#55555d}
+@media(max-width:860px){.faq{grid-template-columns:1fr}}
+
+/* ABOUT */
+.quote{font-size:clamp(28px,3.4vw,52px);font-weight:700;letter-spacing:-.03em;line-height:1.15;max-width:22ch;margin:0}
+.quote em{font-style:normal;color:var(--orange)}
+.vals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:50px}
+.val{padding:30px;border-radius:var(--r);background:var(--bg2);position:relative;overflow:hidden}
+.val b{display:block;font-size:30px;letter-spacing:-.03em;margin-bottom:8px}
+.val p{margin:0;color:var(--mute-d)}
+.val::before{content:"";position:absolute;top:-30px;inset-inline-end:-30px;width:110px;height:110px;border-radius:28px;background:var(--c);opacity:.9;transform:rotate(18deg)}
+@media(max-width:860px){.vals{grid-template-columns:1fr}}
+.mosaic{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+.mosaic button{aspect-ratio:1;border:0;padding:0;border-radius:16px;background:#fff;overflow:hidden}
+.mosaic img{width:100%;height:100%;object-fit:contain;padding:8%;transition:transform .6s var(--ease)}
+.mosaic button:hover img{transform:scale(1.08)}
+@media(max-width:760px){.mosaic{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* CONTACT */
+.cgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(30px,5vw,70px)}
+.crow{display:flex;align-items:center;gap:18px;padding:22px 0;border-bottom:1px solid var(--line);text-decoration:none}
+.crow i{width:56px;height:56px;border-radius:18px;display:grid;place-items:center;background:var(--bg3);flex:none;font-style:normal}
+.crow i svg{width:24px;height:24px}
+.crow small{display:block;color:var(--mute-d);font-size:14px}
+.crow b{font-size:clamp(19px,1.8vw,24px);font-weight:600;letter-spacing:-.01em}
+.crow .arr{margin-inline-start:auto;opacity:.5;transition:transform .3s var(--ease),opacity .3s}
+.crow:hover .arr{opacity:1;transform:translateX(-6px)}
+.form{padding:clamp(24px,3vw,40px);border-radius:28px;background:#fff;color:var(--ink);color-scheme:light;display:grid;gap:16px;align-content:start}
+.form h2{font-size:32px}
+.ok{display:none;padding:16px;border-radius:16px;background:#eafaf1;color:#0c5a3a;font-size:15px}
+.ok.show{display:block}
+.hours{width:100%;border-collapse:collapse;font-size:16px;margin-top:10px}
+.hours td{padding:12px 0;border-bottom:1px solid var(--line)}
+.hours td:last-child{text-align:left;direction:ltr;white-space:nowrap;font-variant-numeric:tabular-nums}
+.hours tr.today td{color:#fff;font-weight:600}
+.hours tr.today td:first-child::after{content:" · היום";color:var(--orange);font-weight:500}
+.light .hours td{border-color:#dcdad4}.light .hours tr.today td{color:var(--ink)}
+@media(max-width:900px){.cgrid{grid-template-columns:1fr}}
+
+/* BOOK PAGE */
+.book{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(30px,5vw,70px);align-items:start;padding-top:140px}
+.book .side{position:sticky;top:110px;display:grid;gap:22px}
+.inc{display:grid;gap:12px;margin:6px 0}
+.inc div{display:flex;gap:14px;align-items:flex-start;padding:16px;border-radius:18px;background:var(--bg2)}
+.inc i{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:var(--c);flex:none;font-style:normal}
+.inc i svg{width:20px;height:20px;color:#fff}
+.inc b{display:block;font-weight:600}
+.inc span{font-size:15px;color:var(--mute-d)}
+#chatSlot{height:min(720px,calc(100svh - 150px));border-radius:28px;overflow:hidden;box-shadow:0 0 0 1px var(--line),0 40px 90px -40px #000}
+@media(max-width:900px){.book{grid-template-columns:1fr}.book .side{position:static}#chatSlot{height:640px}}
+
+/* BOT SHOWCASE */
+.botsec{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,400px);gap:clamp(40px,7vw,120px);align-items:center}
+.ticks{list-style:none;padding:0;margin:26px 0 34px;display:grid;gap:14px}
+.ticks li{display:flex;gap:14px;align-items:flex-start}
+.ticks li::before{content:"";flex:none;width:24px;height:24px;margin-top:2px;border-radius:8px;background:var(--wa) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l4 4 10-10'/%3E%3C/svg%3E") center/14px no-repeat}
+.phone{width:100%;max-width:370px;margin-inline:auto;aspect-ratio:9/18.5;border-radius:48px;background:#050506;padding:11px;box-shadow:0 0 0 1.5px #2b2b33,0 60px 120px -40px #000,0 0 140px -40px rgba(37,211,102,.35)}
+.phone .screen{height:100%;border-radius:38px;overflow:hidden;display:flex;flex-direction:column}
+@media(max-width:900px){.botsec{grid-template-columns:1fr}.phone{max-width:320px}}
+
+/* CHAT */
+.chat{display:flex;flex-direction:column;height:100%;background:#efe7de;color:#111}
+.ch-top{display:flex;align-items:center;gap:12px;padding:14px 16px;background:var(--wa-d);color:#fff}
+.ch-top .av{width:42px;height:42px;border-radius:50%;background:#fff;display:grid;place-items:center;flex:none}
+.ch-top b{display:block;font-size:16px;font-weight:600;line-height:1.2}
+.ch-top small{font-size:12.5px;opacity:.85}
+.ch-top .x{margin-inline-start:auto;background:rgba(255,255,255,.15);color:#fff}
+.ch-body{flex:1;overflow-y:auto;padding:16px 12px;display:flex;flex-direction:column;gap:8px;background:#efe7de radial-gradient(#e2d8cc 1px,transparent 1px) 0 0/16px 16px;scroll-behavior:smooth}
+.msg{max-width:84%;padding:8px 12px 6px;border-radius:12px;font-size:15px;line-height:1.45;box-shadow:0 1px 1px rgba(0,0,0,.08);animation:pop .35s var(--ease) both;white-space:pre-line}
+.msg time{display:block;font-size:11px;color:#7b8288;text-align:end;margin-top:2px}
+.msg.bot{background:#fff;align-self:flex-start;border-start-start-radius:3px}
+.msg.me{background:#d9fdd3;align-self:flex-end;border-start-end-radius:3px}
+.msg.sum{border-inline-start:4px solid var(--orange)}
+.typing{align-self:flex-start;background:#fff;border-radius:12px;padding:12px 14px;display:flex;gap:4px}
+.typing i{width:7px;height:7px;border-radius:50%;background:#9aa0a6;animation:bl 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes bl{0%,100%{opacity:.3}50%{opacity:1;transform:translateY(-3px)}}
+@keyframes pop{from{opacity:0;transform:translateY(8px) scale(.97)}}
+.qr{display:flex;flex-wrap:wrap;gap:8px;padding:10px 12px;background:#f7f3ee;border-top:1px solid #e2dbd2}
+.qr:empty{display:none}
+.qbtn{border:0;min-height:40px;padding:0 15px;border-radius:999px;background:#fff;color:var(--wa-d);font-size:14.5px;font-weight:500;box-shadow:inset 0 0 0 1.5px #cfe9de;transition:background .2s;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+.qbtn:hover{background:#e9f8f1}
+.qbtn[disabled]{color:#a4a8ac;box-shadow:inset 0 0 0 1.5px #e4e1dc;text-decoration:line-through;cursor:not-allowed;background:#f4f1ec}
+.qbtn.wa{background:var(--wa);color:#04361e;box-shadow:none;font-weight:600}
+.qbtn.alt{color:#555;box-shadow:inset 0 0 0 1.5px #ddd}
+.ch-in{display:flex;gap:8px;padding:10px 12px;background:#f7f3ee}
+.ch-in[hidden]{display:none}
+.ch-in input{flex:1;min-height:46px;border:0;border-radius:999px;padding:0 16px;font-size:16px;background:#fff;color:#111}
+.ch-in button{width:46px;height:46px;border-radius:50%;border:0;background:var(--wa-d);color:#fff;display:grid;place-items:center}
+.ch-in button svg{width:18px;height:18px;transform:scaleX(-1)}
+.fab{position:fixed;bottom:22px;inset-inline-end:22px;z-index:70;width:62px;height:62px;border-radius:50%;border:0;background:var(--wa);color:#fff;display:grid;place-items:center;box-shadow:0 14px 34px -10px rgba(37,211,102,.7);transition:transform .35s var(--ease)}
+.fab:hover{transform:scale(1.06)}
+.fab svg{width:32px;height:32px}
+.fab::after{content:"";position:absolute;inset:0;border-radius:50%;animation:ring 2.6s infinite}
+.fab-tip{position:fixed;bottom:36px;inset-inline-end:96px;z-index:70;background:#fff;color:#111;font-size:14px;padding:9px 14px;border-radius:12px;box-shadow:0 10px 30px -10px rgba(0,0,0,.4);opacity:0;transform:translateX(-8px);transition:.5s var(--ease);pointer-events:none}
+.fab-tip.show{opacity:1;transform:none}
+
+@keyframes ring{0%{box-shadow:0 0 0 0 rgba(37,211,102,.55)}70%,100%{box-shadow:0 0 0 16px rgba(37,211,102,0)}}
+.widget{position:fixed;bottom:96px;inset-inline-end:22px;z-index:75;width:min(390px,calc(100vw - 28px));height:min(620px,calc(100svh - 120px));border-radius:24px;overflow:hidden;box-shadow:0 40px 90px -20px rgba(0,0,0,.7);transform:translateY(16px) scale(.94);transform-origin:bottom left;opacity:0;visibility:hidden;transition:transform .45s var(--ease),opacity .3s,visibility 0s .45s}
+.widget.open{transform:none;opacity:1;visibility:visible;transition:transform .45s var(--ease),opacity .3s}
+body.booking .fab,body.booking .fab-tip{display:none}
+@media(max-width:560px){.widget{inset:0;width:100%;height:100%;border-radius:0;bottom:0}.fab-tip{display:none}}
+
+/* VISIT + CLOSER + FOOTER */
+.visit{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(36px,6vw,90px);align-items:end}
+.where{margin:28px 0 32px;border-top:1px solid #dcdad4}
+.where div{display:grid;grid-template-columns:140px 1fr;gap:16px;padding:15px 0;border-bottom:1px solid #dcdad4;align-items:baseline}
+.where dt{color:var(--mute);font-size:15px}
+.where dd{margin:0;font-size:clamp(17px,1.5vw,20px);font-weight:500;letter-spacing:-.01em}
+@media(max-width:520px){.where div{grid-template-columns:1fr;gap:2px}}
+.visit .sub{font-size:19px;margin:22px 0 28px;color:#4a4a52}
+.btns{display:flex;gap:10px;flex-wrap:wrap}
+@media(max-width:860px){.visit{grid-template-columns:1fr}}
+.closer{position:relative;overflow:hidden;text-align:center;background:linear-gradient(180deg,#fbf1ea,#f6e4d8);color:var(--ink);isolation:isolate;color-scheme:light}
+.closer .h1{max-width:14ch;margin-inline:auto}
+.closer p{font-size:20px;margin:20px auto 34px;max-width:40ch}
+.closer .cube{position:absolute;width:180px;height:180px;border-radius:40px;z-index:-1;opacity:.28}
+footer{padding:70px 0 40px;font-size:15px;color:var(--mute-d);background:var(--bg)}
+.foot{display:grid;grid-template-columns:1.4fr repeat(3,minmax(0,1fr));gap:30px}
+footer h4{color:#fff;font-size:15px;font-weight:600;margin:0 0 14px}
+footer a{text-decoration:none}footer a:hover{color:#fff}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.legal{margin-top:54px;padding-top:24px;border-top:1px solid var(--line);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:13px}
+@media(max-width:760px){.foot{grid-template-columns:1fr 1fr}.foot>div:first-child{grid-column:1/-1}}
+
+.toast{position:fixed;bottom:100px;left:50%;z-index:95;transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:12px 20px;border-radius:999px;font-size:15px;opacity:0;transition:.4s var(--ease);pointer-events:none;box-shadow:0 20px 40px -10px rgba(0,0,0,.5);white-space:nowrap}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+.rv{opacity:0;transform:translateY(30px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .rv{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="logo" href="#home" aria-label="BO AZ DESIGN, דף הבית"><i aria-hidden="true"><b style="background:var(--orange)"></b><b style="background:var(--violet)"></b><b style="background:var(--mint)"></b><b style="background:#fff"></b></i>BO AZ DESIGN</a>
+    <ul class="links" id="links">
+      <li><a href="#home">בית</a></li>
+      <li><a href="#shop">חנות</a></li>
+      <li><a href="#workshops">סדנאות</a></li>
+      <li><a href="#about">אודות</a></li>
+      <li><a href="#contact">צור קשר</a></li>
+    </ul>
+    <button class="icon-btn" id="cartBtn" aria-label="סל הקניות"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/></svg><span class="count" id="cartCount">0</span></button>
+    <a class="btn b-or" href="#book">הזמנת סדנה</a>
+    <button class="icon-btn burger" id="burger" aria-label="תפריט" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 8h16M4 16h16"/></svg></button>
+  </div>
+</header>
+<nav class="menu" id="menu" aria-label="תפריט נייד">
+  <a href="#home">בית</a><a href="#shop">חנות</a><a href="#workshops">סדנאות</a><a href="#about">אודות</a><a href="#contact">צור קשר</a>
+  <a class="btn b-or" href="#book">הזמנת סדנה</a>
+</nav>
+
+<main>
+<!-- ============ HOME ============ -->
+<section class="page" id="pg-home" data-title="BO AZ DESIGN · פאזלים וסדנאות">
+  <div class="hero">
+    <img class="poster" id="heroPoster" src="img/hero-poster.webp" alt="">
+    <video id="heroVid" muted loop playsinline autoplay preload="auto" aria-hidden="true"></video>
+    <div class="wrap">
+      <div class="hero-copy">
+        <span class="tag"><span class="dot" id="liveDot"></span><span id="liveTxt">סטודיו בראש העין</span></span>
+        <h1 class="h1">פאזלים <span class="accent">שמחברים</span> אנשים.</h1>
+        <p class="lead">פאזלים תלת־ממדיים מקוריים של המעצב התעשייתי בועז מתן. סדנאות לימי הולדת, ימי גיבוש ומשפחה מורחבת, וחנות לקחת הביתה.</p>
+        <form class="cmd" id="cmd" aria-label="בדיקת זמינות מהירה">
+          <label><small>מה חוגגים?</small><select id="cmdType"><option value="birthday">יום הולדת</option><option value="team">יום גיבוש</option><option value="family">משפחה מורחבת</option><option value="workshop">סדנה פתוחה</option></select></label>
+          <label><small>כמה משתתפים?</small><select id="cmdSize"><option>עד 10</option><option selected>11 עד 20</option><option>21 עד 35</option><option>יותר מ־35</option></select></label>
+          <button class="btn b-or" type="submit">בדיקת זמינות<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M19 12H5m6-6-6 6 6 6"/></svg></button>
+        </form>
+        <div class="stats"><div><b dir="ltr">+30</b>דגמים מקוריים</div><div><b>3D</b>פאזלים מודפסים</div><div><b>7</b>ימים בשבוע, כולל מוצ״ש</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="marquee" aria-hidden="true"><div class="track" id="track"></div></div>
+
+  <section class="band light">
+    <div class="wrap split">
+      <div class="photo rv" style="aspect-ratio:3/2"><img src="img/hands.webp" alt="ידיים מרכיבות פאזל תלת־ממדי אדום־כחול על שולחן עץ" loading="lazy"><span class="tag chip">פאזל ״קוביה בקוביה״ בהרכבה</span></div>
+      <div class="rv">
+        <span class="tag">מהסטודיו של בועז מתן</span>
+        <h2 class="h2" style="margin-top:20px">משחק שמתוכנן כמו מוצר תעשייתי.</h2>
+        <p class="lead">בועז הוא מעצב תעשייתי עם ניסיון רב בתעשיית המתכת והמבלטנות. מתוך תשוקה לעיצוב וליצירה הוא פיתח סדרת פאזלים דו ותלת־ממדיים מקוריים, בהשראת רגעים, תנועות ומפגשים מהחיים.</p>
+        <div class="facts"><div><b>2D/3D</b><span>פאזלים מקוריים</span></div><div><b dir="ltr">+30</b><span>דגמים בחנות</span></div><div><b>4</b><span>סוגי סדנאות</span></div></div>
+        <a class="btn b-dk" href="#about">להכיר את בועז</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="sec-head rv"><div><span class="tag">מה עושים אצלנו</span><h2 class="h2" style="margin-top:20px">בוחרים חוויה.<br>הבוט מסדר את השאר.</h2></div><p>כל מפגש בנוי סביב פאזל שבועז תכנן. לוחצים על הפורמט שמתאים לכם ומקבלים תאריכים פנויים בוואטסאפ.</p></div>
+      <div class="panels rv" id="panels">
+        <button class="panel on" data-book="birthday" style="--c:var(--orange)"><img src="img/kids.webp" alt="ילדות מנסות פאזל ביצה בסדנה" loading="lazy"><span class="num"></span><span class="in"><h3>ימי הולדת</h3><p>החוגגים מרכיבים יחד פאזל תלת־ממדי. חגיגה שבונים בידיים, לא עוד מסיבה מול מסך.</p><span class="go">לבדוק תאריך ←</span></span></button>
+        <button class="panel" data-book="team" style="--c:var(--violet)"><img src="img/team.webp" alt="צוות עובדים בסדנת פאזלים סביב שולחנות" loading="lazy"><span class="num"></span><span class="in"><h3>ימי גיבוש ואירועי חברה</h3><p>משימת הרכבה קבוצתית שדורשת תקשורת, תכנון וחלוקת תפקידים. בלי מצגות.</p><span class="go">לבדוק תאריך ←</span></span></button>
+        <button class="panel" data-book="family" style="--c:var(--mint)"><img src="img/family.webp" alt="סבא, נכד ובני משפחה מרכיבים פאזלים" loading="lazy"><span class="num"></span><span class="in"><h3>משפחה מורחבת</h3><p>סבים, נכדים ודודים סביב שולחן אחד. כל גיל מוצא את החלק שלו.</p><span class="go">לבדוק תאריך ←</span></span></button>
+        <button class="panel" data-book="workshop" style="--c:var(--red)"><img src="img/kid.webp" alt="נער מרכיב פאזל עם חלקים כהים" loading="lazy"><span class="num"></span><span class="in"><h3>סדנאות פתוחות</h3><p>ערבי יצירה בסטודיו, לזוגות, לחברים ולמי שפשוט אוהב אתגר.</p><span class="go">לבדוק תאריך ←</span></span></button>
+      </div>
+    </div>
+  </section>
+
+  <section class="band light">
+    <div class="wrap">
+      <div class="sec-head rv"><div><span class="tag">החנות</span><h2 class="h2" style="margin-top:20px">מהסטודיו ישר הביתה.</h2></div><div class="arrows"><button id="rPrev" aria-label="הקודם"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button><button id="rNext" aria-label="הבא"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5m6-6-6 6 6 6"/></svg></button></div></div>
+      <div class="rail rv" id="rail" tabindex="0" aria-label="מוצרים נבחרים"></div>
+      <div style="margin-top:34px"><a class="btn b-dk" href="#shop">לכל המוצרים</a></div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap botsec">
+      <div class="rv">
+        <span class="tag"><span class="dot"></span>בוט הזמנות בוואטסאפ</span>
+        <h2 class="h2" style="margin-top:20px">ההזמנה מסתדרת לבד.</h2>
+        <p class="lead" style="margin-top:22px">לוחצים על וואטסאפ, והבוט של הסטודיו שואל מה חוגגים, כמה אתם, מציע רק מועדים פנויים ומעביר לבועז הזמנה מסודרת.</p>
+        <ul class="ticks"><li>זמינות לפי שעות הפעילות של הסטודיו</li><li>סיכום הזמנה מלא שנשלח ישירות לבועז</li><li>אישור ותזכורת אוטומטיים יום לפני המפגש</li></ul>
+        <a class="btn b-or" href="#book">לנסות עכשיו</a>
+      </div>
+      <div class="phone rv" aria-hidden="true"><div class="screen"><div class="chat"><div class="ch-top"><span class="av" data-logo></span><div><b>BO AZ DESIGN</b><small>עוזר הזמנות · מקוון</small></div></div><div class="ch-body" id="demo"></div></div></div></div>
+    </div>
+  </section>
+
+  <section class="band light">
+    <div class="wrap visit">
+      <div class="rv">
+        <span class="tag">הסטודיו</span>
+        <h2 class="h2" style="margin-top:20px">בואו לבקר בסטודיו.</h2>
+        <dl class="where"><div><dt>כתובת</dt><dd>היצירה 1, ראש העין</dd></div><div><dt>איך מגיעים</dt><dd>קומה 1, צמוד למאפיית המשפחה</dd></div><div><dt>איסוף מהחנות</dt><dd>מאותה כתובת</dd></div></dl>
+        <div class="btns"><a class="btn b-dk" href="https://waze.com/ul?q=%D7%94%D7%99%D7%A6%D7%99%D7%A8%D7%94%201%20%D7%A8%D7%90%D7%A9%20%D7%94%D7%A2%D7%99%D7%9F">ניווט ב־Waze</a><a class="btn b-gh" href="https://www.google.com/maps/search/?api=1&query=%D7%94%D7%99%D7%A6%D7%99%D7%A8%D7%94%201%20%D7%A8%D7%90%D7%A9%20%D7%94%D7%A2%D7%99%D7%9F">Google Maps</a></div>
+      </div>
+      <div class="rv"><span class="tag"><span class="dot" data-live-dot></span><span data-live>שעות פעילות</span></span><table class="hours" data-hours></table></div>
+    </div>
+  </section>
+</section>
+
+<!-- ============ SHOP ============ -->
+<section class="page light" id="pg-shop" data-title="חנות · BO AZ DESIGN">
+  <div class="wrap phead">
+    <div class="crumbs"><a href="#home">בית</a> / חנות</div>
+    <h1 class="h1">החנות.</h1>
+    <p class="lead">פאזלים תלת־ממדיים, מעמדים לנייד, מוצרי אופניים ויודאיקה. הכול בעיצוב של בועז ומודפס בתלת־ממד. איסוף עצמי מראש העין או משלוח.</p>
+  </div>
+  <div class="toolbar"><div class="wrap">
+    <div class="chips" id="cats" role="tablist" aria-label="קטגוריות"></div>
+    <div class="tb-end">
+      <label class="switch"><input type="checkbox" id="inStock">רק מה שבמלאי</label>
+      <select class="sel" id="sort" aria-label="מיון"><option value="rec">מומלצים</option><option value="low">מחיר: מהנמוך</option><option value="high">מחיר: מהגבוה</option><option value="sale">במבצע</option></select>
+    </div>
+  </div></div>
+  <div class="wrap" style="padding-bottom:120px"><div class="grid" id="grid"></div><p class="empty" id="empty" hidden>אין מוצרים שמתאימים לסינון.</p></div>
+</section>
+
+<!-- ============ WORKSHOPS ============ -->
+<section class="page" id="pg-workshops" data-title="סדנאות · BO AZ DESIGN">
+  <div class="phead-img">
+    <img src="img/room.webp" alt="חדר הסדנאות מלא משתתפים סביב שולחנות">
+    <div class="wrap"><div class="crumbs" style="color:#bbb"><a href="#home">בית</a> / סדנאות</div><h1 class="h1">סדנאות פאזלים<br>תלת־ממדיים.</h1><p class="lead">מפגש סביב שולחן אחד, פאזל שבועז תכנן, והרגע שבו החתיכה האחרונה נכנסת למקום. כל הפעילויות בהזמנה מראש.</p><div class="btns" style="margin-top:30px"><a class="btn b-or" href="#book">לבדוק תאריך פנוי</a><a class="btn b-gh" href="#contact">שאלה לבועז</a></div></div>
+  </div>
+  <div class="wrap band" style="padding-top:40px" id="formats"></div>
+  <section class="band light">
+    <div class="wrap">
+      <span class="tag">איך זה עובד</span>
+      <h2 class="h2" style="margin-top:20px">מהודעה בוואטסאפ לשולחן מלא.</h2>
+      <div class="steps">
+        <div class="step rv" style="--c:var(--wa-d)"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12a9 9 0 0 1-13.4 7.8L3 21l1.3-4.4A9 9 0 1 1 21 12z"/></svg></i><h3>קובעים</h3><p>הבוט שואל כמה שאלות קצרות, מראה מועדים פנויים ושומר לכם מקום.</p></div>
+        <div class="step rv" style="--c:var(--violet)"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 21s-7-6.1-7-11a7 7 0 0 1 14 0c0 4.9-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></i><h3>מגיעים</h3><p>לסטודיו ברחוב היצירה 1 בראש העין. השולחן ערוך והחלקים מחכים.</p></div>
+        <div class="step rv" style="--c:var(--orange)"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/></svg></i><h3>מרכיבים</h3><p>החתיכה האחרונה נכנסת למקום, וכולם מצטלמים עם מה שבנו ביחד.</p></div>
+      </div>
+    </div>
+  </section>
+  <section class="band"><div class="wrap">
+    <div class="sec-head rv"><div><span class="tag">מהסדנאות</span><h2 class="h2" style="margin-top:20px">ככה זה נראה.</h2></div></div>
+    <div class="gallery rv"><div class="photo"><img src="img/team.webp" alt="יום גיבוש בסדנה" loading="lazy"></div><div class="photo"><img src="img/hands.webp" alt="הרכבת פאזל" loading="lazy"></div><div class="photo"><img src="img/kids.webp" alt="ילדות בסדנה" loading="lazy"></div><div class="photo"><img src="img/family.webp" alt="משפחה בסדנה" loading="lazy"></div><div class="photo"><img src="img/kid.webp" alt="נער מרכיב פאזל" loading="lazy"></div></div>
+  </div></section>
+  <section class="band light"><div class="wrap faq">
+    <div><span class="tag">שאלות</span><h2 class="h2" style="margin-top:20px">לפני שמגיעים.</h2></div>
+    <div>
+      <details><summary>צריך להזמין מראש?</summary><p>כן. הפעילות בסטודיו בהזמנה מראש בלבד. הדרך המהירה היא הבוט, שמראה את המועדים הפנויים.</p></details>
+      <details><summary>איפה הסטודיו נמצא?</summary><p>ברחוב היצירה 1 בראש העין, קומה 1, צמוד למאפיית המשפחה.</p></details>
+      <details><summary>אפשר להגיע גם בסוף השבוע?</summary><p>כן. בשישי בין 10:00 ל־15:00 ובמוצאי שבת בין 19:00 ל־22:00.</p></details>
+      <details><summary>מתאים לכל הגילאים?</summary><p>הסדנאות בנויות לקבוצות מגוונות: ילדים, נוער, צוותים ומשפחות עם כמה דורות. ספרו לבוט מי מגיע, ובועז יתאים את הפאזל.</p></details>
+    </div>
+  </div></section>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section class="page" id="pg-about" data-title="אודות · BO AZ DESIGN">
+  <div class="phead-img" style="min-height:86svh">
+    <img src="img/hands.webp" alt="ידיים מרכיבות פאזל מודפס">
+    <div class="wrap"><div class="crumbs" style="color:#bbb"><a href="#home">בית</a> / אודות</div><h1 class="h1">שמי בועז מתן.</h1><p class="lead">מעצב תעשייתי בעל ניסיון רב בתעשיית המתכת והמבלטנות. מתוך תשוקה לעיצוב וליצירה פיתחתי סדרת פאזלים דו־ממדיים ותלת־ממדיים מקוריים.</p></div>
+  </div>
+  <section class="band"><div class="wrap">
+    <p class="quote rv">פאזלים בהשראת <em>רגעים, תנועות ומפגשים</em> מהחיים.</p>
+    <div class="vals">
+      <div class="val rv" style="--c:var(--orange)"><b>עיצוב</b><p>כל פאזל מתחיל כמוצר: שרטוט, מידות מדויקות ובדיקה שהחלקים נכנסים בדיוק למקום.</p></div>
+      <div class="val rv" style="--c:var(--violet)"><b>משחק</b><p>האתגר צריך להיות כיפי, לא מתסכל. ככה כולם נשארים סביב השולחן עד הסוף.</p></div>
+      <div class="val rv" style="--c:var(--mint)"><b>חשיבה יצירתית</b><p>מנסים, טועים, מסובבים ומגלים שיש יותר מדרך אחת לראות צורה.</p></div>
+    </div>
+  </div></section>
+  <section class="band light"><div class="wrap">
+    <div class="sec-head rv"><div><span class="tag">הקולקציה</span><h2 class="h2" style="margin-top:20px">כל דגם, עיצוב מקורי.</h2></div><a class="btn b-dk" href="#shop">לחנות</a></div>
+    <div class="mosaic rv" id="mosaic"></div>
+  </div></section>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section class="page" id="pg-contact" data-title="צור קשר · BO AZ DESIGN">
+  <div class="wrap phead"><div class="crumbs"><a href="#home">בית</a> / צור קשר</div><h1 class="h1">בואו נדבר.</h1><p class="lead">שאלה על סדנה, הזמנה מהחנות או מוצר בהתאמה אישית? הכי מהר בוואטסאפ.</p></div>
+  <div class="wrap cgrid" style="padding-bottom:120px">
+    <div>
+      <a class="crow" href="https://wa.me/972542274480?text=%D7%94%D7%99%D7%99%20%D7%91%D7%95%D7%A2%D7%96%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%9E%D7%94%D7%90%D7%AA%D7%A8"><i style="background:var(--wa)"><svg viewBox="0 0 24 24" fill="#fff"><use href="#wa"/></svg></i><span><small>וואטסאפ</small><b>שליחת הודעה</b></span><span class="arr">←</span></a>
+      <a class="crow" href="tel:+972542274480"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></i><span><small>טלפון</small><b dir="ltr">054-227-4480</b></span><span class="arr">←</span></a>
+      <a class="crow" href="mailto:boazmatan@gmail.com"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></i><span><small>אימייל</small><b>boazmatan@gmail.com</b></span><span class="arr">←</span></a>
+      <a class="crow" href="https://waze.com/ul?q=%D7%94%D7%99%D7%A6%D7%99%D7%A8%D7%94%201%20%D7%A8%D7%90%D7%A9%20%D7%94%D7%A2%D7%99%D7%9F"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-6.1-7-11a7 7 0 0 1 14 0c0 4.9-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></i><span><small>הסטודיו</small><b>היצירה 1, ראש העין · קומה 1</b></span><span class="arr">←</span></a>
+      <div style="margin-top:40px"><span class="tag"><span class="dot" data-live-dot></span><span data-live>שעות פעילות</span></span><table class="hours" data-hours></table></div>
+    </div>
+    <form class="form" id="cform" novalidate>
+      <h2>השאירו הודעה</h2>
+      <label class="field">שם מלא<input id="cName" autocomplete="name" required></label>
+      <label class="field">טלפון<input id="cPhone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" style="text-align:right" required></label>
+      <label class="field">נושא<select id="cTopic"><option>סדנה / אירוע</option><option>הזמנה מהחנות</option><option>מוצר בהתאמה אישית</option><option>אחר</option></select></label>
+      <label class="field">הודעה<textarea id="cMsg"></textarea></label>
+      <button class="btn b-dk" type="submit">המשך</button>
+      <div class="ok" id="cOk" role="status"></div>
+    </form>
+  </div>
+</section>
+
+<!-- ============ BOOK ============ -->
+<section class="page" id="pg-book" data-title="הזמנת סדנה · BO AZ DESIGN">
+  <div class="wrap book" style="padding-bottom:110px">
+    <div class="side">
+      <div class="crumbs" style="color:#999"><a href="#home">בית</a> / הזמנה</div>
+      <h1 class="h1">הזמנת סדנה.</h1>
+      <p class="lead">ארבע שאלות קצרות, ותקבלו מועדים פנויים בסטודיו. בסוף שולחים את הסיכום לבועז בוואטסאפ בלחיצה אחת.</p>
+      <div class="inc">
+        <div><i style="--c:var(--orange)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/></svg></i><span><b>פאזל שמתאים לקבוצה</b>בועז מתאים את האתגר לגילאים ולגודל הקבוצה.</span></div>
+        <div><i style="--c:var(--violet)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></i><span><b>7 ימים בשבוע</b>א׳–ה׳ 10:00–22:00 · ו׳ 10:00–15:00 · מוצ״ש 19:00–22:00</span></div>
+        <div><i style="--c:var(--wa-d)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l4 4 10-10"/></svg></i><span><b>אישור בוואטסאפ</b>בועז מאשר את ההזמנה, ויום לפני מגיעה תזכורת.</span></div>
+      </div>
+    </div>
+    <div id="chatSlot"></div>
+  </div>
+</section>
+</main>
+
+<section class="band closer" id="closer">
+  <span class="cube" style="background:var(--violet);top:-50px;right:6%;transform:rotate(18deg)"></span>
+  <span class="cube" style="background:var(--mint);bottom:-70px;left:8%;transform:rotate(-12deg)"></span>
+  <span class="cube" style="background:var(--orange);width:90px;height:90px;border-radius:22px;top:30%;left:22%;transform:rotate(30deg);opacity:.18"></span>
+  <div class="wrap"><h2 class="h1">החתיכה החסרה זה אתם.</h2><a class="btn b-or" href="#book" style="margin-top:34px">לבדוק תאריך פנוי</a></div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div><a class="logo" href="#home"><i aria-hidden="true"><b style="background:var(--orange)"></b><b style="background:var(--violet)"></b><b style="background:var(--mint)"></b><b style="background:#fff"></b></i>BO AZ DESIGN</a><p style="margin-top:16px;max-width:30ch">פאזלים תלת־ממדיים וסדנאות של המעצב התעשייתי בועז מתן. היצירה 1, ראש העין.</p></div>
+      <div><h4>האתר</h4><ul><li><a href="#home">בית</a></li><li><a href="#shop">חנות</a></li><li><a href="#workshops">סדנאות</a></li><li><a href="#about">אודות</a></li><li><a href="#contact">צור קשר</a></li><li><a href="#book">הזמנת סדנה</a></li></ul></div>
+      <div><h4>חנות</h4><ul><li><a href="#shop" data-cat-link="puzzles">פאזלים</a></li><li><a href="#shop" data-cat-link="stand">מעמדים לנייד</a></li><li><a href="#shop" data-cat-link="bike">מוצרי אופניים</a></li><li><a href="#shop" data-cat-link="judaica">יודאיקה</a></li></ul></div>
+      <div><h4>קשר</h4><ul><li><a href="tel:+972542274480" dir="ltr">054-227-4480</a></li><li><a href="mailto:boazmatan@gmail.com">boazmatan@gmail.com</a></li><li><a href="https://www.instagram.com/matan.boaz">Instagram</a></li><li><a href="https://www.facebook.com/boaz.matan.7">Facebook</a></li></ul></div>
+    </div>
+    <div class="legal"><span>© BO AZ DESIGN · <a href="#">תקנון ומדיניות משלוחים</a> · <a href="#">הצהרת נגישות</a></span><span>סקיצה מאת SLICE · מחירים ומלאי כפי שהופיעו באתר הקיים</span></div>
+  </div>
+</footer>
+
+<!-- drawers -->
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="pDrawer" aria-label="פרטי מוצר" aria-hidden="true"><div class="dr-top"><b>פרטי מוצר</b><button class="x" data-close aria-label="סגירה"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><div class="dr-body pd" id="pdBody"></div></aside>
+<aside class="drawer" id="cDrawer" aria-label="סל הקניות" aria-hidden="true"><div class="dr-top"><b>הסל שלי</b><button class="x" data-close aria-label="סגירה"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><div class="dr-body" id="cartBody"></div><div class="dr-foot" id="cartFoot"></div></aside>
+
+<button class="fab" id="fab" aria-label="הזמנה בוואטסאפ"><svg viewBox="0 0 24 24" fill="currentColor"><use href="#wa"/></svg></button>
+<div class="fab-tip" id="tip">רוצים לשריין תאריך? אני כאן</div>
+<div class="widget" id="widget" role="dialog" aria-label="בוט הזמנות">
+  <div class="chat" id="chat">
+    <div class="ch-top"><span class="av" data-logo></span><div><b>BO AZ DESIGN</b><small>עוזר הזמנות · מקוון</small></div><button class="x" id="wClose" aria-label="סגירה"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <div class="ch-body" id="log" aria-live="polite"></div>
+    <div class="qr" id="qr"></div>
+    <form class="ch-in" id="inForm" hidden><input id="inp" autocomplete="name" placeholder="השם שלכם" aria-label="השם שלכם"><button aria-label="שליחה"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 20l18-8L3 4v6l12 2-12 2z"/></svg></button></form>
+  </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="wa" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.3-.5 0-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 .9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></symbol></svg>
+
+<script>
+{
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const PHONE = '972542274480';
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+const store = {get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }};
+const toast = t => { const el = $('#toast'); el.textContent = t; el.classList.add('show'); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('show'), 2200); };
+$$('[data-logo]').forEach(el => el.innerHTML = '<svg viewBox="0 0 24 24" width="24" height="24"><rect x="3" y="3" width="8.5" height="8.5" rx="2" fill="#ff6a2b"/><rect x="12.5" y="3" width="8.5" height="8.5" rx="2" fill="#9a63f2"/><rect x="3" y="12.5" width="8.5" height="8.5" rx="2" fill="#8fd6b4"/><rect x="12.5" y="12.5" width="8.5" height="8.5" rx="2" fill="#121216"/></svg>');
+
+/* ---------- data ---------- */
+const CATS = {puzzles: 'פאזלים', stand: 'מעמדים לנייד', bike: 'מוצרי אופניים', judaica: 'יודאיקה'};
+const P = [
+  ['p12', 'קובית מנהרת הזמן', 'puzzles', 169, 140, 0, '50×50×50 מ״מ'],
+  ['p17', 'פאזל קונוס מורס', 'puzzles', 179, 160, 0, ''],
+  ['p33', 'גאומטריות מצולעות', 'puzzles', 179, 160, 0, ''],
+  ['p26', 'מעויין הקסם', 'puzzles', 145, 130.5, 0, 'פאזל 3D כולל מארז'],
+  ['p22', 'ראי בריבוע', 'puzzles', 145, 130, 0, '73×53×43 מ״מ'],
+  ['p11', 'פאזל מגן דוד דגל חדש', 'puzzles', 200, 0, 0, '140×140×24 מ״מ'],
+  ['p20', 'סביבון קובית זנב סנונית', 'puzzles', 45, 35, 0, '', 'מבצע חג'],
+  ['p21', 'סביבון הגיון', 'puzzles', 45, 40.5, 0, 'קוטר 103 מ״מ'],
+  ['p24', 'עליזה ונינה בחצר', 'puzzles', 55, 49.5, 0, '70×80 מ״מ'],
+  ['p29', 'קובית זנב סנונית', 'puzzles', 40, 34, 0, ''],
+  ['p30', 'קוביה מחולקת ל־4', 'puzzles', 70, 0, 0, ''],
+  ['p19', 'קוביה תלת־ממדית גלים בתיבה', 'puzzles', 70, 0, 0, ''],
+  ['p35', 'סטנד מתקפל לפלאפון', 'stand', 95, 85.5, 0, ''],
+  ['p36', 'סטנד לאייפד או טלפון', 'stand', 45, 0, 0, ''],
+  ['p37', 'סטנד לטלפון נייד, קיט הרכבה', 'stand', 35, 0, 0, ''],
+  ['p16', 'סטנד בכידון מחוזק PETG', 'bike', 90, 80, 0, 'PETG'],
+  ['p16', 'סטנד בכידון מחוזק', 'bike', 160, 120, 0, ''],
+  ['p38', 'הגבהה לכידון הפוך, זוג', 'bike', 125, 0, 0, ''],
+  ['p40', 'זורע צדקות', 'judaica', 90, 0, 0, ''],
+  ['p07', 'סימטריה בפינה', 'puzzles', 170, 0, 1, ''],
+  ['p08', 'שני עפרונות אוחזין', 'puzzles', 175, 0, 1, ''],
+  ['p09', 'בית חלומותי', 'puzzles', 175, 0, 1, ''],
+  ['p10', 'קוביה בקוביה', 'puzzles', 160, 0, 1, ''],
+  ['p13', 'מסכה דאלית', 'puzzles', 175, 0, 1, '112×114×4 מ״מ'],
+  ['p14', 'פאזל הגאומטריות', 'puzzles', 185, 0, 1, '68×68×36 מ״מ'],
+  ['p15', 'שועל שואל', 'puzzles', 55, 49.5, 1, '70×80 מ״מ'],
+  ['p18', 'פאזל מנסרות', 'puzzles', 175, 0, 1, ''],
+  ['p23', 'קובית חוכמה', 'puzzles', 175, 157.5, 1, '60×60×60 מ״מ'],
+  ['p25', 'פאזל משולש פנרוז', 'puzzles', 150, 140, 1, 'פאזל 3D כולל מארז'],
+  ['p27', 'פאזל בצל סגול', 'puzzles', 110, 0, 1, ''],
+  ['p28', 'פלא מגן דוד', 'puzzles judaica', 95, 0, 1, ''],
+  ['p31', 'פרמידה בפרמידה', 'puzzles', 84, 0, 1, ''],
+  ['p32', 'פאזל 3D מיטה, שולחן, כיסא ומנורה', 'puzzles judaica', 125, 112.5, 1, ''],
+  ['p34', 'G550 פאזל אורון', 'puzzles', 42, 0, 1, ''],
+  ['p39', 'מארז לספר חת״ת עם כלביא', 'judaica', 365, 0, 1, '']
+].map(([img, n, c, price, sale, oos, dim, rib], i) => ({id: 'item' + (i + 1), img: 'img/' + img + '.webp', n, cats: c.split(' '), price, sale, oos: !!oos, dim, rib, now: sale || price}));
+const byId = id => P.find(p => p.id === id);
+const fmt = n => (n % 1 ? n.toFixed(2) : n) + ' ₪';
+
+/* ---------- live hours ---------- */
+const HOURS = [[0, 'ראשון', 10, 22], [1, 'שני', 10, 22], [2, 'שלישי', 10, 22], [3, 'רביעי', 10, 22], [4, 'חמישי', 10, 22], [5, 'שישי', 10, 15], [6, 'מוצאי שבת', 19, 22]];
+const ilNow = () => { const d = new Date(new Date().toLocaleString('en-US', {timeZone: 'Asia/Jerusalem'})); return {day: d.getDay(), h: d.getHours() + d.getMinutes() / 60}; };
+const live = () => {
+  const {day, h} = ilNow(), [, , o, c] = HOURS[day], open = h >= o && h < c;
+  let txt;
+  if (open) txt = `פתוח עכשיו · עד ${c}:00`;
+  else if (h < o) txt = `סגור עכשיו · נפתח היום ב־${o}:00`;
+  else { const nd = (day + 1) % 7; txt = `סגור עכשיו · נפתח ${nd === 6 ? 'במוצ״ש' : 'מחר'} ב־${HOURS[nd][2]}:00`; }
+  $$('[data-live],#liveTxt').forEach(e => e.textContent = txt);
+  $$('[data-live-dot],#liveDot').forEach(e => e.classList.toggle('off', !open));
+  $$('[data-hours]').forEach(t => t.innerHTML = HOURS.map(([d, name, o, c]) => `<tr class="${d === day ? 'today' : ''}"><td>${name}</td><td>${String(o).padStart(2, '0')}:00–${c}:00</td></tr>`).join('') + `<tr><td>שבת</td><td>סגור</td></tr>`);
+};
+live(); setInterval(live, 60000);
+
+/* ---------- hero video ---------- */
+const vid = $('#heroVid');
+const mob = matchMedia('(max-width:760px)');
+const setVid = () => {
+  const src = mob.matches ? 'img/hero-m.mp4' : 'img/hero.mp4';
+  $('#heroPoster').src = mob.matches ? 'img/hero-m-poster.webp' : 'img/hero-poster.webp';
+  if (RM) return;
+  if (!vid.src.endsWith(src)) { vid.src = src; vid.play().catch(() => {}); }
+};
+setVid(); mob.addEventListener('change', setVid);
+vid.addEventListener('playing', () => $('#heroPoster').style.opacity = 0);
+
+/* ---------- marquee ---------- */
+const words = [['פאזלים תלת־ממדיים', 'var(--orange)'], ['ימי הולדת', 'var(--violet)'], ['ימי גיבוש', 'var(--mint)'], ['משפחה מורחבת', 'var(--red)'], ['יודאיקה', '#fff'], ['מעמדים לנייד', 'var(--orange)'], ['מוצרי אופניים', 'var(--violet)']];
+const half = words.map(([w, c]) => `<span style="--c:${c}">${w}</span>`).join('');
+$('#track').innerHTML = half + half + half + half;
+
+/* ---------- product cards ---------- */
+const card = p => `<article class="card${p.oos ? ' dim' : ''}" data-pid="${p.id}" tabindex="0" role="button" aria-label="${esc(p.n)}">
+  <div class="im"><img src="${p.img}" alt="${esc(p.n)}" loading="lazy">
+    ${p.oos ? '<span class="badge oos">אזל זמנית</span>' : p.rib ? `<span class="badge sale">${esc(p.rib)}</span>` : p.sale ? '<span class="badge sale">מבצע</span>' : ''}
+    ${p.oos ? '' : `<button class="add" data-add="${p.id}" aria-label="הוספה לסל"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>`}</div>
+  <h3>${esc(p.n)}</h3>
+  <div class="meta"><span class="price">${fmt(p.now)}${p.sale ? `<s>${fmt(p.price)}</s>` : ''}</span><span class="mono" style="color:var(--mute)">${esc(CATS[p.cats[0]])}</span></div></article>`;
+$('#rail').innerHTML = P.filter(p => !p.oos).slice(0, 10).map(card).join('');
+const rail = $('#rail'), step = d => rail.scrollBy({left: -d * (rail.firstElementChild.offsetWidth + 20), behavior: RM ? 'auto' : 'smooth'});
+$('#rNext').onclick = () => step(1); $('#rPrev').onclick = () => step(-1);
+rail.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') step(1); if (e.key === 'ArrowRight') step(-1); });
+$('#mosaic').innerHTML = P.slice(0, 18).map(p => `<button data-pid="${p.id}" aria-label="${esc(p.n)}"><img src="${p.img}" alt="" loading="lazy"></button>`).join('');
+
+/* ---------- shop ---------- */
+const S = {cat: 'all', inStock: false, sort: 'rec'};
+const renderCats = () => {
+  const counts = {all: P.length}; P.forEach(p => p.cats.forEach(c => counts[c] = (counts[c] || 0) + 1));
+  $('#cats').innerHTML = [['all', 'הכול'], ...Object.entries(CATS)].map(([k, v]) => `<button class="fchip${S.cat === k ? ' on' : ''}" data-cat="${k}" role="tab" aria-selected="${S.cat === k}">${v}<small>${counts[k] || 0}</small></button>`).join('');
+};
+const renderGrid = () => {
+  let list = P.filter(p => (S.cat === 'all' || p.cats.includes(S.cat)) && (!S.inStock || !p.oos));
+  if (S.sort === 'low') list.sort((a, b) => a.now - b.now);
+  if (S.sort === 'high') list.sort((a, b) => b.now - a.now);
+  if (S.sort === 'sale') list = list.filter(p => p.sale);
+  if (S.sort === 'rec') list.sort((a, b) => a.oos - b.oos);
+  $('#grid').innerHTML = list.map(card).join('');
+  $('#empty').hidden = list.length > 0;
+};
+$('#cats').addEventListener('click', e => { const b = e.target.closest('[data-cat]'); if (!b) return; S.cat = b.dataset.cat; renderCats(); renderGrid(); });
+$('#inStock').onchange = e => { S.inStock = e.target.checked; renderGrid(); };
+$('#sort').onchange = e => { S.sort = e.target.value; renderGrid(); };
+$$('[data-cat-link]').forEach(a => a.addEventListener('click', () => { S.cat = a.dataset.catLink; renderCats(); renderGrid(); }));
+renderCats(); renderGrid();
+
+/* ---------- drawers ---------- */
+const scrim = $('#scrim');
+const openDr = el => { closeDr(); el.classList.add('open'); el.setAttribute('aria-hidden', 'false'); scrim.classList.add('open'); setTimeout(() => el.querySelector('.x').focus(), 60); };
+const closeDr = () => { $$('.drawer.open').forEach(d => { d.classList.remove('open'); d.setAttribute('aria-hidden', 'true'); }); scrim.classList.remove('open'); };
+scrim.onclick = closeDr; $$('[data-close]').forEach(b => b.onclick = closeDr);
+
+let pdQty = 1;
+const openProduct = id => {
+  const p = byId(id); if (!p) return; pdQty = 1;
+  $('#pdBody').innerHTML = `<div class="pd-img"><img src="${p.img}" alt="${esc(p.n)}"></div>
+    <span class="tag">${esc(p.cats.map(c => CATS[c]).join(' · '))}</span>
+    <h2>${esc(p.n)}</h2>
+    <div class="price">${fmt(p.now)}${p.sale ? `<s>${fmt(p.price)}</s>` : ''}</div>
+    <div class="specs">${p.dim ? `<div><span>מידות / פרטים</span><span>${esc(p.dim)}</span></div>` : ''}<div><span>ייצור</span><span>הדפסת תלת־ממד</span></div><div><span>זמינות</span><span>${p.oos ? 'אזל זמנית מהמלאי' : 'במלאי'}</span></div><div><span>קבלה</span><span>איסוף עצמי מראש העין או משלוח</span></div></div>
+    ${p.oos ? `<div class="pd-actions"><a class="btn b-wa" href="https://wa.me/${PHONE}?text=${encodeURIComponent('היי בועז, אשמח לדעת מתי ״' + p.n + '״ יחזור למלאי')}"><svg viewBox="0 0 24 24" fill="currentColor"><use href="#wa"/></svg>עדכנו אותי כשיחזור</a></div>`
+      : `<div class="pd-actions"><div class="qty"><button data-q="1" aria-label="הוספה">+</button><output id="pdQ">1</output><button data-q="-1" aria-label="הפחתה">−</button></div><button class="btn b-dk" data-add="${p.id}" data-from-pd>הוספה לסל</button></div>`}
+    <p class="note">המחירים והמלאי כפי שמופיעים באתר הנוכחי.</p>`;
+  const upd = () => {};
+  $$('#pdBody [data-q]').forEach(b => b.onclick = () => { pdQty = Math.max(1, Math.min(20, pdQty + +b.dataset.q)); $('#pdQ').textContent = pdQty; upd(); });
+  openDr($('#pDrawer'));
+};
+
+/* ---------- cart ---------- */
+let cart = store.get('boaz-cart', []).filter(c => byId(c.id));
+const saveCart = () => { store.set('boaz-cart', cart); const n = cart.reduce((a, c) => a + c.q, 0); const el = $('#cartCount'); el.textContent = n; el.classList.toggle('has', n > 0); };
+const addToCart = (id, q = 1) => { const it = cart.find(c => c.id === id); if (it) it.q += q; else cart.push({id, q}); saveCart(); toast('נוסף לסל ✓'); };
+const renderCart = () => {
+  const body = $('#cartBody'), foot = $('#cartFoot');
+  if (!cart.length) { body.innerHTML = '<div class="empty">הסל ריק.<br><br><a class="btn b-dk" href="#shop">לחנות</a></div>'; foot.innerHTML = ''; return; }
+  body.innerHTML = cart.map(c => { const p = byId(c.id); return `<div class="ci"><img src="${p.img}" alt=""><div><b>${esc(p.n)}</b><span class="price" style="font-size:14px">${fmt(p.now)}</span><br><div class="qty"><button data-cq="${c.id}" data-d="1" aria-label="הוספה">+</button><output>${c.q}</output><button data-cq="${c.id}" data-d="-1" aria-label="הפחתה">−</button></div></div><button class="rm" data-rm="${c.id}">הסרה</button></div>`; }).join('');
+  const total = cart.reduce((a, c) => a + byId(c.id).now * c.q, 0);
+  foot.innerHTML = `<div class="total"><span>סה״כ</span><span class="price">${fmt(total)}</span></div>
+    <div class="seg" role="radiogroup" aria-label="אופן קבלה"><label><input type="radio" name="ship" value="איסוף עצמי מראש העין" checked><span>איסוף עצמי</span></label><label><input type="radio" name="ship" value="משלוח"><span>משלוח</span></label></div>
+    <button class="btn b-or" id="coPay" type="button">מעבר לתשלום</button>
+    <p class="note" style="margin:0">כרטיס אשראי, ביט ותשלומים, בדף תשלום מאובטח.</p>`;
+  $('#coPay').onclick = () => toast('בסקיצה: כאן נפתח דף התשלום המאובטח');
+};
+$('#cartBody').addEventListener('click', e => {
+  const q = e.target.closest('[data-cq]'), r = e.target.closest('[data-rm]');
+  if (q) { const it = cart.find(c => c.id === q.dataset.cq); it.q += +q.dataset.d; if (it.q < 1) cart = cart.filter(c => c !== it); }
+  if (r) cart = cart.filter(c => c.id !== r.dataset.rm);
+  if (q || r) { saveCart(); renderCart(); }
+});
+$('#cartBtn').onclick = () => { renderCart(); openDr($('#cDrawer')); };
+saveCart();
+
+document.addEventListener('click', e => {
+  const add = e.target.closest('[data-add]');
+  if (add) { e.stopPropagation(); addToCart(add.dataset.add, add.hasAttribute('data-from-pd') ? pdQty : 1); if (add.hasAttribute('data-from-pd')) closeDr(); return; }
+  const c = e.target.closest('[data-pid]'); if (c) openProduct(c.dataset.pid);
+});
+document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches('.card')) openProduct(e.target.dataset.pid); if (e.key === 'Escape') { closeDr(); $('#widget').classList.remove('open'); closeMenu(); } });
+
+/* ---------- workshops formats ---------- */
+const FM = [
+  ['birthday', 'ימי הולדת', 'img/kids.webp', 'var(--orange)', 'מסיבה שבונים בידיים: החוגג או החוגגת והחברים מרכיבים יחד פאזל תלת־ממדי שבועז תכנן.', ['לילדים, לנוער ולמבוגרים', 'פאזל מותאם לגיל החוגגים', 'בסטודיו בראש העין, בהזמנה מראש']],
+  ['team', 'ימי גיבוש ואירועי חברה', 'img/team.webp', 'var(--violet)', 'משימת הרכבה קבוצתית שמחייבת תקשורת, תכנון וחלוקת תפקידים. מגלים מי מוביל, מי מקשיב ומי מוצא את החתיכה החסרה.', ['לצוותים, מחלקות וערבי לקוחות', 'עבודה בקבוצות קטנות סביב שולחנות', 'גם בערבים, עד 22:00']],
+  ['family', 'פעילות למשפחה המורחבת', 'img/family.webp', 'var(--mint)', 'סבים, נכדים, דודים ובני דודים סביב שולחן אחד. כל גיל מוצא את החלק שלו, והתמונה המשפחתית נבנית תוך כדי.', ['שלושה דורות, אתגר אחד', 'מתאים לחגים ולמפגשי משפחה', 'פתוח גם במוצאי שבת']],
+  ['workshop', 'סדנאות פתוחות', 'img/kid.webp', 'var(--red)', 'ערבי יצירה בסטודיו עם בועז: היכרות עם עולם הפאזלים התלת־ממדיים ועבודה על פאזל משלכם.', ['הרשמה אישית, לזוגות ולחברים', 'מתאים למתחילים ולחובבי אתגרים', 'מועדים מתעדכנים בבוט']]
+];
+$('#formats').innerHTML = FM.map(([k, t, img, c, d, li]) => `<div class="fmt rv" style="--c:${c}"><div class="photo"><img src="${img}" alt="${t}" loading="lazy"></div><div><span class="tag"><span class="dot" style="background:${c};box-shadow:none"></span>${t}</span><h2 class="h2" style="margin-top:18px">${t}.</h2><p class="lead">${d}</p><ul>${li.map(x => `<li>${x}</li>`).join('')}</ul><button class="btn b-or" data-book="${k}">לבדוק תאריך פנוי</button></div></div>`).join('');
+
+/* ---------- panels ---------- */
+$('#panels').addEventListener('mouseover', e => { const p = e.target.closest('.panel'); if (!p || p.classList.contains('on')) return; $$('.panel').forEach(x => x.classList.toggle('on', x === p)); });
+
+/* ---------- menu ---------- */
+const menu = $('#menu'), burger = $('#burger');
+const closeMenu = () => { menu.classList.remove('open'); burger.setAttribute('aria-expanded', 'false'); };
+burger.onclick = () => { const o = !menu.classList.contains('open'); menu.classList.toggle('open', o); burger.setAttribute('aria-expanded', o); };
+
+/* ---------- contact form ---------- */
+$('#cform').addEventListener('submit', e => {
+  e.preventDefault();
+  const n = $('#cName').value.trim(), ph = $('#cPhone').value.trim(), t = $('#cTopic').value, m = $('#cMsg').value.trim(), ok = $('#cOk');
+  if (!n || !ph) { ok.style.background = '#fff1ec'; ok.style.color = '#9a2a0a'; ok.textContent = 'נא למלא שם וטלפון.'; ok.classList.add('show'); return; }
+  ok.style.background = ''; ok.style.color = '';
+  ok.textContent = `תודה ${n}, ההודעה התקבלה. בועז יחזור אליכם בהקדם. (סקיצה: באתר החי ההודעה תגיע לבועז במייל ובוואטסאפ)`;
+  ok.classList.add('show');
+});
+
+/* ---------- reveal ---------- */
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold: .12});
+const watch = () => $$('.page.on .rv:not(.in), #closer .rv:not(.in)').forEach(el => io.observe(el));
+
+/* ---------- chat engine ---------- */
+const now = () => new Date().toTimeString().slice(0, 5);
+const bubble = (box, text, who, cls) => { const d = document.createElement('div'); d.className = 'msg ' + who + (cls ? ' ' + cls : ''); d.textContent = text; const t = document.createElement('time'); t.textContent = now(); d.append(t); box.append(d); box.scrollTop = box.scrollHeight; };
+const typing = (box, ms) => new Promise(res => { const d = document.createElement('div'); d.className = 'typing'; d.innerHTML = '<i></i><i></i><i></i>'; box.append(d); box.scrollTop = box.scrollHeight; setTimeout(() => { d.remove(); res(); }, RM ? 0 : ms); });
+const wait = ms => new Promise(r => setTimeout(r, RM ? 0 : ms));
+
+const demo = $('#demo');
+const script = [['bot', 'היי! כאן העוזר של בועז. מה חוגגים?'], ['me', 'יום הולדת'], ['bot', 'מזל טוב! כמה משתתפים בערך?'], ['me', '11 עד 20'], ['bot', 'בן או בת כמה החוגג/ת?'], ['me', '8 עד 10'], ['bot', 'המועדים הפנויים הקרובים:\nה׳ 16:30 · ו׳ 10:00 · מוצ״ש 19:30'], ['me', 'מוצ״ש 19:30'], ['bot', 'שמרתי לכם מקום ✓\nבועז יקבל את הסיכום ויאשר בהודעה.']];
+let demoOn = false;
+const runDemo = async () => { if (demoOn) return; demoOn = true; while (true) { demo.innerHTML = ''; for (const [w, t] of script) { if (w === 'bot') await typing(demo, 900); else await wait(900); bubble(demo, t, w); } await wait(4200); if (RM) break; } };
+new IntersectionObserver(([e]) => { if (e.isIntersecting) runDemo(); }, {threshold: .3}).observe(demo);
+
+const W = $('#widget'), chat = $('#chat'), log = $('#log'), qr = $('#qr'), form = $('#inForm'), inp = $('#inp');
+const DAYS = ['א׳', 'ב׳', 'ג׳', 'ד׳', 'ה׳', 'ו׳', 'מוצ״ש'];
+const SLOTS = {week: ['10:00', '13:00', '16:30', '19:30'], fri: ['10:00', '12:30'], sat: ['19:30']};
+const TYPES = {birthday: 'יום הולדת', team: 'יום גיבוש / אירוע חברה', family: 'משפחה מורחבת', workshop: 'סדנה פתוחה', shop: 'שאלה על מוצר מהחנות'};
+let st = {}, busy = false, run = 0;
+addEventListener('unhandledrejection', e => { if (e.reason === 'stale') e.preventDefault(); });
+const setQ = (list, on) => { qr.innerHTML = ''; list.forEach(it => { const o = typeof it === 'string' ? {label: it} : it; const b = document.createElement('button'); b.type = 'button'; b.className = 'qbtn' + (o.alt ? ' alt' : ''); b.textContent = o.label; if (o.disabled) { b.disabled = true; b.title = 'תפוס'; } b.onclick = () => { if (busy) return; qr.innerHTML = ''; bubble(log, o.label, 'me'); on(o); }; qr.append(b); }); };
+const say = async (txt, cls) => { const id = run; busy = true; await typing(log, 650); busy = false; if (id !== run) throw 'stale'; bubble(log, txt, 'bot', cls); };
+const nextDays = () => { const out = [], d = new Date(); d.setHours(12, 0, 0, 0); while (out.length < 8) { d.setDate(d.getDate() + 1); const wd = d.getDay(); out.push({label: `${DAYS[wd]} ${d.getDate()}.${d.getMonth() + 1}`, key: wd === 6 ? 'sat' : wd === 5 ? 'fri' : 'week', n: d.getDate() + d.getMonth() * 31}); } return out; };
+const flow = {
+  async start(pre, size) {
+    run++; st = {}; log.innerHTML = ''; qr.innerHTML = ''; form.hidden = true;
+    await say('היי! כאן העוזר הדיגיטלי של BO AZ DESIGN.\nאסדר לכם הזמנה בפחות מדקה.');
+    if (pre && TYPES[pre]) { bubble(log, TYPES[pre], 'me'); if (size) { st.size = size; } return flow.type(pre); }
+    await say('מה מתכננים?');
+    setQ(Object.entries(TYPES).map(([k, label]) => ({label, k})), o => flow.type(o.k));
+  },
+  async type(k) {
+    st.type = TYPES[k]; st.k = k;
+    if (k === 'shop') { await say('על איזה מוצר או קטגוריה?'); return setQ(Object.values(CATS).concat(['מוצר בהתאמה אישית']), o => { st.cat = o.label; flow.name(); }); }
+    if (st.size) { bubble(log, st.size + ' משתתפים', 'me'); return flow.extra(); }
+    await say(k === 'birthday' ? 'מזל טוב! כמה משתתפים בערך?' : 'מעולה. כמה משתתפים בערך?');
+    setQ(['עד 10', '11 עד 20', '21 עד 35', 'יותר מ־35'], o => { st.size = o.label; flow.extra(); });
+  },
+  async extra() {
+    if (st.k === 'birthday') { await say('בן או בת כמה החוגג/ת?'); return setQ(['5 עד 7', '8 עד 10', '11 עד 13', '14 ומעלה', 'מבוגרים'], o => { st.age = o.label; flow.date(); }); }
+    if (st.k === 'team') { await say('איזה סוג אירוע?'); return setQ(['יום גיבוש', 'ערב צוות', 'אירוע לקוחות'], o => { st.kind = o.label; flow.date(); }); }
+    if (st.k === 'family') { await say('מי מגיע?'); return setQ(['ילדים ומבוגרים', 'מבוגרים בלבד'], o => { st.age = o.label; flow.date(); }); }
+    flow.date();
+  },
+  async date() { await say('אלה הימים הקרובים שיש בהם מקום. מה מתאים?'); setQ(nextDays().map(d => ({...d, disabled: d.n % 5 === 0})), o => { st.day = o.label; flow.time(o); }); },
+  async time(d) {
+    await say(`איזו שעה ב${d.label.startsWith('מוצ') ? '' : 'יום '}${d.label}?`);
+    setQ(SLOTS[d.key].map((s, i) => ({label: s, disabled: (d.n + i) % 3 === 0 && SLOTS[d.key].length > 1})).concat([{label: 'תאריך אחר', alt: true, back: true}]), o => o.back ? flow.date() : (st.time = o.label, flow.name()));
+  },
+  async name() { await say('כמעט סיימנו. איך קוראים לכם?'); form.hidden = false; setTimeout(() => inp.focus({preventScroll: true}), 50); },
+  async summary() {
+    form.hidden = true;
+    const lines = [['סוג', st.type], ['נושא', st.cat], ['משתתפים', st.size], ['גיל', st.age], ['אירוע', st.kind], ['מועד', st.day && `${st.day} · ${st.time}`], ['שם', st.name]].filter(l => l[1]);
+    await say('הנה הסיכום:\n' + lines.map(l => `${l[0]}: ${l[1]}`).join('\n'), 'sum');
+    await say(st.k === 'shop' ? 'שולחים לבועז, והוא יחזור אליכם עם פרטים.' : 'שמרתי לכם את המועד. שולחים לבועז, והוא יאשר בהודעה. יום לפני תקבלו תזכורת.');
+    const txt = 'היי בועז, הגעתי מהאתר ואשמח לשריין:\n' + lines.map(l => `${l[0]}: ${l[1]}`).join('\n');
+    qr.innerHTML = `<a class="qbtn wa" href="https://wa.me/${PHONE}?text=${encodeURIComponent(txt)}"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><use href="#wa"/></svg>שליחה לבועז בוואטסאפ</a>`;
+    const r = document.createElement('button'); r.type = 'button'; r.className = 'qbtn alt'; r.textContent = 'להתחיל מחדש'; r.onclick = () => flow.start(); qr.append(r);
+  }
+};
+form.addEventListener('submit', e => { e.preventDefault(); const v = inp.value.trim().slice(0, 40); if (!v) return; st.name = v; inp.value = ''; bubble(log, v, 'me'); flow.summary(); });
+
+const openBot = (pre, size) => {
+  if (location.hash === '#book') { flow.start(pre, size); return; }
+  W.classList.add('open'); $('#tip').classList.remove('show');
+  if (pre || !log.children.length) flow.start(pre, size);
+};
+$('#fab').onclick = () => W.classList.contains('open') ? W.classList.remove('open') : openBot();
+$('#wClose').onclick = () => W.classList.remove('open');
+document.addEventListener('click', e => { const b = e.target.closest('[data-book]'); if (b) { e.stopPropagation(); openBot(b.dataset.book); } }, true);
+$('#cmd').addEventListener('submit', e => { e.preventDefault(); openBot($('#cmdType').value, $('#cmdSize').value); });
+setTimeout(() => { if (!W.classList.contains('open') && location.hash !== '#book') $('#tip').classList.add('show'); }, 7000);
+setTimeout(() => $('#tip').classList.remove('show'), 15000);
+
+/* ---------- router ---------- */
+const ROUTES = ['home', 'shop', 'workshops', 'about', 'contact', 'book'];
+const route = () => {
+  let h = location.hash.slice(1) || 'home', pid = null;
+  if (h.startsWith('item')) { pid = h; h = 'shop'; }
+  if (!ROUTES.includes(h)) { const el = document.getElementById(h); if (el) return; h = 'home'; }
+  closeMenu(); closeDr();
+  $$('.page').forEach(p => p.classList.toggle('on', p.id === 'pg-' + h));
+  $$('.links a').forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + h));
+  document.title = $('#pg-' + h).dataset.title;
+  document.body.classList.toggle('booking', h === 'book');
+  $('#closer').hidden = h === 'book';
+  if (h === 'book') { W.classList.remove('open'); $('#chatSlot').append(chat); if (!log.children.length) flow.start(); }
+  else if (chat.parentElement !== W) W.append(chat);
+  $('#wClose').hidden = h === 'book';
+  if (h === 'home') { vid.play().catch(() => {}); } else vid.pause();
+  window.scrollTo({top: 0, behavior: 'instant'});
+  watch(); navState();
+  if (pid) openProduct(pid);
+};
+addEventListener('hashchange', route);
+const nav = $('#nav');
+const navState = () => nav.classList.toggle('solid', scrollY > 40 || !['', '#home', '#workshops', '#about'].includes(location.hash));
+addEventListener('scroll', navState, {passive: true});
+route();
+$$('#closer .rv').forEach(el => io.observe(el));
+}
+</script>
+</body>
+</html>
