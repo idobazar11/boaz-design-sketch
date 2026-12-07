@@ -6,283 +6,269 @@
 <meta name="robots" content="noindex, nofollow">
 <title>BO AZ DESIGN · פאזלים וסדנאות</title>
 <meta name="description" content="סטודיו לפאזלים דו־ממדיים ותלת־ממדיים של המעצב התעשייתי בועז מתן. סדנאות לילדים, ימי הולדת, ימי גיבוש ומשפחות, בראש העין או אצלכם בבית.">
-<meta name="theme-color" content="#f4f1ea">
+<meta name="theme-color" content="#0c1110">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Hebrew:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Montserrat:wght@700&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="img/cube2/f001.webp">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&family=Montserrat:wght@700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/cube3/f001.webp">
 <style>
 /*
-CONCEPT: שולחן השרטוט של מעצב תעשייתי. נייר, קווי שרטוט, טבלת כותרת של שרטוט טכני, והפאזל הצבעוני היחיד שיוצא מהדף
-PALETTE: נייר #f4f1ea · נייר כהה #ebe6db · דיו צפחה #1e2a2a · צפחה מהלוגו #2f4040 · חרדל, טרקוטה ותכלת מחוטי ההדפסה
-TYPE: IBM Plex Sans Hebrew לתצוגה ולגוף (חיתוך עברי אמיתי, אופי הנדסי) · IBM Plex Mono לקודי דגמים · Montserrat ללוגו בלבד
-SIGNATURE: קוביית זנב הסנונית של בועז, בלי רקע, מתפרקת על גבי גיליון שרטוט לפי הגלילה
+CONCEPT: סטודיו דיגיטלי־משחקי בלילה. רקע שחור־ירקרק, רשת שרטוט דקה וזוהר עדין, והפאזל של בועז במרכז הבמה
+PALETTE: שחור #0c1110 · משטחים #151d1c / #1b2524 · טקסט #f3f1ec · חרדל #f2c46e לפעולה · טרקוטה, תכלת ושמנת מחוטי ההדפסה
+TYPE: Rubik לכל הטקסט · IBM Plex Mono לקודי דגמים · Montserrat ללוגו בלבד
+SIGNATURE: הכותרת, ומתחתיה קוביית זנב הסנונית בלי רקע. בגלילה הכותרת מתפנה והקובייה גדלה במרכז ומתפרקת
 */
 :root{
-  --paper:#f4f1ea;--paper-2:#ebe6db;--card:#fbfaf6;--white:#fff;
-  --ink:#1e2a2a;--slate:#2f4040;--deep:#1b2525;--mute:#66706c;--mute-2:#8c948f;
-  --line:#ddd6c8;--line-2:#cbc3b3;
-  --mustard:#e8b65a;--terra:#b9513b;--terra-l:#d2705f;--sky:#8cc3d4;--cream:#fbf9f3;
+  --bg:#0c1110;--bg-2:#111817;--card:#151d1c;--card-2:#1b2524;--card-3:#223030;
+  --text:#f3f1ec;--mute:#a4aeaa;--mute-2:#76827e;
+  --line:rgba(243,241,236,.09);--line-2:rgba(243,241,236,.17);
+  --mustard:#f2c46e;--mustard-d:#e3ad48;--terra:#e2735d;--sky:#9fd0e0;--cream:#efe8da;--slate:#2f4040;
+  --orange:var(--mustard);--violet:var(--mustard);--mint:var(--sky);--red:var(--terra);
   --wa:#25d366;--wa-d:#0f8a78;
-  --f:"IBM Plex Sans Hebrew",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace;--logo:"Montserrat",var(--f);
-  --ease:cubic-bezier(.2,.7,.1,1);--r:18px;--nav:72px;
+  --f:"Rubik",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace;--logo:"Montserrat",var(--f);
+  --ease:cubic-bezier(.2,.7,.1,1);--r:22px;--nav:76px;
 }
 *,*::before,*::after{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%;scroll-padding-top:90px}
-body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.65 var(--f);overflow-x:clip;-webkit-font-smoothing:antialiased}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:150px;color-scheme:dark}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.65 var(--f);overflow-x:clip;-webkit-font-smoothing:antialiased}
 img,svg,video,canvas{display:block;max-width:100%}
 a{color:inherit}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
-:focus-visible{outline:2px solid var(--terra);outline-offset:3px;border-radius:6px}
-::selection{background:var(--mustard);color:var(--ink)}
-.wrap{max-width:1320px;margin-inline:auto;padding-inline:max(5vw,20px)}
-.band{padding-block:clamp(80px,10vw,150px)}
-.alt{background:var(--paper-2)}
-.dark{background:var(--deep);color:var(--cream);color-scheme:dark}
-h1,h2,h3,h4{margin:0;font-weight:600;letter-spacing:-.025em;line-height:1.04;text-wrap:balance}
-.h1{font-size:clamp(46px,6.6vw,104px);font-weight:600;letter-spacing:-.035em;line-height:.98}
-.h2{font-size:clamp(36px,4.4vw,68px)}
-.h3{font-size:clamp(22px,2vw,28px);letter-spacing:-.015em}
+:focus-visible{outline:2px solid var(--mustard);outline-offset:3px;border-radius:8px}
+::selection{background:var(--mustard);color:#111}
+.wrap{max-width:1300px;margin-inline:auto;padding-inline:max(5vw,20px)}
+.band{padding-block:clamp(84px,10vw,150px);position:relative;isolation:isolate}
+.b2{background:var(--bg-2)}
+.cream{background:var(--cream);color:#16201e;color-scheme:light}
+h1,h2,h3,h4{margin:0;font-weight:800;letter-spacing:-.035em;line-height:1;text-wrap:balance}
+.h1{font-size:clamp(46px,7vw,112px)}
+.h2{font-size:clamp(38px,4.8vw,74px)}
 .lead{font-size:clamp(18px,1.45vw,21px);line-height:1.65;color:var(--mute);max-width:56ch;margin:0}
-.dark .lead{color:#b9c3bf}
+.cream .lead{color:#56615d}
 .mono{font-family:var(--mono);font-size:12.5px;letter-spacing:.02em}
-.eyebrow{display:inline-flex;align-items:center;gap:10px;font:500 13px/1 var(--mono);letter-spacing:.06em;color:var(--mute)}
-.eyebrow::before{content:"";width:22px;height:1px;background:currentColor}
-.dark .eyebrow{color:#9fb0ab}
-.tag{display:inline-flex;align-items:center;gap:8px;font-size:13.5px;font-weight:500;padding:6px 12px;border-radius:999px;background:var(--paper-2);color:var(--slate)}
+.pill{display:inline-flex;align-items:center;gap:9px;font-size:14px;font-weight:500;padding:8px 15px;border-radius:999px;background:rgba(243,241,236,.06);box-shadow:inset 0 0 0 1px var(--line);color:#dfe4e1;backdrop-filter:blur(10px)}
+.cream .pill{background:rgba(22,32,30,.06);color:#2f4040;box-shadow:inset 0 0 0 1px rgba(22,32,30,.1)}
+.kicker{display:inline-flex;align-items:center;gap:10px;font:500 12.5px/1 var(--mono);letter-spacing:.08em;color:var(--mustard)}
+.kicker::before{content:"";width:8px;height:8px;border-radius:2px;background:currentColor}
+.cream .kicker{color:#b5542f}
 [hidden]{display:none!important}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.dot{width:8px;height:8px;border-radius:50%;background:#3aa776;box-shadow:0 0 0 4px rgba(58,167,118,.16);flex:none}
-.dot.off{background:#b7aea0;box-shadow:0 0 0 4px rgba(183,174,160,.2)}
+.dot{width:8px;height:8px;border-radius:50%;background:#4fd18b;box-shadow:0 0 0 4px rgba(79,209,139,.18);flex:none}
+.dot.off{background:#8a8f8c;box-shadow:0 0 0 4px rgba(138,143,140,.2)}
+.grad{background:linear-gradient(90deg,var(--mustard),#f6a76b 45%,var(--terra));-webkit-background-clip:text;background-clip:text;color:transparent}
+.tag{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--mute)}
 
 /* buttons */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;border-radius:999px;border:0;font-weight:500;font-size:16px;text-decoration:none;white-space:nowrap;transition:transform .35s var(--ease),background .25s,color .25s,box-shadow .3s}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 26px;border-radius:999px;border:0;font-weight:600;font-size:16px;text-decoration:none;white-space:nowrap;transition:transform .35s var(--ease),background .25s,color .25s,box-shadow .3s}
 .btn svg{width:18px;height:18px;flex:none;transition:transform .35s var(--ease)}
 .btn:hover svg{transform:translateX(-4px)}
 .btn:active{transform:scale(.97)}
-.b-ink{background:var(--slate);color:var(--cream)}
-.b-ink:hover{background:var(--ink)}
-.b-acc{background:var(--terra);color:#fff}
-.b-acc:hover{background:#a3452f}
-.b-line{background:transparent;color:inherit;box-shadow:inset 0 0 0 1.5px var(--line-2)}
-.b-line:hover{box-shadow:inset 0 0 0 1.5px currentColor}
-.dark .b-line{box-shadow:inset 0 0 0 1.5px rgba(251,249,243,.25)}
-.b-cream{background:var(--cream);color:var(--ink)}
+.b-main,.b-or,.b-ink{background:var(--mustard);color:#14130f;box-shadow:0 14px 40px -16px rgba(242,196,110,.7)}
+.b-main:hover,.b-or:hover,.b-ink:hover{background:#f7d184}
+.b-line{background:rgba(243,241,236,.04);color:inherit;box-shadow:inset 0 0 0 1.5px var(--line-2)}
+.b-line:hover{box-shadow:inset 0 0 0 1.5px var(--text)}
+.cream .b-line{box-shadow:inset 0 0 0 1.5px rgba(22,32,30,.25)}
+.b-dk{background:#16201e;color:var(--cream)}
 .b-wa{background:var(--wa);color:#05361f}
-.b-dk{background:var(--slate);color:var(--cream)}
-.b-or{background:var(--slate);color:var(--cream)}
 .btns{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
-.link{display:inline-flex;align-items:center;gap:8px;font-weight:500;text-decoration:none;border-bottom:1.5px solid var(--line-2);padding-bottom:2px;transition:border-color .25s}
-.link:hover{border-color:currentColor}
+.link{display:inline-flex;align-items:center;gap:8px;font-weight:500;text-decoration:none;color:var(--mustard)}
+.link:hover{text-decoration:underline;text-underline-offset:4px}
 
 /* nav */
-.nav{position:fixed;inset:0 0 auto;z-index:50;transition:background .35s,box-shadow .35s,transform .45s var(--ease)}
-.nav.solid{background:rgba(244,241,234,.86);backdrop-filter:blur(16px) saturate(1.3);box-shadow:0 1px 0 var(--line)}
+.nav{position:fixed;inset:0 0 auto;z-index:50;transition:background .35s,box-shadow .35s}
+.nav.solid{background:rgba(12,17,16,.78);backdrop-filter:blur(18px) saturate(1.4);box-shadow:0 1px 0 var(--line)}
 .nav .wrap{display:flex;align-items:center;gap:20px;height:var(--nav)}
-.logo{display:flex;align-items:center;text-decoration:none;color:var(--slate)}
+.logo{display:flex;align-items:center;text-decoration:none;color:var(--text)}
 .lg{display:grid;font:700 12px/1.12 var(--logo);letter-spacing:.34em;direction:ltr;text-align:left}
-footer .lg{font-size:18px;color:var(--cream)}
-.links{display:flex;gap:2px;list-style:none;margin:0 auto 0 0;padding:0}
-.links a{display:block;padding:10px 14px;border-radius:999px;text-decoration:none;font-size:15.5px;color:var(--mute);transition:color .25s}
-.links a:hover{color:var(--ink)}
-.links a.on{color:var(--ink);font-weight:500}
-.links a.on::after{content:"";display:block;height:1.5px;background:var(--terra);margin-top:3px;border-radius:2px}
-.icon-btn{position:relative;width:46px;height:46px;border-radius:50%;border:0;background:transparent;box-shadow:inset 0 0 0 1.5px var(--line);display:grid;place-items:center;flex:none;color:var(--ink);transition:box-shadow .25s}
-.icon-btn:hover{box-shadow:inset 0 0 0 1.5px var(--ink)}
+footer .lg{font-size:18px}
+.links{display:flex;gap:2px;list-style:none;margin:0 auto 0 0;padding:4px;border-radius:999px;background:rgba(243,241,236,.05);box-shadow:inset 0 0 0 1px var(--line)}
+.links a{display:block;padding:9px 16px;border-radius:999px;text-decoration:none;font-size:15px;color:#c3cbc8;transition:background .25s,color .25s}
+.links a:hover{color:#fff}
+.links a.on{background:var(--text);color:#111;font-weight:500}
+.icon-btn{position:relative;width:46px;height:46px;border-radius:50%;border:0;background:rgba(243,241,236,.06);box-shadow:inset 0 0 0 1px var(--line);display:grid;place-items:center;flex:none;transition:background .25s}
+.icon-btn:hover{background:rgba(243,241,236,.12)}
 .icon-btn svg{width:20px;height:20px}
-.icon-btn .count{position:absolute;top:-3px;inset-inline-end:-3px;min-width:20px;height:20px;padding:0 5px;border-radius:999px;background:var(--terra);color:#fff;font-size:11.5px;font-weight:600;display:grid;place-items:center;transform:scale(0);transition:transform .3s var(--ease)}
+.icon-btn .count{position:absolute;top:-3px;inset-inline-end:-3px;min-width:20px;height:20px;padding:0 5px;border-radius:999px;background:var(--mustard);color:#111;font-size:11.5px;font-weight:700;display:grid;place-items:center;transform:scale(0);transition:transform .3s var(--ease)}
 .icon-btn .count.has{transform:scale(1)}
 .nav .btn{min-height:46px;padding:0 20px;font-size:15px}
 .burger{display:none}
 @media(max-width:1020px){.links{display:none}.burger{display:grid}.nav .btn{display:none}.nav .wrap{gap:10px}.logo{margin-inline-end:auto}}
-.menu{position:fixed;inset:0;z-index:49;background:var(--paper);padding:110px max(6vw,22px) 40px;display:flex;flex-direction:column;opacity:0;visibility:hidden;transition:opacity .35s,visibility 0s .35s}
+.menu{position:fixed;inset:0;z-index:49;background:rgba(12,17,16,.97);backdrop-filter:blur(20px);padding:110px max(6vw,22px) 40px;display:flex;flex-direction:column;opacity:0;visibility:hidden;transition:opacity .35s,visibility 0s .35s}
 .menu.open{opacity:1;visibility:visible;transition:opacity .35s}
-.menu a{font-size:36px;font-weight:600;letter-spacing:-.03em;text-decoration:none;padding:12px 0;border-bottom:1px solid var(--line)}
+.menu a{font-size:38px;font-weight:700;letter-spacing:-.03em;text-decoration:none;padding:10px 0;border-bottom:1px solid var(--line)}
 .menu .btn{margin-top:28px;align-self:flex-start;font-size:17px;border:0;padding:0 26px}
 
 /* router + reveal */
 .page{display:none}
 .page.on{display:block;animation:pgIn .7s var(--ease)}
 @keyframes pgIn{from{opacity:0}}
-.rv{opacity:0;transform:translateY(22px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
 .rv.in{opacity:1;transform:none}
 
-/* ===== HERO: drafting sheet + Boaz's cube ===== */
-.hx{position:relative;height:260vh;background:var(--paper)}
-.hx-pin{position:sticky;top:0;height:100svh;overflow:hidden;isolation:isolate}
-.hx-grid{position:absolute;inset:0;z-index:-2;background:
-  linear-gradient(var(--paper) 0 0) padding-box,
-  repeating-linear-gradient(0deg,rgba(47,64,64,.075) 0 1px,transparent 1px 120px),
-  repeating-linear-gradient(90deg,rgba(47,64,64,.075) 0 1px,transparent 1px 120px),
-  repeating-linear-gradient(0deg,rgba(47,64,64,.035) 0 1px,transparent 1px 24px),
-  repeating-linear-gradient(90deg,rgba(47,64,64,.035) 0 1px,transparent 1px 24px);
-  background-clip:border-box;-webkit-mask:radial-gradient(120% 90% at 30% 55%,#000 40%,transparent 92%);mask:radial-gradient(120% 90% at 30% 55%,#000 40%,transparent 92%)}
-.hx-grid{background:repeating-linear-gradient(0deg,rgba(47,64,64,.075) 0 1px,transparent 1px 120px),repeating-linear-gradient(90deg,rgba(47,64,64,.075) 0 1px,transparent 1px 120px),repeating-linear-gradient(0deg,rgba(47,64,64,.035) 0 1px,transparent 1px 24px),repeating-linear-gradient(90deg,rgba(47,64,64,.035) 0 1px,transparent 1px 24px)}
-.hx-frame{position:absolute;inset:calc(var(--nav) + 14px) max(2.4vw,14px) 18px;z-index:-1;border:1px solid var(--line-2);pointer-events:none}
-.hx-frame i{position:absolute;width:14px;height:14px;border-color:var(--slate);border-style:solid;border-width:0}
-.hx-frame i:nth-child(1){top:-1px;right:-1px;border-top-width:2px;border-right-width:2px}
-.hx-frame i:nth-child(2){top:-1px;left:-1px;border-top-width:2px;border-left-width:2px}
-.hx-frame i:nth-child(3){bottom:-1px;right:-1px;border-bottom-width:2px;border-right-width:2px}
-.hx-frame i:nth-child(4){bottom:-1px;left:-1px;border-bottom-width:2px;border-left-width:2px}
-.hx-ruler{position:absolute;top:calc(var(--nav) + 22px);left:calc(max(2.4vw,14px) + 14px);display:flex;gap:18px;font:500 11px/1 var(--mono);color:var(--mute-2);letter-spacing:.08em;direction:ltr}
-.hx-stage{position:absolute;z-index:1;left:max(1vw,50% - 700px);top:calc(var(--nav) - 6svh);height:calc(106svh - var(--nav));aspect-ratio:600/1060}
-.hx-stage::before{content:"";position:absolute;left:12%;right:12%;bottom:21%;height:7%;border-radius:50%;background:radial-gradient(closest-side,rgba(30,42,42,.20),transparent);filter:blur(6px);z-index:-1}
+/* shared atmosphere */
+.atmo{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.atmo::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(243,241,236,.035) 0 1px,transparent 1px 96px),repeating-linear-gradient(90deg,rgba(243,241,236,.035) 0 1px,transparent 1px 96px);-webkit-mask:radial-gradient(90% 75% at 50% 40%,#000 30%,transparent 85%);mask:radial-gradient(90% 75% at 50% 40%,#000 30%,transparent 85%)}
+.atmo i{position:absolute;border-radius:50%;filter:blur(90px);opacity:.55}
+.atmo i:nth-child(1){width:46vw;height:46vw;background:rgba(242,196,110,.16);top:-12vw;right:-10vw}
+.atmo i:nth-child(2){width:40vw;height:40vw;background:rgba(159,208,224,.13);bottom:-14vw;left:-10vw}
+.atmo i:nth-child(3){width:26vw;height:26vw;background:rgba(226,115,93,.12);top:30%;left:30%}
+
+/* ===== HERO: title, then Boaz's cube centered ===== */
+.hx{position:relative;height:250vh}
+.hx-pin{position:sticky;top:0;height:100svh;overflow:hidden;isolation:isolate;--e:0}
+.hx-copy{position:absolute;inset:calc(var(--nav) + 3svh) 0 auto;z-index:3;display:grid;justify-items:center;text-align:center;gap:clamp(14px,2.2svh,22px);padding-inline:max(5vw,20px);opacity:calc(1 - var(--e) * 1.6);transform:translateY(calc(var(--e) * -70px));will-change:transform,opacity}
+.hx-copy .lead{max-width:60ch;margin-inline:auto}
+.hx-copy .btns{justify-content:center}
+.hx .h1{font-size:clamp(44px,min(7vw,10.5svh),116px);line-height:.98}
+.hx-stage{--w:min(81svh,96vw);--dy:17svh;--end:3svh;--k:.04;position:absolute;z-index:2;left:50%;top:calc(50% + var(--dy));width:var(--w);aspect-ratio:591/587;transform:translate(-50%,-50%) translateY(calc(var(--e) * (var(--end) - var(--dy)))) scale(calc(1 + var(--e) * var(--k)));transform-origin:50% 50%;will-change:transform}
 .hx-stage canvas,.hx-stage img{position:absolute;inset:0;width:100%;height:100%}
 .hx-stage img{object-fit:contain}
-.hx-copy{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding-top:var(--nav)}
-.hx-copy .inner{max-width:600px;display:grid;gap:26px;justify-items:start}
-.hx h1 .hl{position:relative;white-space:nowrap}
-.hx h1 .hl::after{content:"";position:absolute;inset-inline:-.04em;bottom:.08em;height:.2em;background:var(--mustard);z-index:-1;border-radius:2px;transform-origin:right;animation:hlIn 1.1s .5s var(--ease) both}
-@keyframes hlIn{from{transform:scaleX(0)}}
-.hx-trust{list-style:none;margin:8px 0 0;padding:18px 0 0;display:flex;gap:26px;flex-wrap:wrap;border-top:1px solid var(--line-2);font-size:14.5px;color:var(--mute)}
-.hx-trust b{display:block;font-size:17px;color:var(--ink);font-weight:600}
-.tblock{position:absolute;z-index:2;left:max(2.4vw + 14px,calc(50% - 700px + 2vw));bottom:18px;display:grid;grid-template-columns:auto auto auto;border:1px solid var(--slate);background:rgba(251,250,246,.9);backdrop-filter:blur(6px);font-size:13px;min-width:min(470px,46vw)}
-.tblock>div{padding:8px 12px;border-inline-start:1px solid var(--line-2);border-top:1px solid var(--line-2)}
-.tblock>div:nth-child(3n+1){border-inline-start:0}
-.tblock>div:nth-child(-n+3){border-top:0}
-.tblock small{display:block;font:500 10.5px/1.2 var(--mono);letter-spacing:.06em;color:var(--mute-2);margin-bottom:3px}
-.tblock b{font-weight:600}
-.tblock .wide{grid-column:span 2}
-.tblock .stg b{color:var(--terra)}
-.tblock .bar{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:8px 12px 10px}
-.tblock .bar i{height:3px;border-radius:3px;background:var(--line);transition:background .4s}
-.tblock .bar i.on{background:var(--slate)}
-.tb-note{transition:opacity .3s}
-.hx-hint{position:absolute;z-index:2;bottom:28px;right:max(5vw,20px);display:flex;align-items:center;gap:10px;font-size:13.5px;color:var(--mute);transition:opacity .4s}
+.hx-glow{position:absolute;z-index:1;left:50%;top:60%;width:min(90vh,110vw);height:min(70vh,90vw);transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(242,196,110,.16),rgba(159,208,224,.07) 55%,transparent);filter:blur(10px);pointer-events:none}
+.hx-floor{position:absolute;z-index:1;left:50%;bottom:6svh;width:min(60vw,640px);height:40px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.55),transparent);opacity:calc(.4 + var(--e) * .6)}
+.spec{position:absolute;z-index:3;left:50%;bottom:22px;transform:translateX(-50%);display:flex;align-items:center;gap:14px;padding:9px 10px 9px 16px;border-radius:999px;background:rgba(21,29,28,.72);backdrop-filter:blur(14px);box-shadow:inset 0 0 0 1px var(--line);font-size:14px;white-space:nowrap;opacity:calc(.35 + var(--e) * .65)}
+.spec .mono{color:var(--mustard);direction:ltr}
+.spec .sep{width:1px;height:16px;background:var(--line-2)}
+.spec .stg{color:var(--mute)}
+.spec .stg b{color:var(--text);font-weight:600}
+.spec .bar{display:flex;gap:4px}
+.spec .bar i{width:22px;height:4px;border-radius:4px;background:var(--line-2);transition:background .4s}
+.spec .bar i.on{background:var(--mustard)}
+.hx-hint{position:absolute;z-index:3;bottom:28px;right:max(4vw,20px);display:flex;align-items:center;gap:10px;font-size:13.5px;color:var(--mute);opacity:calc(1 - var(--e) * 3)}
 .hx-hint span{width:20px;height:32px;border-radius:12px;box-shadow:inset 0 0 0 1.5px var(--line-2);position:relative}
-.hx-hint span::after{content:"";position:absolute;left:50%;top:7px;width:3px;height:6px;margin-left:-1.5px;border-radius:2px;background:var(--slate);animation:wheel 1.8s var(--ease) infinite}
+.hx-hint span::after{content:"";position:absolute;left:50%;top:7px;width:3px;height:6px;margin-left:-1.5px;border-radius:2px;background:var(--mustard);animation:wheel 1.8s var(--ease) infinite}
 @keyframes wheel{to{transform:translateY(10px);opacity:0}}
-@media(max-width:1100px){.hx-copy .inner{max-width:480px}.hx-stage{left:-4vw}}
-@media(max-width:860px){
-  .hx{height:220svh}
-  .hx-stage{left:50%;transform:translateX(-50%);top:calc(var(--nav) - 6svh);height:68svh}
-  .hx-stage::before{bottom:30%}
-  .hx-copy{justify-content:flex-end;padding-top:0;padding-bottom:96px}
-  .hx-copy .inner{gap:14px;max-width:none}
-  .hx .h1{font-size:clamp(38px,10.5vw,56px)}
-  .hx .lead{font-size:16px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-  .hx-trust,.hx-hint,.hx-ruler{display:none}
-  .tblock{left:50%;transform:translateX(-50%);top:calc(var(--nav) + 12px);bottom:auto;min-width:0;width:max-content;grid-template-columns:auto auto auto;font-size:12.5px}
-  .tblock>div:nth-child(n){border:0;padding:7px 11px}
-  .tblock small{display:none}
-  .tblock .hide-m{display:none}
-  .tblock .bar{grid-column:1/-1;padding:0 11px 8px}
-  .hx-frame{inset:calc(var(--nav) + 4px) 10px 10px}
+@media(max-width:760px){
+  .hx{height:210svh}
+  .hx .h1{font-size:clamp(38px,11vw,54px)}
+  .hx-copy{gap:12px;inset-block-start:calc(var(--nav) + 2svh)}
+  .hx-copy .lead{font-size:15.5px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .hx-copy .btn{min-height:48px;padding:0 18px;font-size:15px}
+  .hx-stage{--w:118vw;--dy:18svh;--end:0svh;--k:-.19}
+  .spec{bottom:86px;font-size:12.5px;gap:10px}
+  .spec .name{display:none}
+  .hx-hint{display:none}
 }
-@media(max-height:700px) and (max-width:860px){.hx .lead{display:none}}
+@media(max-width:760px) and (max-height:700px){.hx-copy .lead{display:none}.hx-stage{--dy:14svh}}
 
-/* trust strip under hero (mobile) */
-.strip{border-block:1px solid var(--line);background:var(--card)}
-.strip ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr)}
-.strip li{padding:22px 0 22px 18px;display:flex;flex-direction:column;gap:2px;font-size:14.5px;color:var(--mute)}
-.strip li+li{border-inline-start:1px solid var(--line);padding-inline-start:22px}
-.strip b{font-size:19px;color:var(--ink);font-weight:600;letter-spacing:-.01em}
-@media(max-width:760px){.strip ul{grid-template-columns:1fr 1fr}.strip li:nth-child(3){border-inline-start:0;padding-inline-start:0}.strip li:nth-child(n+3){border-top:1px solid var(--line)}.strip li:first-child{padding-inline-start:0}}
+/* stats row */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-radius:var(--r);background:var(--card);box-shadow:inset 0 0 0 1px var(--line);overflow:hidden}
+.stats div{padding:26px 26px 24px;display:grid;gap:4px}
+.stats div+div{border-inline-start:1px solid var(--line)}
+.stats b{font-size:clamp(28px,2.6vw,40px);font-weight:800;letter-spacing:-.03em;line-height:1}
+.stats span{font-size:14.5px;color:var(--mute)}
+@media(max-width:760px){.stats{grid-template-columns:1fr 1fr}.stats div:nth-child(3){border-inline-start:0}.stats div:nth-child(n+3){border-top:1px solid var(--line)}.stats div{padding:20px}}
 
 /* section heads */
-.sec-head{display:flex;justify-content:space-between;align-items:end;gap:28px;flex-wrap:wrap;margin-bottom:clamp(40px,5vw,72px)}
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:28px;flex-wrap:wrap;margin-bottom:clamp(40px,5vw,70px)}
 .sec-head>div{display:grid;gap:18px}
 .sec-head p{max-width:44ch;margin:0;color:var(--mute)}
-.dark .sec-head p{color:#b9c3bf}
 
 /* activities */
 .acts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
-.act{position:relative;display:flex;flex-direction:column;background:var(--card);border-radius:var(--r);overflow:hidden;box-shadow:0 0 0 1px var(--line);transition:box-shadow .35s,transform .5s var(--ease)}
-.act:hover{transform:translateY(-4px);box-shadow:0 0 0 1px var(--line-2),0 30px 60px -36px rgba(30,42,42,.35)}
-.act .ph{aspect-ratio:4/4.4;overflow:hidden;background:var(--paper-2)}
+.act{position:relative;display:flex;flex-direction:column;background:var(--card);border-radius:var(--r);overflow:hidden;box-shadow:inset 0 0 0 1px var(--line);transition:transform .5s var(--ease),box-shadow .35s}
+.act:hover{transform:translateY(-6px);box-shadow:inset 0 0 0 1px var(--line-2),0 40px 70px -40px var(--c)}
+.act .ph{aspect-ratio:4/4.3;overflow:hidden;position:relative}
 .act .ph img{width:100%;height:100%;object-fit:cover;transition:transform 1.1s var(--ease)}
-.act:hover .ph img{transform:scale(1.05)}
-.act .tx{display:grid;gap:10px;padding:20px 20px 22px;flex:1;align-content:start}
-.act .mono{color:var(--mute-2)}
-.act h3{font-size:22px}
+.act .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,var(--card) 0,transparent 45%)}
+.act:hover .ph img{transform:scale(1.06)}
+.act .tx{display:grid;gap:10px;padding:0 22px 22px;margin-top:-34px;position:relative;flex:1;align-content:start}
+.act .chip{justify-self:start;font:500 11.5px/1 var(--mono);letter-spacing:.05em;padding:7px 10px;border-radius:999px;background:var(--c);color:#111}
+.act h3{font-size:24px;letter-spacing:-.025em;line-height:1.1}
 .act p{margin:0;color:var(--mute);font-size:15.5px;line-height:1.55}
-.act .ft{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:auto;padding-top:14px;border-top:1px solid var(--line)}
+.act .ft{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:auto;padding-top:16px;border-top:1px solid var(--line)}
 .act .from{font-size:14px;color:var(--mute)}
-.act .from b{font-size:20px;color:var(--ink);font-weight:600}
-.act .go{width:42px;height:42px;border-radius:50%;border:0;background:var(--slate);color:var(--cream);display:grid;place-items:center;transition:background .25s,transform .35s var(--ease)}
-.act .go:hover{background:var(--terra);transform:rotate(-8deg)}
+.act .from b{font-size:22px;color:var(--text);font-weight:700}
+.act .go{width:44px;height:44px;border-radius:50%;border:0;background:var(--text);color:#111;display:grid;place-items:center;transition:background .25s,transform .35s var(--ease)}
+.act .go:hover{background:var(--c);transform:rotate(-10deg)}
 .act .go svg{width:18px;height:18px}
-.act::before{content:"";position:absolute;top:0;inset-inline:0;height:4px;background:var(--c);z-index:1}
 @media(max-width:1060px){.acts{grid-template-columns:1fr 1fr}}
-@media(max-width:560px){.acts{grid-template-columns:1fr}.act{display:grid;grid-template-columns:120px 1fr}.act .ph{aspect-ratio:auto;height:100%}.act .tx{padding:16px}.act h3{font-size:19px}.act p{display:none}}
+@media(max-width:560px){.acts{grid-template-columns:1fr}.act .ph{aspect-ratio:16/10}}
 
-/* about split */
+/* split / photos */
 .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,7vw,110px);align-items:center}
 .split .copy{display:grid;gap:24px;justify-items:start}
-.photo{border-radius:var(--r);overflow:hidden;position:relative;background:var(--paper-2)}
+.photo{border-radius:var(--r);overflow:hidden;position:relative;background:var(--card)}
 .photo img{width:100%;height:100%;object-fit:cover}
-.photo .chip{position:absolute;bottom:14px;inset-inline-start:14px;font-size:13px;padding:6px 12px;border-radius:999px;background:rgba(251,250,246,.92);backdrop-filter:blur(8px);color:var(--ink)}
+.photo .chip{position:absolute;bottom:14px;inset-inline-start:14px;font-size:13px;padding:7px 12px;border-radius:999px;background:rgba(12,17,16,.7);backdrop-filter:blur(10px);color:var(--text)}
 .drawing{position:relative}
-.drawing img.art{position:absolute;width:46%;inset-inline-end:-6%;bottom:-12%;opacity:.95;pointer-events:none}
-.facts{display:grid;grid-template-columns:repeat(3,auto);gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);width:100%}
+.drawing img.art{position:absolute;width:44%;inset-inline-end:-7%;bottom:-14%;pointer-events:none;opacity:.9}
+.facts{display:grid;grid-template-columns:repeat(3,auto);border-top:1px solid var(--line);border-bottom:1px solid var(--line);width:100%}
 .facts div{padding:16px 0;display:grid;gap:2px}
 .facts div+div{border-inline-start:1px solid var(--line);padding-inline-start:20px}
-.facts b{font-size:28px;font-weight:600;letter-spacing:-.02em}
+.facts b{font-size:30px;font-weight:800;letter-spacing:-.03em}
 .facts span{font-size:14px;color:var(--mute)}
 @media(max-width:900px){.split{grid-template-columns:1fr}}
 
-/* suitcases teaser + full */
+/* suitcases */
 .cases-t{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(40px,6vw,90px);align-items:center}
 .cases-t .copy{display:grid;gap:22px;justify-items:start}
 .minis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 @media(max-width:900px){.cases-t{grid-template-columns:1fr}}
 .case-bar{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:22px}
-.case-tabs,.case-f{display:flex;gap:4px;padding:4px;border-radius:999px;background:rgba(251,249,243,.06);box-shadow:inset 0 0 0 1px rgba(251,249,243,.12)}
-.case-tabs button,.cf{white-space:nowrap;border:0;min-height:42px;padding:0 18px;border-radius:999px;background:none;color:#b9c3bf;font-size:15px;font-weight:500;transition:background .25s,color .25s}
+.case-tabs,.case-f{display:flex;gap:4px;padding:4px;border-radius:999px;background:rgba(243,241,236,.05);box-shadow:inset 0 0 0 1px var(--line)}
+.case-tabs button,.cf{white-space:nowrap;border:0;min-height:42px;padding:0 18px;border-radius:999px;background:none;color:#c3cbc8;font-size:15px;font-weight:500;transition:background .25s,color .25s}
 .case-tabs button small{opacity:.6;margin-inline-start:6px;font-family:var(--mono);font-size:12px}
-.case-tabs button.on,.cf.on{background:var(--cream);color:var(--ink)}
+.case-tabs button.on,.cf.on{background:var(--text);color:#111}
 .case-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px}
-.pz{color:inherit;position:relative;display:grid;gap:4px;align-content:start;min-height:112px;padding:14px 16px;border-radius:14px;background:rgba(251,249,243,.04);box-shadow:inset 0 0 0 1px rgba(251,249,243,.1);text-decoration:none;animation:pzIn .5s var(--ease) both;animation-delay:calc(var(--i)*12ms);transition:background .25s}
-.pz:hover{background:rgba(251,249,243,.08)}
+.pz{color:inherit;position:relative;display:grid;gap:4px;align-content:start;min-height:114px;padding:15px 16px;border-radius:16px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line);text-decoration:none;animation:pzIn .5s var(--ease) both;animation-delay:calc(var(--i)*12ms);transition:background .25s,transform .3s var(--ease)}
+.pz:hover{background:var(--card-2);transform:translateY(-2px)}
 @keyframes pzIn{from{opacity:0;transform:translateY(8px)}}
-.pz .mono{font-size:11.5px;color:#8fa29c;direction:ltr;text-align:right}
-.pz::after{content:"";position:absolute;top:15px;inset-inline-end:16px;width:10px;height:10px;border-radius:2px;background:var(--c)}
+.pz .mono{font-size:11.5px;color:var(--mute-2);direction:ltr;text-align:right}
+.pz::after{content:"";position:absolute;top:16px;inset-inline-end:16px;width:10px;height:10px;border-radius:2px;background:var(--c)}
 .pz.d3{--c:var(--mustard)}.pz.d2{--c:var(--sky)}.pz.d2::after{border-radius:50%}
 .pz b{font-size:16px;line-height:1.3;font-weight:500;margin-top:4px}
-.pz small{font-size:13px;color:#8fa29c;margin-top:auto}
-.pz.hl{background:rgba(232,182,90,.12);box-shadow:inset 0 0 0 1.5px var(--mustard)}
+.pz small{font-size:13px;color:var(--mute-2);margin-top:auto}
+.pz.hl{background:linear-gradient(160deg,rgba(242,196,110,.16),var(--card));box-shadow:inset 0 0 0 1.5px var(--mustard)}
 .pz.hl small{color:var(--mustard)}
-@media(max-width:600px){.case-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.pz{min-height:100px;padding:12px}.case-tabs button{padding:0 13px}.case-tabs button small{display:none}}
+@media(max-width:600px){.case-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.pz{min-height:102px;padding:12px}.case-tabs button{padding:0 13px}.case-tabs button small{display:none}}
 
-/* shop rail + cards */
+/* product cards: one uniform stage for every product */
 .arrows{display:flex;gap:8px}
-.arrows button{width:48px;height:48px;border-radius:50%;border:0;background:transparent;box-shadow:inset 0 0 0 1.5px var(--line-2);display:grid;place-items:center;transition:box-shadow .25s,background .25s}
-.arrows button:hover{background:var(--slate);color:var(--cream);box-shadow:none}
+.arrows button{width:50px;height:50px;border-radius:50%;border:0;background:rgba(243,241,236,.06);box-shadow:inset 0 0 0 1px var(--line);display:grid;place-items:center;transition:background .25s,color .25s}
+.arrows button:hover{background:var(--text);color:#111}
 .arrows svg{width:20px;height:20px}
-.rail{display:grid;grid-auto-flow:column;grid-auto-columns:min(68vw,270px);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;scrollbar-width:none}
+.rail{display:grid;grid-auto-flow:column;grid-auto-columns:min(70vw,290px);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;scrollbar-width:none}
 .rail::-webkit-scrollbar{display:none}
 .rail>*{scroll-snap-align:start}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:clamp(14px,1.6vw,22px)}
-.card{display:flex;flex-direction:column;gap:12px;cursor:pointer;color:inherit;text-align:start}
-.card .im{position:relative;aspect-ratio:1;border-radius:var(--r);background:var(--card);box-shadow:0 0 0 1px var(--line);overflow:hidden}
-.card .im img{width:100%;height:100%;object-fit:contain;padding:8%;transition:transform .8s var(--ease)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:clamp(14px,1.6vw,20px)}
+.card{display:flex;flex-direction:column;gap:14px;cursor:pointer;color:inherit;text-align:start;padding:10px 10px 16px;border-radius:calc(var(--r) + 6px);background:var(--card);box-shadow:inset 0 0 0 1px var(--line);transition:box-shadow .3s,transform .45s var(--ease)}
+.card:hover{transform:translateY(-4px);box-shadow:inset 0 0 0 1px var(--line-2)}
+.card .im,.pd-img,.mosaic button{position:relative;aspect-ratio:1;border-radius:var(--r);overflow:hidden;background:radial-gradient(70% 60% at 50% 42%,#3a4846,#202b2a 62%,#18201f)}
+.card .im img,.pd-img img,.mosaic img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.card .im.cut img,.pd-img.cut img,.mosaic .cut img{object-fit:contain;padding:9%;filter:drop-shadow(0 22px 18px rgba(0,0,0,.5))}
+.card .im::after{content:"";position:absolute;left:18%;right:18%;bottom:9%;height:8%;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.45),transparent);z-index:0}
+.card .im:not(.cut)::after{display:none}
+.card .im img{position:relative;z-index:1}
 .card:hover .im img{transform:scale(1.06)}
-.card .badge{position:absolute;top:12px;inset-inline-start:12px;font-size:12px;font-weight:500;padding:5px 10px;border-radius:999px;background:var(--slate);color:var(--cream)}
-.card .badge.sale{background:var(--terra);color:#fff}
-.card .badge.oos{background:var(--paper-2);color:var(--mute)}
-.card .add{position:absolute;bottom:12px;inset-inline-end:12px;width:42px;height:42px;border-radius:50%;border:0;background:var(--slate);color:var(--cream);display:grid;place-items:center;opacity:0;transform:translateY(8px);transition:.4s var(--ease)}
+.card .badge{position:absolute;z-index:2;top:12px;inset-inline-start:12px;font-size:12px;font-weight:600;padding:6px 11px;border-radius:999px;background:var(--text);color:#111}
+.card .badge.sale{background:var(--mustard)}
+.card .badge.oos{background:rgba(12,17,16,.7);color:var(--mute)}
+.card .add{position:absolute;z-index:2;bottom:12px;inset-inline-end:12px;width:44px;height:44px;border-radius:50%;border:0;background:var(--mustard);color:#111;display:grid;place-items:center;opacity:0;transform:translateY(8px);transition:.4s var(--ease)}
 .card:hover .add,.card:focus-within .add{opacity:1;transform:none}
 @media(hover:none){.card .add{opacity:1;transform:none}}
 .card .add svg{width:18px;height:18px}
-.card h3{font-size:16px;font-weight:500;letter-spacing:-.005em;line-height:1.35}
-.card .meta{display:flex;justify-content:space-between;gap:8px;align-items:baseline;font-size:15px}
-.price{font-weight:600;white-space:nowrap}
+.card h3{font-size:16.5px;font-weight:500;letter-spacing:-.01em;line-height:1.35;padding-inline:6px}
+.card .meta{display:flex;justify-content:space-between;gap:8px;align-items:baseline;font-size:15px;padding-inline:6px;margin-top:auto}
+.card .meta .mono{color:var(--mute-2)!important}
+.price{font-weight:700;white-space:nowrap}
 .price s{color:var(--mute-2);font-weight:400;margin-inline-start:6px;font-size:.9em}
-.card.dim .im img{opacity:.5;filter:grayscale(.5)}
+.card.dim .im img{opacity:.45;filter:grayscale(.6)}
+@media(max-width:600px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.card{padding:6px 6px 12px;gap:10px}.card h3{font-size:14.5px}.card .meta{flex-direction:column;gap:2px;font-size:14px}.card .add{width:38px;height:38px;bottom:8px;inset-inline-end:8px}}
 
-/* bot section (its own) */
+/* bot section */
 .botsec{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,380px);gap:clamp(40px,7vw,120px);align-items:center}
 .botsec .copy{display:grid;gap:22px;justify-items:start}
 .ticks{list-style:none;padding:0;margin:4px 0 8px;display:grid;gap:12px}
 .ticks li{display:flex;gap:12px;align-items:flex-start}
-.ticks li::before{content:"";flex:none;width:20px;height:20px;margin-top:4px;border-radius:6px;background:var(--wa-d) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l4 4 10-10'/%3E%3C/svg%3E") center/12px no-repeat}
-.phone{width:100%;max-width:360px;margin-inline:auto;aspect-ratio:9/18.5;border-radius:46px;background:#0d1111;padding:10px;box-shadow:0 0 0 1px #34403f,0 60px 120px -50px rgba(0,0,0,.8)}
+.ticks li::before{content:"";flex:none;width:20px;height:20px;margin-top:4px;border-radius:6px;background:var(--mustard) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23111' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l4 4 10-10'/%3E%3C/svg%3E") center/12px no-repeat}
+.botsec .ticks li::before{background-color:var(--wa)}
+.phone{width:100%;max-width:360px;margin-inline:auto;aspect-ratio:9/18.5;border-radius:46px;background:#050707;padding:10px;box-shadow:0 0 0 1.5px #2a3433,0 60px 120px -40px #000,0 0 140px -40px rgba(37,211,102,.35)}
 .phone .screen{height:100%;border-radius:37px;overflow:hidden;display:flex;flex-direction:column}
 @media(max-width:900px){.botsec{grid-template-columns:1fr}.phone{max-width:300px}}
 
-/* chat (shared by demo + widget) */
-.chat{display:flex;flex-direction:column;height:100%;background:#efe7de;color:#111}
+/* chat */
+.chat{display:flex;flex-direction:column;height:100%;background:#efe7de;color:#111;color-scheme:light}
 .ch-top{display:flex;align-items:center;gap:12px;padding:14px 16px;background:var(--wa-d);color:#fff}
 .ch-top .av{width:40px;height:40px;border-radius:50%;background:#fff;display:grid;place-items:center;flex:none}
 .ch-top b{display:block;font-size:15.5px;font-weight:600;line-height:1.2}
@@ -294,7 +280,7 @@ footer .lg{font-size:18px;color:var(--cream)}
 .msg time{display:block;font-size:11px;color:#7b8288;text-align:end;margin-top:2px}
 .msg.bot{background:#fff;align-self:flex-start;border-start-start-radius:3px}
 .msg.me{background:#d9fdd3;align-self:flex-end;border-start-end-radius:3px}
-.msg.sum{border-inline-start:4px solid var(--mustard)}
+.msg.sum{border-inline-start:4px solid var(--mustard-d)}
 .typing{align-self:flex-start;background:#fff;border-radius:12px;padding:12px 14px;display:flex;gap:4px}
 .typing i{width:7px;height:7px;border-radius:50%;background:#9aa0a6;animation:bl 1s infinite}
 .typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
@@ -313,72 +299,91 @@ footer .lg{font-size:18px;color:var(--cream)}
 .ch-in button{width:46px;height:46px;border-radius:50%;border:0;background:var(--wa-d);color:#fff;display:grid;place-items:center}
 .ch-in button svg{width:18px;height:18px;transform:scaleX(-1)}
 
-/* studio */
+/* studio (cream band for warmth) */
 .visit{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(36px,6vw,90px);align-items:end}
-.visit .copy{display:grid;gap:18px}
-.where{margin:8px 0 18px;border-top:1px solid var(--line)}
-.where div{display:grid;grid-template-columns:130px 1fr;gap:16px;padding:14px 0;border-bottom:1px solid var(--line);align-items:baseline}
-.where dt{color:var(--mute);font-size:14.5px}
+.visit .copy{display:grid;gap:18px;justify-items:start}
+.where{margin:8px 0 18px;border-top:1px solid rgba(22,32,30,.14);width:100%}
+.where div{display:grid;grid-template-columns:130px 1fr;gap:16px;padding:14px 0;border-bottom:1px solid rgba(22,32,30,.14);align-items:baseline}
+.where dt{color:#6a7571;font-size:14.5px}
 .where dd{margin:0;font-size:clamp(17px,1.4vw,19px);font-weight:500}
 .hours{width:100%;border-collapse:collapse;font-size:15.5px;margin-top:12px}
 .hours td{padding:11px 0;border-bottom:1px solid var(--line)}
-.hours td:last-child{text-align:left;direction:ltr;white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--mute)}
-.hours tr.today td{font-weight:600;color:var(--ink)}
+.cream .hours td{border-color:rgba(22,32,30,.14)}
+.hours td:last-child{text-align:left;direction:ltr;white-space:nowrap;font-variant-numeric:tabular-nums;opacity:.75}
+.hours tr.today td{font-weight:700;opacity:1}
 .hours tr.today td:first-child::after{content:" · היום";color:var(--terra);font-weight:500}
 .room{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);grid-template-rows:clamp(240px,32vw,500px);gap:12px;margin-top:clamp(48px,6vw,90px)}
 .room figure{margin:0;height:100%}
+.cream .photo .chip{background:rgba(242,238,230,.9);color:#16201e}
 @media(max-width:860px){.visit{grid-template-columns:1fr}}
 @media(max-width:760px){.room{grid-template-columns:1fr;grid-template-rows:auto}.room figure{aspect-ratio:2/1.1}}
 @media(max-width:520px){.where div{grid-template-columns:1fr;gap:2px}}
 
 /* closer + footer */
-.closer{position:relative;overflow:hidden;background:var(--paper-2);text-align:center;isolation:isolate}
+.closer{position:relative;overflow:hidden;text-align:center;isolation:isolate}
 .closer .wrap{display:grid;justify-items:center;gap:30px}
-.closer img.art{position:absolute;z-index:-1;width:min(420px,46vw);opacity:.16;left:4vw;bottom:-60px;transform:rotate(-8deg)}
-.closer img.art+img.art{left:auto;right:5vw;top:-80px;bottom:auto;transform:rotate(172deg) scaleX(-1);width:min(300px,34vw)}
-footer{background:var(--deep);color:#a8b4b0;padding:80px 0 34px;font-size:15px}
+.closer img.art{position:absolute;z-index:-1;width:min(420px,44vw);opacity:.12;left:4vw;bottom:-70px;transform:rotate(-8deg)}
+.closer img.art+img.art{left:auto;right:5vw;top:-90px;bottom:auto;transform:rotate(172deg) scaleX(-1);width:min(300px,32vw)}
+footer{background:#080c0b;color:var(--mute);padding:80px 0 34px;font-size:15px;border-top:1px solid var(--line)}
 .foot{display:grid;grid-template-columns:1.5fr repeat(3,minmax(0,1fr));gap:34px}
-.foot h4{color:var(--cream);font-size:13px;font-family:var(--mono);font-weight:500;letter-spacing:.08em;margin-bottom:16px}
+.foot h4{color:var(--text);font-size:12.5px;font-family:var(--mono);font-weight:500;letter-spacing:.08em;margin-bottom:16px}
 .foot ul{list-style:none;padding:0;margin:0;display:grid;gap:10px}
 .foot a{text-decoration:none;transition:color .2s}
-.foot a:hover{color:var(--cream)}
-.foot .logo{color:var(--cream)}
-.legal{margin-top:56px;padding-top:22px;border-top:1px solid #2f3b3b;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:13px}
+.foot a:hover{color:var(--text)}
+.legal{margin-top:56px;padding-top:22px;border-top:1px solid var(--line);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:13px;color:var(--mute-2)}
 .legal a{text-decoration:underline;text-underline-offset:3px}
 @media(max-width:760px){.foot{grid-template-columns:1fr 1fr}.foot>div:first-child{grid-column:1/-1}}
 
-/* inner page heads */
-.phead{padding:calc(var(--nav) + 70px) 0 40px}
-.phead .lead{margin-top:22px}
-.crumbs{font:500 12.5px/1 var(--mono);letter-spacing:.04em;color:var(--mute-2);margin-bottom:22px}
-.crumbs a{text-decoration:none}
-.pcover{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(30px,5vw,80px);align-items:end;padding:calc(var(--nav) + 60px) 0 clamp(60px,7vw,100px)}
-.pcover .copy{display:grid;gap:22px;justify-items:start}
-.pcover .photo{aspect-ratio:1080/600}
-@media(max-width:900px){.pcover{grid-template-columns:1fr}}
+/* ===== inner pages ===== */
+.ph-hero{position:relative;isolation:isolate;overflow:hidden;padding:calc(var(--nav) + clamp(60px,9vw,120px)) 0 clamp(50px,6vw,80px);text-align:center}
+.ph-hero .wrap{display:grid;justify-items:center;gap:22px}
+.ph-hero .lead{margin-inline:auto}
+.crumbs{font:500 12.5px/1 var(--mono);letter-spacing:.05em;color:var(--mute-2)}
+.crumbs a{text-decoration:none;color:var(--mute)}
+.ph-hero .btns{justify-content:center;margin-top:6px}
+.cover{position:relative;margin-top:clamp(40px,5vw,70px);border-radius:28px;overflow:hidden;aspect-ratio:21/9;box-shadow:0 0 0 1px var(--line),0 60px 120px -60px #000}
+.cover img{width:100%;height:100%;object-fit:cover}
+.cover::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(12,17,16,.5),transparent 40%)}
+.cover .chip{position:absolute;z-index:1;bottom:18px;inset-inline-start:18px;font-size:13px;padding:7px 12px;border-radius:999px;background:rgba(12,17,16,.7);backdrop-filter:blur(10px)}
+@media(max-width:760px){.cover{aspect-ratio:4/3;border-radius:20px}}
+.subnav{position:sticky;top:var(--nav);z-index:12;background:rgba(12,17,16,.82);backdrop-filter:blur(16px);border-block:1px solid var(--line)}
+.subnav .wrap{display:flex;gap:6px;overflow-x:auto;padding-block:10px;scrollbar-width:none}
+.subnav .wrap::-webkit-scrollbar{display:none}
+.subnav a{flex:none;padding:9px 16px;border-radius:999px;text-decoration:none;font-size:15px;color:#c3cbc8;box-shadow:inset 0 0 0 1px var(--line);transition:background .25s,color .25s}
+.subnav a:hover{background:var(--text);color:#111}
 
-/* workshops */
-.fmt{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(30px,6vw,96px);align-items:center;padding-block:clamp(40px,5vw,70px);border-top:1px solid var(--line)}
-.fmt:first-child{border-top:0}
-.fmt:nth-child(even) .photo{order:2}
-.fmt .photo{aspect-ratio:5/4}
-.fmt .copy{display:grid;gap:18px;justify-items:start}
-.fmt .ticks li::before{background-color:var(--slate)}
-@media(max-width:860px){.fmt{grid-template-columns:1fr}.fmt:nth-child(even) .photo{order:0}}
-.ptab{display:grid;border-radius:var(--r);overflow:hidden;background:var(--card);box-shadow:0 0 0 1px var(--line)}
-.pr{display:grid;grid-template-columns:1.4fr 1fr 1fr;align-items:center;gap:16px;padding:20px 26px;border-top:1px solid var(--line);position:relative}
-.pr:not(.ph)::before{content:"";position:absolute;inset-inline-start:0;top:20px;bottom:20px;width:3px;border-radius:0 3px 3px 0;background:var(--c)}
-.pr.ph{border:0;background:var(--slate);color:var(--cream);font:500 12.5px/1.2 var(--mono);letter-spacing:.05em;padding-block:14px}
-.pr b{font-size:clamp(17px,1.4vw,19px);font-weight:500}
-.pr em{font-style:normal;font-weight:600;font-size:clamp(24px,2.3vw,32px);letter-spacing:-.02em;margin-inline-end:4px;color:var(--ink)}
-.pr span{color:var(--mute)}.pr span:first-child{color:var(--ink)}
-.pr.ph span,.pr.ph span:first-child{color:#c9d3cf}
+/* workshops formats as cards */
+.fmts{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.fmt{display:grid;grid-template-rows:auto 1fr;background:var(--card);border-radius:28px;overflow:hidden;box-shadow:inset 0 0 0 1px var(--line);transition:box-shadow .35s}
+.fmt:hover{box-shadow:inset 0 0 0 1px var(--line-2),0 40px 80px -50px var(--c)}
+.fmt .photo{aspect-ratio:16/9;border-radius:0}
+.fmt .copy{display:grid;gap:16px;padding:clamp(22px,2.6vw,34px);align-content:start;justify-items:start}
+.fmt .chip{font:500 11.5px/1 var(--mono);letter-spacing:.05em;padding:7px 10px;border-radius:999px;background:var(--c);color:#111}
+.fmt h2{font-size:clamp(28px,2.6vw,40px)}
+.fmt .lead{font-size:16.5px}
+.fmt .ticks{margin:0;font-size:15.5px;color:#d3d9d6}
+.fmt .ticks li::before{background-color:var(--c)}
+.fmt .row{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;width:100%;margin-top:auto;padding-top:18px;border-top:1px solid var(--line)}
+.fmt .row .p{font-size:14px;color:var(--mute)}
+.fmt .row .p b{font-size:26px;font-weight:800;color:var(--text);letter-spacing:-.02em}
+@media(max-width:900px){.fmts{grid-template-columns:1fr}}
+
+/* pricing */
+.pwrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,300px);gap:clamp(30px,5vw,70px);align-items:start}
+.pwrap .art{width:100%;margin-top:10px}
+.ptab{display:grid;border-radius:var(--r);overflow:hidden;background:var(--card);box-shadow:inset 0 0 0 1px var(--line)}
+.pr{display:grid;grid-template-columns:1.4fr 1fr 1fr;align-items:center;gap:16px;padding:22px 26px;border-top:1px solid var(--line);position:relative;transition:background .25s}
+.pr:not(.ph):hover{background:var(--card-2)}
+.pr:not(.ph)::before{content:"";position:absolute;inset-inline-start:0;top:22px;bottom:22px;width:3px;border-radius:0 3px 3px 0;background:var(--c)}
+.pr.ph{border:0;background:var(--card-3);font:500 12.5px/1.2 var(--mono);letter-spacing:.05em;padding-block:14px}
+.pr b{font-size:clamp(17px,1.4vw,19px);font-weight:600}
+.pr em{font-style:normal;font-weight:800;font-size:clamp(26px,2.4vw,34px);letter-spacing:-.02em;margin-inline-end:4px;color:var(--text)}
+.pr span{color:var(--mute)}.pr span:first-child{color:var(--text)}
+.pr.ph span,.pr.ph span:first-child{color:var(--mute)}
 .pnotes{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px}
-.pnotes div{padding:20px 22px;border-radius:var(--r);background:var(--paper-2)}
+.pnotes div{padding:20px 22px;border-radius:var(--r);background:var(--card);box-shadow:inset 0 0 0 1px var(--line)}
 .pnotes b{font-weight:600}
 .pnotes p{margin:6px 0 0;font-size:15px;color:var(--mute)}
-.pwrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,300px);gap:clamp(30px,5vw,70px);align-items:start}
-.pwrap .art{width:100%;opacity:.9;margin-top:10px}
 @media(max-width:960px){.pwrap{grid-template-columns:1fr}.pwrap .art{display:none}}
 @media(max-width:760px){.pr{grid-template-columns:1fr 1fr;padding:16px 18px}.pr span:first-child{grid-column:1/-1}.pr.ph span:first-child{display:none}.pnotes{grid-template-columns:1fr}}
 .gallery{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:250px 250px;gap:12px}
@@ -386,145 +391,160 @@ footer{background:var(--deep);color:#a8b4b0;padding:80px 0 34px;font-size:15px}
 @media(max-width:760px){.gallery{grid-template-columns:1fr 1fr;grid-template-rows:200px 160px 160px}.gallery .photo:first-child{grid-column:1/-1;grid-row:auto}.gallery .photo:last-child{display:none}}
 .faq{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(30px,5vw,80px)}
 .faq>div:first-child{display:grid;gap:18px;align-content:start}
-.faq details{border-bottom:1px solid var(--line);padding:20px 0}
-.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;align-items:center;font-size:clamp(17px,1.4vw,20px);font-weight:500}
+.faq details{border-radius:18px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line);padding:18px 22px;margin-bottom:10px}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;align-items:center;font-size:clamp(17px,1.4vw,19px);font-weight:500}
 .faq summary::-webkit-details-marker{display:none}
-.faq summary::after{content:"";flex:none;width:28px;height:28px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--line-2);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' stroke='%231e2a2a' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M12 7v10M7 12h10'/%3E%3C/svg%3E") center/14px no-repeat;transition:transform .35s var(--ease)}
+.faq summary::after{content:"";flex:none;width:30px;height:30px;border-radius:50%;background:var(--mustard) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' stroke='%23111' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M12 7v10M7 12h10'/%3E%3C/svg%3E") center/14px no-repeat;transition:transform .35s var(--ease)}
 .faq details[open] summary::after{transform:rotate(45deg)}
-.faq details p{margin:12px 0 0;color:var(--mute);max-width:60ch}
-.faq p a{color:var(--terra)}
+.faq details p{margin:12px 0 2px;color:var(--mute);max-width:60ch}
+.faq p a{color:var(--mustard)}
 @media(max-width:860px){.faq{grid-template-columns:1fr}}
 
 /* about */
-.quote{font-size:clamp(30px,3.8vw,56px);font-weight:500;letter-spacing:-.03em;line-height:1.15;max-width:22ch;margin:0}
-.quote em{font-style:normal;background:linear-gradient(transparent 70%,rgba(232,182,90,.55) 70%)}
-.vals{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:clamp(50px,6vw,90px);border-top:1px solid var(--line)}
-.val{padding:28px 28px 0 0;display:grid;gap:10px}
-.val+.val{border-inline-start:1px solid var(--line);padding-inline-start:28px}
-.val:first-child{padding-inline-start:0}
+.quote{font-size:clamp(30px,4vw,60px);font-weight:700;letter-spacing:-.035em;line-height:1.12;max-width:20ch;margin:0 auto;text-align:center}
+.quote em{font-style:normal}
+.vals{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:clamp(50px,6vw,90px)}
+.val{padding:28px;border-radius:var(--r);background:var(--card);box-shadow:inset 0 0 0 1px var(--line);display:grid;gap:10px;position:relative;overflow:hidden}
+.val::before{content:"";position:absolute;top:0;inset-inline:0;height:3px;background:var(--c)}
 .val .mono{color:var(--mute-2)}
-.val b{font-size:24px;font-weight:600;letter-spacing:-.02em}
+.val b{font-size:26px;font-weight:700;letter-spacing:-.02em}
 .val p{margin:0;color:var(--mute)}
-@media(max-width:760px){.vals{grid-template-columns:1fr}.val+.val{border-inline-start:0;border-top:1px solid var(--line);padding-inline-start:0}.val{padding:22px 0}}
+@media(max-width:760px){.vals{grid-template-columns:1fr}}
+.steps{display:grid;grid-template-columns:1fr 1fr;gap:14px;counter-reset:s}
+.step{padding:26px;border-radius:var(--r);background:var(--card);box-shadow:inset 0 0 0 1px var(--line);display:grid;gap:10px;counter-increment:s}
+.step::before{content:"0" counter(s);font:500 13px/1 var(--mono);color:var(--mustard)}
+.step b{font-size:21px;font-weight:700}
+.step p{margin:0;color:var(--mute);font-size:15.5px}
+@media(max-width:520px){.steps{grid-template-columns:1fr}}
 .mosaic{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
-.mosaic button{aspect-ratio:1;border:0;padding:0;border-radius:14px;background:var(--card);box-shadow:0 0 0 1px var(--line);overflow:hidden}
-.mosaic img{width:100%;height:100%;object-fit:contain;padding:9%;transition:transform .6s var(--ease)}
+.mosaic button{border:0;padding:0}
 .mosaic button:hover img{transform:scale(1.08)}
 @media(max-width:760px){.mosaic{grid-template-columns:repeat(3,1fr)}}
 
-/* shop page */
-.toolbar{position:sticky;top:var(--nav);z-index:10;background:rgba(244,241,234,.9);backdrop-filter:blur(14px);padding:12px 0;margin-bottom:28px;border-bottom:1px solid var(--line)}
+/* shop toolbar */
+.toolbar{position:sticky;top:var(--nav);z-index:10;background:rgba(12,17,16,.85);backdrop-filter:blur(16px);padding:12px 0;margin-bottom:28px;border-block:1px solid var(--line)}
 .toolbar .wrap{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
 .chips{display:flex;gap:6px;flex-wrap:wrap}
-.fchip{border:0;min-height:40px;padding:0 16px;border-radius:999px;background:transparent;box-shadow:inset 0 0 0 1px var(--line-2);color:var(--ink);font-size:15px;white-space:nowrap;transition:background .25s,color .25s}
-.fchip.on{background:var(--slate);color:var(--cream);box-shadow:none}
+.fchip{border:0;min-height:42px;padding:0 17px;border-radius:999px;background:rgba(243,241,236,.05);box-shadow:inset 0 0 0 1px var(--line);font-size:15px;white-space:nowrap;transition:background .25s,color .25s}
+.fchip.on{background:var(--text);color:#111;box-shadow:none}
 .fchip small{opacity:.55;margin-inline-start:5px;font-family:var(--mono);font-size:12px}
 .tb-end{margin-inline-start:auto;display:flex;gap:14px;align-items:center}
-.switch{display:flex;align-items:center;gap:8px;font-size:15px;cursor:pointer;white-space:nowrap}
-.switch input{appearance:none;width:40px;height:23px;border-radius:999px;background:var(--line-2);position:relative;cursor:pointer;transition:background .25s;margin:0}
-.switch input::after{content:"";position:absolute;top:3px;inset-inline-start:3px;width:17px;height:17px;border-radius:50%;background:#fff;transition:transform .3s var(--ease)}
-.switch input:checked{background:var(--slate)}
-.switch input:checked::after{transform:translateX(-17px)}
-.sel{min-height:40px;border-radius:999px;border:0;box-shadow:inset 0 0 0 1px var(--line-2);background:transparent;padding:0 14px;font-size:15px}
+.switch{display:flex;align-items:center;gap:8px;font-size:15px;cursor:pointer;white-space:nowrap;color:var(--mute)}
+.switch input{appearance:none;width:42px;height:24px;border-radius:999px;background:var(--card-3);position:relative;cursor:pointer;transition:background .25s;margin:0}
+.switch input::after{content:"";position:absolute;top:3px;inset-inline-start:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:transform .3s var(--ease)}
+.switch input:checked{background:var(--mustard)}
+.switch input:checked::after{transform:translateX(-18px)}
+.sel{min-height:42px;border-radius:999px;border:0;background:rgba(243,241,236,.05);box-shadow:inset 0 0 0 1px var(--line);padding:0 14px;font-size:15px}
+.sel option{color:#111}
 .empty{padding:60px 0;text-align:center;color:var(--mute)}
+@media(max-width:700px){.toolbar .chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;width:100%}.tb-end{margin-inline-start:0}}
 
 /* contact */
-.cgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(30px,5vw,70px)}
-.crow{display:flex;align-items:center;gap:18px;padding:20px 0;border-bottom:1px solid var(--line);text-decoration:none}
-.crow i{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:var(--card);box-shadow:inset 0 0 0 1px var(--line);flex:none;font-style:normal}
+.cgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.ctiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.crow{display:grid;gap:14px;align-content:space-between;min-height:150px;padding:22px;border-radius:var(--r);background:var(--card);box-shadow:inset 0 0 0 1px var(--line);text-decoration:none;transition:background .25s,transform .4s var(--ease)}
+.crow:hover{background:var(--card-2);transform:translateY(-3px)}
+.crow.wide{grid-column:1/-1;background:linear-gradient(140deg,#0f6b5e,#0b4d44);box-shadow:none;min-height:170px}
+.crow i{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:rgba(243,241,236,.07);font-style:normal}
+.crow.wide i{background:var(--wa)}
 .crow i svg{width:22px;height:22px}
 .crow small{display:block;color:var(--mute);font-size:13.5px}
-.crow b{font-size:clamp(18px,1.6vw,22px);font-weight:500}
-.crow .arr{margin-inline-start:auto;opacity:.4;transition:transform .3s var(--ease),opacity .3s}
-.crow:hover .arr{opacity:1;transform:translateX(-6px)}
-.form{padding:clamp(24px,3vw,40px);border-radius:24px;background:var(--card);box-shadow:0 0 0 1px var(--line);display:grid;gap:16px;align-content:start}
-.form h2{font-size:30px}
+.crow.wide small{color:#bfe8dc}
+.crow b{font-size:clamp(17px,1.5vw,21px);font-weight:600;word-break:break-word}
+.hcard{margin-top:10px;padding:22px;border-radius:var(--r);background:var(--card);box-shadow:inset 0 0 0 1px var(--line)}
+.form{padding:clamp(24px,3vw,40px);border-radius:28px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line);display:grid;gap:16px;align-content:start;position:sticky;top:110px}
+.form h2{font-size:32px}
 .field{display:grid;gap:6px;font-size:14px;color:var(--mute)}
-.field input,.field textarea,.field select{min-height:50px;border-radius:12px;border:1px solid var(--line-2);background:#fff;padding:0 14px;font-size:16px;color:var(--ink)}
-.field textarea{padding:12px 14px;min-height:120px;resize:vertical}
-.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--slate);outline:none;box-shadow:0 0 0 3px rgba(47,64,64,.12)}
-.ok{display:none;padding:16px;border-radius:14px;background:#e8f4ee;color:#0c5a3a;font-size:15px}
+.field input,.field textarea,.field select{min-height:52px;border-radius:14px;border:0;box-shadow:inset 0 0 0 1px var(--line-2);background:var(--bg-2);padding:0 14px;font-size:16px;color:var(--text)}
+.field select option{color:#111}
+.field textarea{padding:12px 14px;min-height:130px;resize:vertical}
+.field input:focus,.field textarea:focus,.field select:focus{outline:none;box-shadow:inset 0 0 0 1.5px var(--mustard)}
+.ok{display:none;padding:16px;border-radius:14px;background:rgba(79,209,139,.12);color:#9fe7c1;font-size:15px}
 .ok.show{display:block}
-@media(max-width:860px){.cgrid{grid-template-columns:1fr}}
+@media(max-width:860px){.cgrid{grid-template-columns:1fr}.form{position:static}}
+@media(max-width:420px){.ctiles{grid-template-columns:1fr}}
 
 /* access */
-.doc{max-width:820px}
+.doc{max-width:820px;margin-inline:auto}
 .doc h2{font-size:clamp(24px,2.4vw,32px);margin:44px 0 12px}
-.doc p,.doc li{color:#3d4845;font-size:17px}
-.doc a{color:var(--terra)}
-.acc-key{padding:26px 28px;border-radius:var(--r);background:var(--slate);color:var(--cream)}
-.acc-key b{font-size:clamp(22px,2.2vw,28px);font-weight:600}
-.acc-key p{margin:10px 0 0;color:#c9d3cf}
+.doc p,.doc li{color:#c9d0cd;font-size:17px}
+.doc a{color:var(--mustard)}
+.acc-key{padding:28px 30px;border-radius:var(--r);background:linear-gradient(150deg,rgba(242,196,110,.14),var(--card));box-shadow:inset 0 0 0 1px rgba(242,196,110,.35)}
+.acc-key b{font-size:clamp(22px,2.2vw,30px);font-weight:700}
+.acc-key p{margin:10px 0 0;color:#d6dbd8}
 
 /* book */
 .book{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(30px,5vw,70px);align-items:start;padding-top:calc(var(--nav) + 60px)}
 .book .side{position:sticky;top:110px;display:grid;gap:22px}
 .inc{display:grid;gap:10px;margin:6px 0}
-.inc div{display:flex;gap:14px;align-items:flex-start;padding:16px;border-radius:16px;background:var(--card);box-shadow:0 0 0 1px var(--line)}
-.inc i{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:var(--c);flex:none;font-style:normal}
-.inc i svg{width:19px;height:19px;color:#fff}
+.inc div{display:flex;gap:14px;align-items:flex-start;padding:16px;border-radius:18px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line)}
+.inc i{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:var(--c);flex:none;font-style:normal}
+.inc i svg{width:19px;height:19px;color:#111}
 .inc b{display:block;font-weight:600}
 .inc span{font-size:15px;color:var(--mute)}
-#chatSlot .chat{height:min(700px,calc(100svh - 150px));border-radius:24px;overflow:hidden;box-shadow:0 0 0 1px var(--line),0 40px 80px -40px rgba(30,42,42,.4)}
+#chatSlot .chat{height:min(700px,calc(100svh - 150px));border-radius:26px;overflow:hidden;box-shadow:0 0 0 1px var(--line),0 50px 100px -40px #000}
 @media(max-width:900px){.book{grid-template-columns:1fr}.book .side{position:static}}
 
 /* drawers */
-.scrim{position:fixed;inset:0;z-index:80;background:rgba(20,28,28,.45);backdrop-filter:blur(4px);opacity:0;visibility:hidden;transition:opacity .35s,visibility 0s .35s}
+.scrim{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.55);backdrop-filter:blur(4px);opacity:0;visibility:hidden;transition:opacity .35s,visibility 0s .35s}
 .scrim.open{opacity:1;visibility:visible;transition:opacity .35s}
-.drawer{position:fixed;top:0;bottom:0;inset-inline-start:0;z-index:90;width:min(540px,100%);background:var(--cream);color:var(--ink);transform:translateX(105%);transition:transform .55s var(--ease);display:flex;flex-direction:column;box-shadow:30px 0 80px -20px rgba(0,0,0,.3)}
+.drawer{position:fixed;top:0;bottom:0;inset-inline-start:0;z-index:90;width:min(540px,100%);background:var(--bg-2);transform:translateX(105%);transition:transform .55s var(--ease);display:flex;flex-direction:column;box-shadow:30px 0 80px -20px rgba(0,0,0,.6),inset 1px 0 0 var(--line)}
 .drawer.open{transform:none}
 .dr-top{display:flex;align-items:center;justify-content:space-between;padding:18px 22px;border-bottom:1px solid var(--line)}
 .dr-top b{font-size:17px;font-weight:600}
-.x{width:40px;height:40px;border-radius:50%;border:0;background:var(--paper-2);display:grid;place-items:center}
+.x{width:40px;height:40px;border-radius:50%;border:0;background:rgba(243,241,236,.07);display:grid;place-items:center}
 .x svg{width:18px;height:18px}
 .dr-body{flex:1;overflow-y:auto;padding:22px}
-.pd-img{aspect-ratio:1;border-radius:var(--r);background:#fff;overflow:hidden;margin-bottom:22px;box-shadow:0 0 0 1px var(--line)}
-.pd-img img{width:100%;height:100%;object-fit:contain;padding:6%}
+.pd-img{margin-bottom:22px}
+.pd .tag{font:500 12px/1 var(--mono);color:var(--mustard)}
 .pd h2{font-size:30px;margin:10px 0 10px}
 .pd .price{font-size:24px}
 .pd .specs{margin:20px 0;display:grid;border-top:1px solid var(--line)}
 .pd .specs div{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px}
 .pd .specs span:first-child{color:var(--mute)}
-.qty{display:inline-flex;align-items:center;border-radius:999px;background:var(--paper-2);height:52px}
+.qty{display:inline-flex;align-items:center;border-radius:999px;background:rgba(243,241,236,.07);height:52px}
 .qty button{width:46px;height:52px;border:0;background:none;font-size:22px}
 .qty output{min-width:28px;text-align:center;font-weight:600}
 .pd-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
 .pd-actions .btn{flex:1}
 .note{font-size:14px;color:var(--mute);margin-top:14px}
 .ci{display:grid;grid-template-columns:76px 1fr auto;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
-.ci img{width:76px;height:76px;object-fit:contain;background:#fff;border-radius:12px;padding:6px;box-shadow:0 0 0 1px var(--line)}
+.ci img{width:76px;height:76px;object-fit:cover;border-radius:14px;background:radial-gradient(70% 60% at 50% 42%,#3a4846,#202b2a 62%,#18201f)}
+.ci img.cut{object-fit:contain;padding:6px}
 .ci b{font-weight:500;font-size:15.5px;display:block;line-height:1.3}
 .ci .qty{height:38px;margin-top:6px}.ci .qty button{width:34px;height:38px;font-size:18px}
 .ci .rm{border:0;background:none;color:var(--mute);font-size:13px;text-decoration:underline}
 .dr-foot{padding:20px 22px;border-top:1px solid var(--line);display:grid;gap:12px}
 .total{display:flex;justify-content:space-between;font-size:18px;font-weight:600}
-.pickup{display:grid;gap:2px;padding:14px 16px;border-radius:14px;background:var(--paper-2);font-size:14.5px}
+.pickup{display:grid;gap:2px;padding:14px 16px;border-radius:14px;background:var(--card);font-size:14.5px}
 .pickup span{color:var(--mute)}
 
-/* whatsapp fab + widget + toast */
-.fab{position:fixed;bottom:22px;inset-inline-end:22px;z-index:70;width:58px;height:58px;border-radius:50%;border:0;background:var(--wa);color:#fff;display:grid;place-items:center;box-shadow:0 14px 30px -10px rgba(15,138,120,.6);transition:transform .35s var(--ease)}
+/* fab, widget, toast */
+.fab{position:fixed;bottom:22px;inset-inline-end:22px;z-index:70;width:60px;height:60px;border-radius:50%;border:0;background:var(--wa);color:#fff;display:grid;place-items:center;box-shadow:0 14px 34px -10px rgba(37,211,102,.6);transition:transform .35s var(--ease)}
 .fab:hover{transform:scale(1.06)}
-.fab svg{width:30px;height:30px}
-.fab-tip{position:fixed;bottom:34px;inset-inline-end:92px;z-index:70;background:var(--cream);color:var(--ink);font-size:14px;padding:9px 14px;border-radius:12px;box-shadow:0 0 0 1px var(--line),0 12px 30px -12px rgba(0,0,0,.25);opacity:0;transform:translateX(-8px);transition:.5s var(--ease);pointer-events:none}
+.fab svg{width:31px;height:31px}
+.fab::after{content:"";position:absolute;inset:0;border-radius:50%;animation:ring 2.6s infinite}
+@keyframes ring{0%{box-shadow:0 0 0 0 rgba(37,211,102,.5)}70%,100%{box-shadow:0 0 0 16px rgba(37,211,102,0)}}
+.fab-tip{position:fixed;bottom:36px;inset-inline-end:94px;z-index:70;background:#fff;color:#111;font-size:14px;padding:9px 14px;border-radius:12px;box-shadow:0 10px 30px -10px rgba(0,0,0,.5);opacity:0;transform:translateX(-8px);transition:.5s var(--ease);pointer-events:none}
 .fab-tip.show{opacity:1;transform:none}
-.widget{position:fixed;bottom:92px;inset-inline-end:22px;z-index:75;width:min(390px,calc(100vw - 28px));height:min(620px,calc(100svh - 120px));border-radius:22px;overflow:hidden;box-shadow:0 40px 90px -20px rgba(0,0,0,.45);transform:translateY(16px) scale(.94);transform-origin:bottom left;opacity:0;visibility:hidden;transition:transform .45s var(--ease),opacity .3s,visibility 0s .45s}
+.widget{position:fixed;bottom:94px;inset-inline-end:22px;z-index:75;width:min(390px,calc(100vw - 28px));height:min(620px,calc(100svh - 120px));border-radius:22px;overflow:hidden;box-shadow:0 40px 90px -20px rgba(0,0,0,.7);transform:translateY(16px) scale(.94);transform-origin:bottom left;opacity:0;visibility:hidden;transition:transform .45s var(--ease),opacity .3s,visibility 0s .45s}
 .widget.open{transform:none;opacity:1;visibility:visible;transition:transform .45s var(--ease),opacity .3s}
 @media(max-width:560px){.widget{inset:0;width:100%;height:100%;border-radius:0;bottom:0}.fab-tip{display:none}}
-.toast{position:fixed;bottom:100px;left:50%;z-index:95;transform:translate(-50%,20px);background:var(--slate);color:var(--cream);padding:12px 20px;border-radius:999px;font-size:15px;opacity:0;transition:.4s var(--ease);pointer-events:none;white-space:nowrap}
+.toast{position:fixed;bottom:100px;left:50%;z-index:95;transform:translate(-50%,20px);background:var(--text);color:#111;padding:12px 20px;border-radius:999px;font-size:15px;font-weight:500;opacity:0;transition:.4s var(--ease);pointer-events:none;white-space:nowrap}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 
 /* accessibility toolbar */
-.a11y-btn{position:fixed;bottom:22px;inset-inline-start:22px;z-index:70;width:46px;height:46px;border-radius:50%;border:0;background:var(--slate);color:var(--cream);display:grid;place-items:center;box-shadow:0 10px 24px -10px rgba(0,0,0,.4)}
+.a11y-btn{position:fixed;bottom:22px;inset-inline-start:22px;z-index:70;width:46px;height:46px;border-radius:50%;border:0;background:var(--card-3);color:var(--text);box-shadow:inset 0 0 0 1px var(--line-2),0 10px 24px -10px rgba(0,0,0,.6);display:grid;place-items:center}
 .a11y-btn svg{width:24px;height:24px}
-.a11y{position:fixed;bottom:78px;inset-inline-start:22px;z-index:76;width:250px;padding:12px;border-radius:18px;background:var(--cream);box-shadow:0 0 0 1px var(--line),0 30px 60px -20px rgba(0,0,0,.3);display:grid;gap:6px}
+.a11y{position:fixed;bottom:78px;inset-inline-start:22px;z-index:76;width:250px;padding:12px;border-radius:18px;background:var(--bg-2);box-shadow:inset 0 0 0 1px var(--line-2),0 30px 60px -20px rgba(0,0,0,.6);display:grid;gap:6px}
 .a11y b{font-size:14px;padding:4px 6px 6px}
-.a11y button{display:flex;justify-content:space-between;align-items:center;min-height:42px;padding:0 12px;border:0;border-radius:10px;background:var(--paper-2);font-size:14.5px;text-align:start}
-.a11y button[aria-pressed="true"]{background:var(--slate);color:var(--cream)}
-.a11y a{font-size:13.5px;padding:6px;color:var(--terra)}
+.a11y button{display:flex;justify-content:space-between;align-items:center;min-height:42px;padding:0 12px;border:0;border-radius:10px;background:var(--card-2);font-size:14.5px;text-align:start}
+.a11y button[aria-pressed="true"]{background:var(--mustard);color:#111}
+.a11y a{font-size:13.5px;padding:6px;color:var(--mustard)}
 html.a11y-big{font-size:112%}
 html.a11y-big body{font-size:19px}
-html.a11y-contrast{--mute:#2e3836;--mute-2:#3c4744;--line:#8b8577;--line-2:#6f6a5e}
-html.a11y-contrast .lead{color:#2e3836}
+html.a11y-contrast{--mute:#dfe4e1;--mute-2:#c3cbc8;--line:rgba(243,241,236,.3);--line-2:rgba(243,241,236,.5)}
+html.a11y-contrast .lead{color:#e6eae8}
 html.a11y-links a{text-decoration:underline!important;text-underline-offset:3px}
 html.a11y-still *,html.a11y-still *::before,html.a11y-still *::after{animation:none!important;transition:none!important}
 
@@ -547,67 +567,63 @@ html.a11y-still *,html.a11y-still *::before,html.a11y-still *::after{animation:n
       <li><a href="#about">אודות</a></li>
       <li><a href="#contact">צור קשר</a></li>
     </ul>
-    <button class="icon-btn" id="cartBtn" aria-label="סל הקניות"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/></svg><span class="count" id="cartCount">0</span></button>
-    <a class="btn b-ink" href="#book">הזמנת סדנה</a>
-    <button class="icon-btn burger" id="burger" aria-label="תפריט" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 8h16M4 16h16"/></svg></button>
+    <button class="icon-btn" id="cartBtn" aria-label="סל הקניות"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/></svg><span class="count" id="cartCount">0</span></button>
+    <a class="btn b-main" href="#book">הזמנת סדנה</a>
+    <button class="icon-btn burger" id="burger" aria-label="תפריט" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 8h16M4 16h16"/></svg></button>
   </div>
 </header>
 <nav class="menu" id="menu" aria-label="תפריט נייד">
   <a href="#home">בית</a><a href="#workshops">סדנאות ומחירים</a><a href="#shop">חנות</a><a href="#about">אודות</a><a href="#contact">צור קשר</a>
-  <a class="btn b-ink" href="#book">הזמנת סדנה</a>
+  <a class="btn b-main" href="#book">הזמנת סדנה</a>
 </nav>
 
 <main id="main">
 <!-- ============ HOME ============ -->
 <section class="page" id="pg-home" data-title="BO AZ DESIGN · פאזלים וסדנאות">
   <div class="hx" id="hero">
-    <div class="hx-pin">
-      <div class="hx-grid" aria-hidden="true"></div>
-      <div class="hx-frame" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-      <div class="hx-ruler" aria-hidden="true"><span>A</span><span>B</span><span>C</span><span>D</span></div>
+    <div class="hx-pin" id="hxPin">
+      <div class="atmo" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="hx-glow" aria-hidden="true"></div>
+      <div class="hx-floor" aria-hidden="true"></div>
+      <div class="hx-copy">
+        <span class="pill"><span class="dot" data-live-dot></span><span data-live>סטודיו לפאזלים בראש העין</span></span>
+        <h1 class="h1">פאזלים <span class="grad">שמחברים</span> אנשים.</h1>
+        <p class="lead">המעצב התעשייתי בועז מתן מתכנן ומדפיס פאזלים דו־ממדיים ותלת־ממדיים. בואו לפתור אותם בסדנה: יום הולדת, יום גיבוש או מפגש משפחתי.</p>
+        <div class="btns"><a class="btn b-main" href="#book">לבדוק תאריך פנוי<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M19 12H5m6-6-6 6 6 6"/></svg></a><a class="btn b-line" href="#workshops">סדנאות ומחירים</a></div>
+      </div>
       <div class="hx-stage" aria-hidden="true">
-        <img id="cubeStill" src="img/cube2/f001.webp" alt="">
+        <img id="cubeStill" src="img/cube3/f001.webp" alt="">
         <canvas id="cubeCv"></canvas>
       </div>
-      <div class="tblock" id="tblock" aria-hidden="true">
-        <div><small>דגם</small><b dir="ltr">03-3D</b></div>
-        <div class="wide"><small>שם</small><b>קוביית זנב סנונית</b></div>
-        <div class="hide-m"><small>חלקים</small><b>4</b></div>
-        <div class="hide-m"><small>מזוודה</small><b>1</b></div>
-        <div class="stg"><small>שלב</small><b id="tbStage">שלמה</b></div>
-        <div class="bar"><i class="on"></i><i></i><i></i><i></i></div>
-      </div>
-      <div class="wrap hx-copy">
-        <div class="inner">
-          <span class="eyebrow">סטודיו לפאזלים · ראש העין</span>
-          <h1 class="h1">פאזלים <span class="hl">שמחברים</span><br>אנשים.</h1>
-          <p class="lead">המעצב התעשייתי בועז מתן מתכנן ומדפיס פאזלים דו־ממדיים ותלת־ממדיים. בואו לפתור אותם בסדנה: יום הולדת, יום גיבוש או מפגש משפחתי, בסטודיו בראש העין או אצלכם בבית.</p>
-          <div class="btns"><a class="btn b-ink" href="#book">לבדוק תאריך פנוי<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M19 12H5m6-6-6 6 6 6"/></svg></a><a class="btn b-line" href="#workshops">סדנאות ומחירים</a></div>
-          <ul class="hx-trust"><li><b>שעתיים</b>כל סדנה</li><li><b>5 עד 20</b>משתתפים</li><li><b>+100</b>פאזלים במזוודות</li><li><b>7 ימים</b>כולל מוצ״ש</li></ul>
-        </div>
-      </div>
-      <div class="hx-hint" id="hxHint" aria-hidden="true"><span></span>גללו כדי לפרק את הקובייה</div>
+      <div class="spec" id="tblock" aria-hidden="true"><span class="mono">03-3D</span><span class="name">קוביית זנב סנונית · 4 חלקים</span><span class="sep"></span><span class="stg">שלב: <b id="tbStage">שלמה</b></span><span class="bar"><i class="on"></i><i></i><i></i><i></i></span></div>
+      <div class="hx-hint" id="hxHint" aria-hidden="true"><span></span>גללו לפרק</div>
     </div>
   </div>
 
-  <section class="band">
+  <section class="band" style="padding-top:clamp(50px,6vw,80px)">
     <div class="wrap">
-      <div class="sec-head rv"><div><span class="eyebrow">מה עושים אצלנו</span><h2 class="h2">ארבע דרכים לשבת<br>סביב השולחן.</h2></div><p>בכל מפגש פותרים פאזלים שבועז תכנן והדפיס, ממזוודות שמגיעות לכל סדנה. כל משתתף מקבל דף פותר ומסמן כל פאזל שהצליח.</p></div>
-      <div class="acts">
-        <article class="act rv" style="--c:var(--mustard)"><div class="ph"><img src="img/kids.webp" alt="ילדות פותרות פאזל תלת־ממדי בסדנה" loading="lazy"></div><div class="tx"><span class="mono">שעתיים · מגיל 5</span><h3>סדנאות לילדים וימי הולדת</h3><p>החוגגים והחברים פותרים יחד, וההורים מצטרפים בלי תשלום.</p><div class="ft"><span class="from">מ־<b>100 ₪</b> לילד/ה</span><button class="go" data-book="birthday" aria-label="לבדוק תאריך ליום הולדת"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M19 12H5m6-6-6 6 6 6"/></svg></button></div></div></article>
-        <article class="act rv" style="--c:var(--sky)"><div class="ph"><img src="img/family.webp" alt="סבא, נכד ובני משפחה פותרים פאזלים" loading="lazy"><!-- --></div><div class="tx"><span class="mono">שעתיים · כל הגילאים</span><h3>משפחה מורחבת</h3><p>שלושה דורות סביב שולחן אחד. במזוודות יש פאזל לכל גיל.</p><div class="ft"><span class="from">מ־<b>100 ₪</b> למשתתף</span><button class="go" data-book="family" aria-label="לבדוק תאריך למשפחה"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M19 12H5m6-6-6 6 6 6"/></svg></button></div></div></article>
-        <article class="act rv" style="--c:var(--terra-l)"><div class="ph"><img src="img/team.webp" alt="צוות עובדים בסדנת פאזלים סביב שולחנות" loading="lazy"></div><div class="tx"><span class="mono">שעתיים · צוותים</span><h3>ימי גיבוש</h3><p>משימות פתרון בקבוצות קטנות. מגלים מי מוביל ומי מוצא את החתיכה החסרה.</p><div class="ft"><span class="from">מ־<b>100 ₪</b> למשתתף</span><button class="go" data-book="team" aria-label="לבדוק תאריך ליום גיבוש"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M19 12H5m6-6-6 6 6 6"/></svg></button></div></div></article>
-        <article class="act rv" style="--c:var(--slate)"><div class="ph"><img src="img/hands.webp" alt="ידיים מרכיבות פאזל תלת־ממדי על שולחן עץ" loading="lazy"></div><div class="tx"><span class="mono">שעתיים · אצלכם</span><h3>סדנה אצלכם בבית</h3><p>בועז מגיע עם המזוודות, וכוללים הקרנה למסך שלכם.</p><div class="ft"><span class="from">מ־<b>100 ₪</b> למשתתף</span><button class="go" data-book="home" aria-label="לבדוק תאריך לסדנה בבית"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M19 12H5m6-6-6 6 6 6"/></svg></button></div></div></article>
-      </div>
-      <div style="margin-top:34px" class="rv"><a class="link" href="#workshops">המחירון המלא והפרטים ←</a></div>
+      <div class="stats rv"><div><b>שעתיים</b><span>של פעילות בכל סדנה</span></div><div><b>5 עד 20</b><span>משתתפים בקבוצה</span></div><div><b dir="ltr">+100</b><span>פאזלים בשלוש מזוודות</span></div><div><b>7 ימים</b><span>בשבוע, כולל מוצ״ש</span></div></div>
     </div>
   </section>
 
-  <section class="band alt">
+  <section class="band" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head rv"><div><span class="kicker">מה עושים אצלנו</span><h2 class="h2">ארבע דרכים לשבת<br>סביב השולחן.</h2></div><p>בכל מפגש פותרים פאזלים שבועז תכנן והדפיס, ממזוודות שמגיעות לכל סדנה. כל משתתף מקבל דף פותר ומסמן כל פאזל שהצליח.</p></div>
+      <div class="acts">
+        <article class="act rv" style="--c:var(--mustard)"><div class="ph"><img src="img/kids.webp" alt="ילדות פותרות פאזל תלת־ממדי בסדנה" loading="lazy"></div><div class="tx"><span class="chip">ימי הולדת</span><h3>סדנאות לילדים וימי הולדת</h3><p>החוגגים והחברים פותרים יחד, וההורים מצטרפים בלי תשלום.</p><div class="ft"><span class="from">מ־<b>100 ₪</b> לילד/ה</span><button class="go" data-book="birthday" aria-label="לבדוק תאריך ליום הולדת"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M19 12H5m6-6-6 6 6 6"/></svg></button></div></div></article>
+        <article class="act rv" style="--c:var(--sky)"><div class="ph"><img src="img/family.webp" alt="סבא, נכד ובני משפחה פותרים פאזלים" loading="lazy"></div><div class="tx"><span class="chip">כל הגילאים</span><h3>משפחה מורחבת</h3><p>שלושה דורות סביב שולחן אחד. במזוודות יש פאזל לכל גיל.</p><div class="ft"><span class="from">מ־<b>100 ₪</b> למשתתף</span><button class="go" data-book="family" aria-label="לבדוק תאריך למשפחה"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M19 12H5m6-6-6 6 6 6"/></svg></button></div></div></article>
+        <article class="act rv" style="--c:var(--terra)"><div class="ph"><img src="img/team.webp" alt="צוות עובדים בסדנת פאזלים סביב שולחנות" loading="lazy"></div><div class="tx"><span class="chip">צוותים</span><h3>ימי גיבוש</h3><p>משימות פתרון בקבוצות קטנות. מגלים מי מוביל ומי מוצא את החתיכה החסרה.</p><div class="ft"><span class="from">מ־<b>100 ₪</b> למשתתף</span><button class="go" data-book="team" aria-label="לבדוק תאריך ליום גיבוש"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M19 12H5m6-6-6 6 6 6"/></svg></button></div></div></article>
+        <article class="act rv" style="--c:var(--cream)"><div class="ph"><img src="img/hands.webp" alt="ידיים מרכיבות פאזל תלת־ממדי על שולחן עץ" loading="lazy"></div><div class="tx"><span class="chip">אצלכם</span><h3>סדנה אצלכם בבית</h3><p>בועז מגיע עם המזוודות, כולל הקרנה למסך שלכם.</p><div class="ft"><span class="from">מ־<b>100 ₪</b> למשתתף</span><button class="go" data-book="home" aria-label="לבדוק תאריך לסדנה בבית"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M19 12H5m6-6-6 6 6 6"/></svg></button></div></div></article>
+      </div>
+      <div style="margin-top:34px" class="rv"><a class="link" href="#workshops" data-to="prices">למחירון המלא ←</a></div>
+    </div>
+  </section>
+
+  <section class="band b2">
     <div class="wrap split">
-      <div class="drawing rv"><div class="photo" style="aspect-ratio:4/3.2"><img src="img/hands.webp" alt="ידיים מרכיבות פאזל תלת־ממדי אדום־כחול על שולחן עץ" loading="lazy"><span class="chip">״קובייה בקובייה״ בהרכבה</span></div><img class="art" src="img/boaz-drawing.webp" alt="" loading="lazy"></div>
+      <div class="drawing rv"><div class="photo" style="aspect-ratio:4/3.2"><img src="img/hands.webp" alt="ידיים מרכיבות פאזל תלת־ממדי אדום־כחול על שולחן עץ" loading="lazy"><span class="chip">״קובייה בקובייה״ בהרכבה</span></div><img class="art" src="img/boaz-drawing-l.webp" alt="" loading="lazy"></div>
       <div class="copy rv">
-        <span class="eyebrow">הסטודיו של בועז מתן</span>
+        <span class="kicker">הסטודיו של בועז מתן</span>
         <h2 class="h2">משחק שמתוכנן כמו מוצר תעשייתי.</h2>
         <p class="lead">בועז הוא מעצב תעשייתי עם ניסיון רב בתעשיית המתכת והמבלטנות. כל פאזל מתחיל אצלו בשרטוט, עובר הדפסה בתלת־ממד ונבדק עד שהחלקים נכנסים בדיוק למקום.</p>
         <div class="facts"><div><b>2D · 3D</b><span>פאזלים מקוריים</span></div><div><b dir="ltr">+100</b><span>פאזלים בסדנה</span></div><div><b>3</b><span>מזוודות</span></div></div>
@@ -616,30 +632,31 @@ html.a11y-still *,html.a11y-still *::before,html.a11y-still *::after{animation:n
     </div>
   </section>
 
-  <section class="band dark">
+  <section class="band">
+    <div class="atmo" aria-hidden="true"><i></i><i></i></div>
     <div class="wrap cases-t">
       <div class="copy rv">
-        <span class="eyebrow">המזוודות</span>
+        <span class="kicker">המזוודות</span>
         <h2 class="h2">שלוש מזוודות.<br>יותר ממאה פאזלים.</h2>
-        <p class="lead">מהקובייה שבראש העמוד ועד פאזלים בשמות של ילדים. כל פאזל עם קוד, מספר חלקים ורמת אתגר משלו.</p>
-        <a class="btn b-cream" href="#workshops" data-to="cases">לקטלוג המלא</a>
+        <p class="lead">מהקובייה שבראש העמוד ועד פאזלים בשמות של ילדים. לכל פאזל קוד, מספר חלקים ורמת אתגר משלו.</p>
+        <a class="btn b-main" href="#workshops" data-to="cases">לקטלוג המלא</a>
       </div>
       <div class="minis rv" id="minis"></div>
     </div>
   </section>
 
-  <section class="band">
+  <section class="band b2">
     <div class="wrap">
-      <div class="sec-head rv"><div><span class="eyebrow">החנות</span><h2 class="h2">מהסטודיו הביתה.</h2></div><div class="arrows"><button id="rPrev" aria-label="הקודם"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button><button id="rNext" aria-label="הבא"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M19 12H5m6-6-6 6 6 6"/></svg></button></div></div>
+      <div class="sec-head rv"><div><span class="kicker">החנות</span><h2 class="h2">מהסטודיו הביתה.</h2></div><div class="arrows"><button id="rPrev" aria-label="הקודם"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button><button id="rNext" aria-label="הבא"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5m6-6-6 6 6 6"/></svg></button></div></div>
       <div class="rail rv" id="rail" tabindex="0" aria-label="מוצרים נבחרים"></div>
       <div style="margin-top:30px"><a class="link" href="#shop">לכל המוצרים ←</a></div>
     </div>
   </section>
 
-  <section class="band alt">
+  <section class="band">
     <div class="wrap botsec">
       <div class="copy rv">
-        <span class="eyebrow">הזמנה בוואטסאפ</span>
+        <span class="kicker" style="color:var(--wa)">הזמנה בוואטסאפ</span>
         <h2 class="h2">ההזמנה מסתדרת בשיחה אחת.</h2>
         <p class="lead">לוחצים על וואטסאפ, ועוזר ההזמנות של הסטודיו שואל מה חוגגים וכמה אתם, מחשב מחיר, מציע רק מועדים פנויים ומעביר לבועז סיכום מסודר.</p>
         <ul class="ticks"><li>זמינות לפי שעות הפעילות של הסטודיו</li><li>מחיר משוער כבר בסיכום</li><li>אישור מבועז ותזכורת יום לפני</li></ul>
@@ -649,15 +666,15 @@ html.a11y-still *,html.a11y-still *::before,html.a11y-still *::after{animation:n
     </div>
   </section>
 
-  <section class="band">
+  <section class="band cream">
     <div class="wrap visit">
       <div class="copy rv">
-        <span class="eyebrow">הסטודיו</span>
+        <span class="kicker">הסטודיו</span>
         <h2 class="h2">בואו לבקר.</h2>
         <dl class="where"><div><dt>כתובת</dt><dd>מתחם מתן, היצירה 1, ראש העין</dd></div><div><dt>איך מגיעים</dt><dd>קומה ב׳, מעל מאפיית המשפחה ומתחם VR-FUN. עלייה במדרגות, אין מעלית</dd></div><div><dt>איסוף מהחנות</dt><dd>איסוף עצמי מאותה כתובת</dd></div></dl>
-        <div class="btns"><a class="btn b-ink" href="https://waze.com/ul?q=%D7%94%D7%99%D7%A6%D7%99%D7%A8%D7%94%201%20%D7%A8%D7%90%D7%A9%20%D7%94%D7%A2%D7%99%D7%9F">ניווט ב־Waze</a><a class="btn b-line" href="https://www.google.com/maps/search/?api=1&query=%D7%94%D7%99%D7%A6%D7%99%D7%A8%D7%94%201%20%D7%A8%D7%90%D7%A9%20%D7%94%D7%A2%D7%99%D7%9F">Google Maps</a></div>
+        <div class="btns"><a class="btn b-dk" href="https://waze.com/ul?q=%D7%94%D7%99%D7%A6%D7%99%D7%A8%D7%94%201%20%D7%A8%D7%90%D7%A9%20%D7%94%D7%A2%D7%99%D7%9F">ניווט ב־Waze</a><a class="btn b-line" href="https://www.google.com/maps/search/?api=1&query=%D7%94%D7%99%D7%A6%D7%99%D7%A8%D7%94%201%20%D7%A8%D7%90%D7%A9%20%D7%94%D7%A2%D7%99%D7%9F">Google Maps</a></div>
       </div>
-      <div class="rv"><span class="tag"><span class="dot" data-live-dot></span><span data-live>שעות פעילות</span></span><table class="hours" data-hours></table></div>
+      <div class="rv"><span class="pill"><span class="dot" data-live-dot></span><span data-live>שעות פעילות</span></span><table class="hours" data-hours></table></div>
     </div>
     <div class="wrap">
       <div class="room rv">
@@ -670,26 +687,31 @@ html.a11y-still *,html.a11y-still *::before,html.a11y-still *::after{animation:n
 
 <!-- ============ WORKSHOPS ============ -->
 <section class="page" id="pg-workshops" data-title="סדנאות ומחירים · BO AZ DESIGN">
-  <div class="wrap pcover">
-    <div class="copy">
+  <div class="ph-hero">
+    <div class="atmo" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="wrap">
       <div class="crumbs"><a href="#home">בית</a> / סדנאות</div>
-      <h1 class="h1">סדנאות<br>פאזלים.</h1>
+      <h1 class="h1">סדנאות <span class="grad">פאזלים</span>.</h1>
       <p class="lead">שעתיים סביב שולחן, מזוודות מלאות בפאזלים שבועז תכנן, והרגע שבו החתיכה האחרונה נכנסת למקום. בסטודיו בראש העין או אצלכם בבית.</p>
-      <div class="btns"><a class="btn b-ink" href="#book">לבדוק תאריך פנוי</a><a class="btn b-line" href="#workshops" data-to="prices">למחירון</a></div>
+      <div class="btns"><a class="btn b-main" href="#book">לבדוק תאריך פנוי</a><a class="btn b-line" href="#workshops" data-to="prices">למחירון</a></div>
+      <div class="cover rv" style="width:100%"><img src="img/studio-1.webp" alt="הדמיה של חדר הסדנאות עם ילדים פותרים פאזלים"><span class="chip">הדמיה · חדר הסדנאות בראש העין</span></div>
     </div>
-    <div class="photo"><img src="img/studio-1.webp" alt="הדמיה של חדר הסדנאות עם ילדים פותרים פאזלים"></div>
   </div>
-  <div class="wrap" id="formats" style="padding-bottom:clamp(60px,7vw,100px)"></div>
-  <section class="band alt" id="prices"><div class="wrap">
-    <div class="sec-head rv"><div><span class="eyebrow">מחירון פעילויות 2027</span><h2 class="h2">המחיר לפי גודל הקבוצה.</h2></div><p>בסדנה מרכיבים פאזלים דו־ממדיים ותלת־ממדיים (2D ו־3D). מתחם מתן, היצירה 1, קומה ב׳, ראש העין.</p></div>
+  <nav class="subnav" aria-label="ניווט בעמוד"><div class="wrap"><a href="#workshops" data-to="formats">סוגי סדנאות</a><a href="#workshops" data-to="prices">מחירון</a><a href="#workshops" data-to="cases">המזוודות</a><a href="#workshops" data-to="faq">שאלות</a></div></nav>
+  <section class="band" id="formats"><div class="wrap">
+    <div class="sec-head rv"><div><span class="kicker">סוגי סדנאות</span><h2 class="h2">בוחרים את המפגש.</h2></div><p>כל הסדנאות נמשכות שעתיים, לקבוצות של 5 עד 20 משתתפים.</p></div>
+    <div class="fmts" id="fmtGrid"></div>
+  </div></section>
+  <section class="band b2" id="prices"><div class="wrap">
+    <div class="sec-head rv"><div><span class="kicker">מחירון פעילויות 2027</span><h2 class="h2">המחיר לפי גודל הקבוצה.</h2></div><p>בסדנה מרכיבים פאזלים דו־ממדיים ותלת־ממדיים (2D ו־3D). מתחם מתן, היצירה 1, קומה ב׳, ראש העין.</p></div>
     <div class="pwrap">
       <div>
         <div class="ptab rv" role="table" aria-label="מחירון פעילויות">
           <div class="pr ph" role="row"><span role="columnheader">פעילות</span><span role="columnheader">5 עד 10 משתתפים</span><span role="columnheader">11 עד 20 משתתפים</span></div>
           <div class="pr" role="row" style="--c:var(--mustard)"><span role="cell"><b>סדנאות לילדים וימי הולדת</b></span><span role="cell"><em>120 ₪</em> לילד/ה</span><span role="cell"><em>100 ₪</em> לילד/ה</span></div>
           <div class="pr" role="row" style="--c:var(--sky)"><span role="cell"><b>סדנאות למשפחות מורחבות</b></span><span role="cell"><em>120 ₪</em> למשתתף/ת</span><span role="cell"><em>100 ₪</em> למשתתף/ת</span></div>
-          <div class="pr" role="row" style="--c:var(--terra-l)"><span role="cell"><b>ימי גיבוש</b></span><span role="cell"><em>120 ₪</em> למשתתף/ת</span><span role="cell"><em>100 ₪</em> למשתתף/ת</span></div>
-          <div class="pr" role="row" style="--c:var(--slate)"><span role="cell"><b>סדנה בבית הלקוח/ה</b></span><span role="cell"><em>120 ₪</em> למשתתף/ת</span><span role="cell"><em>100 ₪</em> למשתתף/ת</span></div>
+          <div class="pr" role="row" style="--c:var(--terra)"><span role="cell"><b>ימי גיבוש</b></span><span role="cell"><em>120 ₪</em> למשתתף/ת</span><span role="cell"><em>100 ₪</em> למשתתף/ת</span></div>
+          <div class="pr" role="row" style="--c:var(--cream)"><span role="cell"><b>סדנה בבית הלקוח/ה</b></span><span role="cell"><em>120 ₪</em> למשתתף/ת</span><span role="cell"><em>100 ₪</em> למשתתף/ת</span></div>
         </div>
         <div class="pnotes rv">
           <div><b>שעתיים, והורים בחינם</b><p>סדנאות לילדים וימי הולדת נמשכות שעתיים. הורים ומלווים ללא תשלום.</p></div>
@@ -697,22 +719,22 @@ html.a11y-still *,html.a11y-still *::before,html.a11y-still *::after{animation:n
           <div><b>סדנה אצלכם</b><p>ישיבה סביב שולחן, כולל הקרנה על מסך בבית המזמינים. עלות הנסיעות לפי המיקום.</p></div>
         </div>
       </div>
-      <img class="art rv" src="img/boaz-drawing.webp" alt="שרטוט איזומטרי של פאזל תלת־ממדי מאת בועז" loading="lazy">
+      <img class="art rv" src="img/boaz-drawing-l.webp" alt="שרטוט איזומטרי של פאזל תלת־ממדי מאת בועז" loading="lazy">
     </div>
   </div></section>
-  <section class="band dark" id="cases"><div class="wrap">
-    <div class="sec-head rv"><div><span class="eyebrow">המזוודות</span><h2 class="h2">שלוש מזוודות.<br>יותר ממאה פאזלים.</h2></div><p>בועז מגיע לכל סדנה עם מזוודות הפאזלים. כל משתתף מקבל דף פותר עם הפאזלים שבמזוודה, ומסמן כל פאזל שהצליח לפתור.</p></div>
+  <section class="band" id="cases"><div class="atmo" aria-hidden="true"><i></i><i></i></div><div class="wrap">
+    <div class="sec-head rv"><div><span class="kicker">המזוודות</span><h2 class="h2">שלוש מזוודות.<br>יותר ממאה פאזלים.</h2></div><p>בועז מגיע לכל סדנה עם מזוודות הפאזלים. כל משתתף מקבל דף פותר עם הפאזלים שבמזוודה, ומסמן כל פאזל שהצליח לפתור.</p></div>
     <div class="case-bar rv"><div class="case-tabs" role="tablist" id="caseTabs"></div><div class="case-f" id="caseF"><button class="cf on" data-f="all">הכול</button><button class="cf" data-f="3D">3D</button><button class="cf" data-f="2D">2D</button></div></div>
     <div class="case-grid" id="caseGrid"></div>
   </div></section>
-  <section class="band"><div class="wrap">
-    <div class="sec-head rv"><div><span class="eyebrow">מהסדנאות</span><h2 class="h2">ככה זה נראה.</h2></div></div>
+  <section class="band b2"><div class="wrap">
+    <div class="sec-head rv"><div><span class="kicker">מהסדנאות</span><h2 class="h2">ככה זה נראה.</h2></div></div>
     <div class="gallery rv"><div class="photo"><img src="img/room.webp" alt="חדר הסדנאות מלא משתתפים סביב שולחנות" loading="lazy"></div><div class="photo"><img src="img/hands.webp" alt="הרכבת פאזל" loading="lazy"></div><div class="photo"><img src="img/kids.webp" alt="ילדות בסדנה" loading="lazy"></div><div class="photo"><img src="img/family.webp" alt="משפחה בסדנה" loading="lazy"></div><div class="photo"><img src="img/kid.webp" alt="נער מרכיב פאזל" loading="lazy"></div></div>
   </div></section>
-  <section class="band alt"><div class="wrap faq">
-    <div><span class="eyebrow">שאלות</span><h2 class="h2">לפני שמגיעים.</h2></div>
+  <section class="band" id="faq"><div class="wrap faq">
+    <div><span class="kicker">שאלות</span><h2 class="h2">לפני שמגיעים.</h2><p class="lead">לא מצאתם תשובה? <a class="link" href="#contact">דברו עם בועז</a></p></div>
     <div>
-      <details><summary>צריך להזמין מראש?</summary><p>כן. כל הפעילויות בהזמנה מראש. הכי מהיר בוואטסאפ, ומקבלים מועדים פנויים תוך דקה.</p></details>
+      <details open><summary>צריך להזמין מראש?</summary><p>כן. כל הפעילויות בהזמנה מראש. הכי מהיר בוואטסאפ, ומקבלים מועדים פנויים תוך דקה.</p></details>
       <details><summary>כמה זה עולה?</summary><p>120 ₪ למשתתף בקבוצה של 5 עד 10, ו־100 ₪ למשתתף בקבוצה של 11 עד 20. כיבוד ממאפיית המשפחה בתוספת 20 ₪. <a href="#workshops" data-to="prices">למחירון המלא</a></p></details>
       <details><summary>איפה הסטודיו נמצא?</summary><p>במתחם מתן, רחוב היצירה 1 בראש העין, קומה ב׳, מעל מאפיית המשפחה ומתחם VR-FUN.</p></details>
       <details><summary>יש מעלית?</summary><p>לא. הסדנה בקומה ב׳ והעלייה במדרגות בלבד. אם קשה לכם לעלות, בועז יכול להגיע אליכם עם המזוודות. <a href="#access">להצהרת הנגישות</a></p></details>
@@ -724,10 +746,13 @@ html.a11y-still *,html.a11y-still *::before,html.a11y-still *::after{animation:n
 
 <!-- ============ SHOP ============ -->
 <section class="page" id="pg-shop" data-title="חנות · BO AZ DESIGN">
-  <div class="wrap phead">
-    <div class="crumbs"><a href="#home">בית</a> / חנות</div>
-    <h1 class="h1">החנות.</h1>
-    <p class="lead">פאזלים תלת־ממדיים, מעמדים לנייד, מוצרי אופניים ויודאיקה. הכול בעיצוב של בועז ומודפס בתלת־ממד. איסוף עצמי מהסטודיו בראש העין.</p>
+  <div class="ph-hero" style="padding-bottom:40px">
+    <div class="atmo" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="wrap">
+      <div class="crumbs"><a href="#home">בית</a> / חנות</div>
+      <h1 class="h1">החנות של <span class="grad">בועז</span>.</h1>
+      <p class="lead">פאזלים תלת־ממדיים, מעמדים לנייד, מוצרי אופניים ויודאיקה. הכול בעיצוב מקורי ומודפס בתלת־ממד. איסוף עצמי מהסטודיו בראש העין.</p>
+    </div>
   </div>
   <div class="toolbar"><div class="wrap">
     <div class="chips" id="cats" role="tablist" aria-label="קטגוריות"></div>
@@ -741,40 +766,59 @@ html.a11y-still *,html.a11y-still *::before,html.a11y-still *::after{animation:n
 
 <!-- ============ ABOUT ============ -->
 <section class="page" id="pg-about" data-title="אודות · BO AZ DESIGN">
-  <div class="wrap pcover">
-    <div class="copy">
+  <div class="ph-hero">
+    <div class="atmo" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="wrap">
       <div class="crumbs"><a href="#home">בית</a> / אודות</div>
-      <h1 class="h1">שמי<br>בועז מתן.</h1>
+      <h1 class="h1">שמי <span class="grad">בועז מתן</span>.</h1>
       <p class="lead">מעצב תעשייתי בעל ניסיון רב בתעשיית המתכת והמבלטנות. מתוך תשוקה לעיצוב וליצירה פיתחתי סדרת פאזלים דו־ממדיים ותלת־ממדיים מקוריים.</p>
+      <div class="cover rv" style="width:100%"><img src="img/hands.webp" alt="ידיים מרכיבות פאזל מודפס"><span class="chip">״קובייה בקובייה״ בהרכבה</span></div>
     </div>
-    <div class="drawing"><div class="photo"><img src="img/hands.webp" alt="ידיים מרכיבות פאזל מודפס"></div><img class="art" src="img/boaz-drawing.webp" alt=""></div>
   </div>
-  <section class="band alt"><div class="wrap">
-    <p class="quote rv">פאזלים בהשראת <em>רגעים, תנועות ומפגשים</em> מהחיים.</p>
+  <section class="band" style="padding-top:clamp(40px,5vw,70px)"><div class="wrap">
+    <p class="quote rv">פאזלים בהשראת <em class="grad">רגעים, תנועות ומפגשים</em> מהחיים.</p>
     <div class="vals">
-      <div class="val rv"><span class="mono">שרטוט</span><b>עיצוב</b><p>כל פאזל מתחיל כמוצר: שרטוט, מידות מדויקות ובדיקה שהחלקים נכנסים בדיוק למקום.</p></div>
-      <div class="val rv"><span class="mono">הדפסה</span><b>משחק</b><p>האתגר צריך להיות כיפי, לא מתסכל. ככה כולם נשארים סביב השולחן עד הסוף.</p></div>
-      <div class="val rv"><span class="mono">פתרון</span><b>חשיבה יצירתית</b><p>מנסים, טועים, מסובבים ומגלים שיש יותר מדרך אחת לראות צורה.</p></div>
+      <div class="val rv" style="--c:var(--mustard)"><span class="mono">01</span><b>עיצוב</b><p>כל פאזל מתחיל כמוצר: שרטוט, מידות מדויקות ובדיקה שהחלקים נכנסים בדיוק למקום.</p></div>
+      <div class="val rv" style="--c:var(--sky)"><span class="mono">02</span><b>משחק</b><p>האתגר צריך להיות כיפי, לא מתסכל. ככה כולם נשארים סביב השולחן עד הסוף.</p></div>
+      <div class="val rv" style="--c:var(--terra)"><span class="mono">03</span><b>חשיבה יצירתית</b><p>מנסים, טועים, מסובבים ומגלים שיש יותר מדרך אחת לראות צורה.</p></div>
+    </div>
+  </div></section>
+  <section class="band b2"><div class="wrap split">
+    <div class="copy rv"><span class="kicker">מהשרטוט לשולחן</span><h2 class="h2">ככה נולד פאזל.</h2><p class="lead">כל פאזל בסדנה ובחנות עבר את אותה הדרך, מהשרטוט של בועז ועד הרגע שמישהו פותר אותו.</p><img src="img/boaz-drawing-l.webp" alt="שרטוט איזומטרי של פאזל מאת בועז" loading="lazy" style="width:min(320px,70%);opacity:.9;margin-top:10px"></div>
+    <div class="steps">
+      <div class="step rv"><b>שרטוט</b><p>בועז משרטט את הצורה ואת אופן החיבור של החלקים.</p></div>
+      <div class="step rv"><b>הדפסה</b><p>החלקים מודפסים בתלת־ממד בצבעים של הסדרה.</p></div>
+      <div class="step rv"><b>בדיקה</b><p>מרכיבים ומפרקים עד שכל חלק נכנס בדיוק.</p></div>
+      <div class="step rv"><b>לשולחן</b><p>הפאזל מקבל קוד ונכנס למזוודה או לחנות.</p></div>
     </div>
   </div></section>
   <section class="band"><div class="wrap">
-    <div class="sec-head rv"><div><span class="eyebrow">הקולקציה</span><h2 class="h2">כל דגם, עיצוב מקורי.</h2></div><a class="btn b-line" href="#shop">לחנות</a></div>
+    <div class="sec-head rv"><div><span class="kicker">הקולקציה</span><h2 class="h2">כל דגם, עיצוב מקורי.</h2></div><a class="btn b-line" href="#shop">לחנות</a></div>
     <div class="mosaic rv" id="mosaic"></div>
   </div></section>
 </section>
 
 <!-- ============ CONTACT ============ -->
 <section class="page" id="pg-contact" data-title="צור קשר · BO AZ DESIGN">
-  <div class="wrap phead"><div class="crumbs"><a href="#home">בית</a> / צור קשר</div><h1 class="h1">בואו נדבר.</h1><p class="lead">שאלה על סדנה, הזמנה מהחנות או מוצר בהתאמה אישית? הכי מהר בוואטסאפ.</p></div>
+  <div class="ph-hero" style="padding-bottom:50px">
+    <div class="atmo" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="wrap">
+      <div class="crumbs"><a href="#home">בית</a> / צור קשר</div>
+      <h1 class="h1">בואו <span class="grad">נדבר</span>.</h1>
+      <p class="lead">שאלה על סדנה, הזמנה מהחנות או מוצר בהתאמה אישית? הכי מהר בוואטסאפ.</p>
+    </div>
+  </div>
   <div class="wrap cgrid" style="padding-bottom:120px">
     <div>
-      <a class="crow" href="https://wa.me/972508711961?text=%D7%94%D7%99%D7%99%20%D7%91%D7%95%D7%A2%D7%96%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%9E%D7%94%D7%90%D7%AA%D7%A8"><i style="background:var(--wa);box-shadow:none"><svg viewBox="0 0 24 24" fill="#fff"><use href="#wa"/></svg></i><span><small>וואטסאפ</small><b>שליחת הודעה</b></span><span class="arr">←</span></a>
-      <a class="crow" href="tel:+972508711961"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></i><span><small>טלפון</small><b dir="ltr">050-871-1961</b></span><span class="arr">←</span></a>
-      <a class="crow" href="mailto:boazmatan@gmail.com"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></i><span><small>אימייל</small><b>boazmatan@gmail.com</b></span><span class="arr">←</span></a>
-      <a class="crow" href="https://www.instagram.com/matan.boaz/"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg></i><span><small>אינסטגרם</small><b dir="ltr">@matan.boaz</b></span><span class="arr">←</span></a>
-      <a class="crow" href="https://www.facebook.com/boaz.matan.7"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M15 3h-2a4 4 0 0 0-4 4v3H7v3h2v8h3v-8h2.5l.5-3h-3V7.5A1 1 0 0 1 13 6.5h2z"/></svg></i><span><small>פייסבוק</small><b>Boaz Matan</b></span><span class="arr">←</span></a>
-      <a class="crow" href="https://waze.com/ul?q=%D7%94%D7%99%D7%A6%D7%99%D7%A8%D7%94%201%20%D7%A8%D7%90%D7%A9%20%D7%94%D7%A2%D7%99%D7%9F"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s-7-6.1-7-11a7 7 0 0 1 14 0c0 4.9-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></i><span><small>הסטודיו</small><b>מתחם מתן, היצירה 1, ראש העין · קומה ב׳</b></span><span class="arr">←</span></a>
-      <div style="margin-top:40px"><span class="tag"><span class="dot" data-live-dot></span><span data-live>שעות פעילות</span></span><table class="hours" data-hours></table></div>
+      <div class="ctiles">
+        <a class="crow wide" href="https://wa.me/972508711961?text=%D7%94%D7%99%D7%99%20%D7%91%D7%95%D7%A2%D7%96%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%9E%D7%94%D7%90%D7%AA%D7%A8"><i><svg viewBox="0 0 24 24" fill="#fff"><use href="#wa"/></svg></i><span><small>וואטסאפ · הכי מהיר</small><b>שליחת הודעה לבועז</b></span></a>
+        <a class="crow" href="tel:+972508711961"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></i><span><small>טלפון</small><b dir="ltr">050-871-1961</b></span></a>
+        <a class="crow" style="grid-column:1/-1;min-height:0" href="mailto:boazmatan@gmail.com"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></i><span><small>אימייל</small><b>boazmatan@gmail.com</b></span></a>
+        <a class="crow" href="https://www.instagram.com/matan.boaz/"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg></i><span><small>אינסטגרם</small><b dir="ltr">@matan.boaz</b></span></a>
+        <a class="crow" href="https://www.facebook.com/boaz.matan.7"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M15 3h-2a4 4 0 0 0-4 4v3H7v3h2v8h3v-8h2.5l.5-3h-3V7.5A1 1 0 0 1 13 6.5h2z"/></svg></i><span><small>פייסבוק</small><b>Boaz Matan</b></span></a>
+        <a class="crow wide" style="background:var(--card);box-shadow:inset 0 0 0 1px var(--line)" href="https://waze.com/ul?q=%D7%94%D7%99%D7%A6%D7%99%D7%A8%D7%94%201%20%D7%A8%D7%90%D7%A9%20%D7%94%D7%A2%D7%99%D7%9F"><i style="background:rgba(243,241,236,.07)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 21s-7-6.1-7-11a7 7 0 0 1 14 0c0 4.9-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></i><span><small style="color:var(--mute)">הסטודיו · ניווט ב־Waze</small><b>מתחם מתן, היצירה 1, ראש העין · קומה ב׳</b></span></a>
+      </div>
+      <div class="hcard"><span class="pill"><span class="dot" data-live-dot></span><span data-live>שעות פעילות</span></span><table class="hours" data-hours></table></div>
     </div>
     <form class="form" id="cform" novalidate>
       <h2>השאירו הודעה</h2>
@@ -782,7 +826,7 @@ html.a11y-still *,html.a11y-still *::before,html.a11y-still *::after{animation:n
       <label class="field">טלפון<input id="cPhone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" style="text-align:right" required></label>
       <label class="field">נושא<select id="cTopic"><option>סדנה / אירוע</option><option>הזמנה מהחנות</option><option>מוצר בהתאמה אישית</option><option>אחר</option></select></label>
       <label class="field">הודעה<textarea id="cMsg"></textarea></label>
-      <button class="btn b-ink" type="submit">שליחה</button>
+      <button class="btn b-main" type="submit">שליחה</button>
       <div class="ok" id="cOk" role="status"></div>
     </form>
   </div>
@@ -790,7 +834,10 @@ html.a11y-still *,html.a11y-still *::before,html.a11y-still *::after{animation:n
 
 <!-- ============ ACCESS ============ -->
 <section class="page" id="pg-access" data-title="הצהרת נגישות · BO AZ DESIGN">
-  <div class="wrap phead"><div class="crumbs"><a href="#home">בית</a> / הצהרת נגישות</div><h1 class="h1">הצהרת נגישות.</h1><p class="lead">חשוב לנו שכל מי שרוצה ייהנה מהפאזלים, באתר ובסטודיו. כאן מפורט מה נגיש ומה עדיין לא.</p></div>
+  <div class="ph-hero" style="padding-bottom:40px">
+    <div class="atmo" aria-hidden="true"><i></i><i></i></div>
+    <div class="wrap"><div class="crumbs"><a href="#home">בית</a> / הצהרת נגישות</div><h1 class="h1">הצהרת נגישות.</h1><p class="lead">חשוב לנו שכל מי שרוצה ייהנה מהפאזלים, באתר ובסטודיו. כאן מפורט מה נגיש ומה עדיין לא.</p></div>
+  </div>
   <div class="wrap doc" style="padding-bottom:120px">
     <div class="acc-key rv"><b>הסדנה בקומה ב׳, ואין מעלית.</b><p>הסטודיו נמצא במתחם מתן, רחוב היצירה 1 בראש העין, קומה אחת מעל מפלס הרחוב, מעל מאפיית המשפחה ומתחם VR-FUN. העלייה לסדנה במדרגות בלבד. מי שמתקשה לעלות יכול להזמין סדנה אצלו בבית, ובועז יגיע עם המזוודות.</p></div>
     <h2>נגישות האתר</h2>
@@ -799,7 +846,7 @@ html.a11y-still *,html.a11y-still *::before,html.a11y-still *::after{animation:n
     <ul><li>הגישה לסדנה במדרגות בלבד. אין מעלית במבנה.</li><li>הישיבה בסדנה סביב שולחנות, ואפשר להתאים את המקום מראש.</li><li>אפשר לקיים סדנה בבית המזמינים, כולל הקרנה למסך.</li></ul>
     <h2>נתקלתם בבעיה?</h2>
     <p>ספרו לבועז בטלפון <a href="tel:+972508711961" dir="ltr">050-871-1961</a> או במייל <a href="mailto:boazmatan@gmail.com">boazmatan@gmail.com</a>, והוא יטפל בהקדם.</p>
-    <p class="mono" style="color:var(--mute);margin-top:30px">עודכן לאחרונה: דצמבר 2026</p>
+    <p class="mono" style="color:var(--mute-2);margin-top:30px">עודכן לאחרונה: דצמבר 2026</p>
   </div>
 </section>
 
@@ -808,12 +855,12 @@ html.a11y-still *,html.a11y-still *::before,html.a11y-still *::after{animation:n
   <div class="wrap book" style="padding-bottom:110px">
     <div class="side">
       <div class="crumbs"><a href="#home">בית</a> / הזמנה</div>
-      <h1 class="h1">הזמנת סדנה.</h1>
+      <h1 class="h1">הזמנת <span class="grad">סדנה</span>.</h1>
       <p class="lead">כמה שאלות קצרות, ותקבלו מחיר ומועדים פנויים. בסוף שולחים את הסיכום לבועז בוואטסאפ בלחיצה אחת.</p>
       <div class="inc">
-        <div><i style="--c:var(--slate)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/></svg></i><span><b>מחיר כבר בשיחה</b>120 ₪ למשתתף עד 10 משתתפים, 100 ₪ מ־11 עד 20.</span></div>
-        <div><i style="--c:var(--terra)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></i><span><b>7 ימים בשבוע</b>א׳–ה׳ 10:00–22:00 · ו׳ 10:00–15:00 · מוצ״ש 19:00–22:00</span></div>
-        <div><i style="--c:var(--wa-d)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l4 4 10-10"/></svg></i><span><b>אישור בוואטסאפ</b>בועז מאשר את ההזמנה, ויום לפני מגיעה תזכורת.</span></div>
+        <div><i style="--c:var(--mustard)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/></svg></i><span><b>מחיר כבר בשיחה</b>120 ₪ למשתתף עד 10 משתתפים, 100 ₪ מ־11 עד 20.</span></div>
+        <div><i style="--c:var(--sky)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></i><span><b>7 ימים בשבוע</b>א׳–ה׳ 10:00–22:00 · ו׳ 10:00–15:00 · מוצ״ש 19:00–22:00</span></div>
+        <div><i style="--c:var(--wa)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l4 4 10-10"/></svg></i><span><b>אישור בוואטסאפ</b>בועז מאשר את ההזמנה, ויום לפני מגיעה תזכורת.</span></div>
       </div>
     </div>
     <div id="chatSlot"></div>
@@ -821,9 +868,10 @@ html.a11y-still *,html.a11y-still *::before,html.a11y-still *::after{animation:n
 </section>
 </main>
 
-<section class="band closer" id="closer">
-  <img class="art" src="img/boaz-drawing.webp" alt="" loading="lazy"><img class="art" src="img/boaz-drawing.webp" alt="" loading="lazy">
-  <div class="wrap rv"><span class="eyebrow">מוכנים?</span><h2 class="h1">החתיכה החסרה<br>זה אתם.</h2><div class="btns" style="justify-content:center"><a class="btn b-ink" href="#book">לבדוק תאריך פנוי</a><a class="btn b-line" href="#contact">שאלה לבועז</a></div></div>
+<section class="band closer b2" id="closer">
+  <div class="atmo" aria-hidden="true"><i></i><i></i><i></i></div>
+  <img class="art" src="img/boaz-drawing-l.webp" alt="" loading="lazy"><img class="art" src="img/boaz-drawing-l.webp" alt="" loading="lazy">
+  <div class="wrap rv"><span class="kicker">מוכנים?</span><h2 class="h1">החתיכה החסרה<br><span class="grad">זה אתם.</span></h2><div class="btns" style="justify-content:center"><a class="btn b-main" href="#book">לבדוק תאריך פנוי</a><a class="btn b-line" href="#contact">שאלה לבועז</a></div></div>
 </section>
 
 <footer>
@@ -868,6 +916,7 @@ html.a11y-still *,html.a11y-still *::before,html.a11y-still *::after{animation:n
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="wa" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.3-.5 0-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 .9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></symbol></svg>
 
 <script>
+const CUT = new Set(["p07", "p08", "p14", "p15", "p16", "p17", "p18", "p19", "p21", "p22", "p23", "p24", "p25", "p26", "p27", "p28", "p29", "p30", "p31", "p32", "p33", "p34", "p35", "p36", "p37", "p38", "p40"]);
 {
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -915,7 +964,7 @@ const P = [
   ['p32', 'פאזל 3D מיטה, שולחן, כיסא ומנורה', 'puzzles judaica', 125, 112.5, 1, ''],
   ['p34', 'G550 פאזל אורון', 'puzzles', 42, 0, 1, ''],
   ['p39', 'מארז לספר חת״ת עם כלביא', 'judaica', 365, 0, 1, '']
-].map(([img, n, c, price, sale, oos, dim, rib], i) => ({id: 'item' + (i + 1), img: 'img/' + img + '.webp', n, cats: c.split(' '), price, sale, oos: !!oos, dim, rib, now: sale || price}));
+].map(([img, n, c, price, sale, oos, dim, rib], i) => ({id: 'item' + (i + 1), img: (CUT.has(img) ? 'img/pc/' : 'img/') + img + '.webp', cut: CUT.has(img), n, cats: c.split(' '), price, sale, oos: !!oos, dim, rib, now: sale || price}));
 const byId = id => P.find(p => p.id === id);
 const fmt = n => (n % 1 ? n.toFixed(2) : n) + ' ₪';
 
@@ -935,7 +984,7 @@ const live = () => {
 live(); setInterval(live, 60000);
 
 /* ---------- hero: Boaz's dovetail cube, background removed ---------- */
-const HX = $('#hero'), cv = $('#cubeCv'), cx = cv.getContext('2d'), still = $('#cubeStill'), hint = $('#hxHint');
+const HX = $('#hero'), PIN = $('#hxPin'), cv = $('#cubeCv'), cx = cv.getContext('2d'), still = $('#cubeStill'), hint = $('#hxHint');
 const NF = 218;
 const STAGES = ['שלמה', 'החתימה BOAZ', 'מפורקת ל־4', 'שוב שלמה'], CUTS = [0, 38, 82, 166];
 let stage = -1;
@@ -947,8 +996,8 @@ const setStage = i => {
 };
 const F = [], order = [], seen = new Set();
 [18, 9, 6, 3, 1].forEach(st => { for (let i = 0; i < NF; i += st) if (!seen.has(i)) { seen.add(i); order.push(i); } });
-let qi = 0, inflight = 0, cur = 0, drawn = -1, raf = 0, vis = false;
-const pump = () => { while (inflight < 6 && qi < order.length) { const i = order[qi++], im = new Image(); inflight++; im.decoding = 'async'; im.onload = im.onerror = () => { inflight--; if (Math.abs(i - cur) < 10) drawn = -1; pump(); }; im.src = `img/cube2/f${String(i + 1).padStart(3, '0')}.webp`; F[i] = im; } };
+let ee = 0, qi = 0, inflight = 0, cur = 0, drawn = -1, raf = 0, vis = false;
+const pump = () => { while (inflight < 6 && qi < order.length) { const i = order[qi++], im = new Image(); inflight++; im.decoding = 'async'; im.onload = im.onerror = () => { inflight--; if (Math.abs(i - cur) < 10) drawn = -1; pump(); }; im.src = `img/cube3/f${String(i + 1).padStart(3, '0')}.webp`; F[i] = im; } };
 const okF = im => im && im.complete && im.naturalWidth;
 const near = i => { for (let k = 0; k < NF; k++) { if (okF(F[i - k])) return F[i - k]; if (okF(F[i + k])) return F[i + k]; } return null; };
 const fit = () => { const r = cv.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2); cv.width = Math.round(r.width * d); cv.height = Math.round(r.height * d); drawn = -1; };
@@ -960,7 +1009,8 @@ const tick = () => {
   const i = Math.round(cur);
   if (i !== drawn) { const im = near(i); if (im) { cx.clearRect(0, 0, cv.width, cv.height); cx.drawImage(im, 0, 0, cv.width, cv.height); drawn = i; still.style.visibility = 'hidden'; } }
   setStage(i);
-  hint.style.opacity = p > .02 ? 0 : 1;
+  const et = Math.min(1, p / .32); ee += (et - ee) * .14; if (Math.abs(et - ee) < .001) ee = et;
+  PIN.style.setProperty('--e', ee.toFixed(4));
   raf = vis ? requestAnimationFrame(tick) : 0;
 };
 const still_mode = () => RM || document.documentElement.classList.contains('a11y-still');
@@ -970,7 +1020,7 @@ addEventListener('resize', () => { drawn = -1; });
 
 /* ---------- product cards ---------- */
 const card = p => `<article class="card${p.oos ? ' dim' : ''}" data-pid="${p.id}" tabindex="0" role="button" aria-label="${esc(p.n)}">
-  <div class="im"><img src="${p.img}" alt="${esc(p.n)}" loading="lazy">
+  <div class="im${p.cut ? ' cut' : ''}"><img src="${p.img}" alt="${esc(p.n)}" loading="lazy">
     ${p.oos ? '<span class="badge oos">אזל זמנית</span>' : p.rib ? `<span class="badge sale">${esc(p.rib)}</span>` : p.sale ? '<span class="badge sale">מבצע</span>' : ''}
     ${p.oos ? '' : `<button class="add" data-add="${p.id}" aria-label="הוספה לסל"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>`}</div>
   <h3>${esc(p.n)}</h3>
@@ -979,7 +1029,7 @@ $('#rail').innerHTML = P.filter(p => !p.oos).slice(0, 10).map(card).join('');
 const rail = $('#rail'), step = d => rail.scrollBy({left: -d * (rail.firstElementChild.offsetWidth + 20), behavior: RM ? 'auto' : 'smooth'});
 $('#rNext').onclick = () => step(1); $('#rPrev').onclick = () => step(-1);
 rail.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') step(1); if (e.key === 'ArrowRight') step(-1); });
-$('#mosaic').innerHTML = P.slice(0, 18).map(p => `<button data-pid="${p.id}" aria-label="${esc(p.n)}"><img src="${p.img}" alt="" loading="lazy"></button>`).join('');
+$('#mosaic').innerHTML = P.slice(0, 18).map(p => `<button class="${p.cut ? 'cut' : ''}" data-pid="${p.id}" aria-label="${esc(p.n)}"><img src="${p.img}" alt="" loading="lazy"></button>`).join('');
 
 /* ---------- shop ---------- */
 const S = {cat: 'all', inStock: false, sort: 'rec'};
@@ -1011,7 +1061,7 @@ scrim.onclick = closeDr; $$('[data-close]').forEach(b => b.onclick = closeDr);
 let pdQty = 1;
 const openProduct = id => {
   const p = byId(id); if (!p) return; pdQty = 1;
-  $('#pdBody').innerHTML = `<div class="pd-img"><img src="${p.img}" alt="${esc(p.n)}"></div>
+  $('#pdBody').innerHTML = `<div class="pd-img${p.cut ? ' cut' : ''}"><img src="${p.img}" alt="${esc(p.n)}"></div>
     <span class="tag">${esc(p.cats.map(c => CATS[c]).join(' · '))}</span>
     <h2>${esc(p.n)}</h2>
     <div class="price">${fmt(p.now)}${p.sale ? `<s>${fmt(p.price)}</s>` : ''}</div>
@@ -1031,7 +1081,7 @@ const addToCart = (id, q = 1) => { const it = cart.find(c => c.id === id); if (i
 const renderCart = () => {
   const body = $('#cartBody'), foot = $('#cartFoot');
   if (!cart.length) { body.innerHTML = '<div class="empty">הסל ריק.<br><br><a class="btn b-dk" href="#shop">לחנות</a></div>'; foot.innerHTML = ''; return; }
-  body.innerHTML = cart.map(c => { const p = byId(c.id); return `<div class="ci"><img src="${p.img}" alt=""><div><b>${esc(p.n)}</b><span class="price" style="font-size:14px">${fmt(p.now)}</span><br><div class="qty"><button data-cq="${c.id}" data-d="1" aria-label="הוספה">+</button><output>${c.q}</output><button data-cq="${c.id}" data-d="-1" aria-label="הפחתה">−</button></div></div><button class="rm" data-rm="${c.id}">הסרה</button></div>`; }).join('');
+  body.innerHTML = cart.map(c => { const p = byId(c.id); return `<div class="ci"><img class="${p.cut ? 'cut' : ''}" src="${p.img}" alt=""><div><b>${esc(p.n)}</b><span class="price" style="font-size:14px">${fmt(p.now)}</span><br><div class="qty"><button data-cq="${c.id}" data-d="1" aria-label="הוספה">+</button><output>${c.q}</output><button data-cq="${c.id}" data-d="-1" aria-label="הפחתה">−</button></div></div><button class="rm" data-rm="${c.id}">הסרה</button></div>`; }).join('');
   const total = cart.reduce((a, c) => a + byId(c.id).now * c.q, 0);
   foot.innerHTML = `<div class="total"><span>סה״כ</span><span class="price">${fmt(total)}</span></div>
     <div class="pickup"><b>איסוף עצמי מהסטודיו</b><span>מתחם מתן, היצירה 1, ראש העין · קומה ב׳. נעדכן בוואטסאפ כשההזמנה מוכנה.</span></div>
@@ -1060,9 +1110,9 @@ const FM = [
   ['birthday', 'סדנאות לילדים וימי הולדת', 'img/kids.webp', 'var(--violet)', 'מסיבה שבונים בידיים: החוגג או החוגגת והחברים פותרים פאזלים מהמזוודות של בועז, כל אחד עם דף פותר משלו.', ['שעתיים של פעילות, מותאמת לגיל', '120 ₪ לילד/ה בקבוצה של 5 עד 10, ו־100 ₪ בקבוצה של 11 עד 20', 'הורים ומלווים ללא תשלום']],
   ['family', 'משפחה מורחבת', 'img/family.webp', 'var(--mint)', 'סבים, נכדים, דודים ובני דודים סביב שולחן אחד. במזוודות יש פאזלים לכל גיל, ותמונת המשפחה נבנית תוך כדי.', ['שלושה דורות, אתגר אחד', '120 ₪ למשתתף/ת עד 10 משתתפים, 100 ₪ מ־11 עד 20', 'כיבוד ממאפיית המשפחה ב־20 ₪ למשתתף/ת']],
   ['team', 'ימי גיבוש', 'img/team.webp', 'var(--red)', 'משימות פתרון בקבוצות קטנות שמחייבות תקשורת, תכנון וחלוקת תפקידים. מגלים מי מוביל, מי מקשיב ומי מוצא את החתיכה החסרה.', ['לצוותים, מחלקות וערבי לקוחות', '120 ₪ למשתתף/ת עד 10 משתתפים, 100 ₪ מ־11 עד 20', 'גם בערבים, עד 22:00']],
-  ['home', 'סדנה אצלכם בבית', 'img/hands.webp', 'var(--slate)', 'בועז מגיע עם מזוודות הפאזלים, וכולם יושבים סביב השולחן שלכם. הסדנה כוללת הקרנה למסך בבית, כדי שכולם יראו את הפתרונות.', ['ישיבה סביב שולחן, כולל הקרנה למסך', '120 ₪ למשתתף/ת עד 10 משתתפים, 100 ₪ מ־11 עד 20', 'תוספת נסיעות לפי המיקום']]
+  ['home', 'סדנה אצלכם בבית', 'img/hands.webp', 'var(--cream)', 'בועז מגיע עם מזוודות הפאזלים, וכולם יושבים סביב השולחן שלכם. הסדנה כוללת הקרנה למסך בבית, כדי שכולם יראו את הפתרונות.', ['ישיבה סביב שולחן, כולל הקרנה למסך', '120 ₪ למשתתף/ת עד 10 משתתפים, 100 ₪ מ־11 עד 20', 'תוספת נסיעות לפי המיקום']]
 ];
-$('#formats').innerHTML = FM.map(([k, t, img, c, d, li], n) => `<article class="fmt rv"><div class="photo"><img src="${img}" alt="${t}" loading="lazy"></div><div class="copy"><span class="eyebrow">שעתיים · 5 עד 20 משתתפים</span><h2 class="h2">${t}</h2><p class="lead">${d}</p><ul class="ticks">${li.map(x => `<li>${x}</li>`).join('')}</ul><div class="btns"><button class="btn b-ink" data-book="${k}">לבדוק תאריך פנוי</button><a class="btn b-line" href="#workshops" data-to="prices">למחירון</a></div></div></article>`).join('');
+$('#fmtGrid').innerHTML = FM.map(([k, t, img, c, d, li]) => `<article class="fmt rv" style="--c:${c}"><div class="photo"><img src="${img}" alt="${t}" loading="lazy"></div><div class="copy"><span class="chip">שעתיים · 5 עד 20 משתתפים</span><h2>${t}</h2><p class="lead">${d}</p><ul class="ticks">${li.filter(x => !/^120/.test(x)).map(x => `<li>${x}</li>`).join('')}</ul><div class="row"><span class="p">מ־<b>100 ₪</b> ${k === 'birthday' ? 'לילד/ה' : 'למשתתף/ת'}</span><button class="btn b-main" data-book="${k}">לבדוק תאריך פנוי</button></div></div></article>`).join('');
 
 /* ---------- menu ---------- */
 const menu = $('#menu'), burger = $('#burger');
