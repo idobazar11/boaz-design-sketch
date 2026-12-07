@@ -1,0 +1,260 @@
+{
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/product-page/%D7%A1%D7%98%D7%A0%D7%93-%D7%9E%D7%AA%D7%A7%D7%A4%D7%9C-%D7%9C%D7%A4%D7%9C%D7%90%D7%A4%D7%95%D7%9F",
+      "destination": "/shop/foldable-phone-stand",
+      "permanent": true
+    },
+    {
+      "source": "/product-page/%D7%A4%D7%90%D7%96%D7%9C-3d-%D7%9E%D7%99%D7%98%D7%94-%D7%A9%D7%95%D7%9C%D7%97%D7%9F-%D7%9B%D7%99%D7%A1%D7%90-%D7%95%D7%9E%D7%A0%D7%95%D7%A8%D7%94",
+      "destination": "/shop/bed-table-chair-lamp-puzzle",
+      "permanent": true
+    },
+    {
+      "source": "/product-page/%D7%92%D7%90%D7%95%D7%9E%D7%98%D7%A8%D7%99%D7%95%D7%AA-%D7%9E%D7%A6%D7%95%D7%9C%D7%A2%D7%95%D7%AA",
+      "destination": "/shop/polygonal-geometries",
+      "permanent": true
+    },
+    {
+      "source": "/product-page/%D7%A9%D7%A0%D7%99-%D7%A2%D7%A4%D7%A8%D7%95%D7%A0%D7%95%D7%AA-%D7%90%D7%95%D7%97%D7%96%D7%99%D7%9F",
+      "destination": "/shop/two-pencils-puzzle",
+      "permanent": true
+    },
+    {
+      "source": "/product-page/%D7%96%D7%95%D7%A8%D7%A2-%D7%A6%D7%93%D7%A7%D7%95%D7%AA",
+      "destination": "/shop/zorea-tzedakot",
+      "permanent": true
+    },
+    {
+      "source": "/product-page/%D7%A4%D7%A8%D7%9E%D7%99%D7%93%D7%94-%D7%91%D7%A4%D7%A8%D7%9E%D7%99%D7%93%D7%94",
+      "destination": "/shop/pyramid-in-pyramid",
+      "permanent": true
+    },
+    {
+      "source": "/product-page/%D7%A1%D7%91%D7%99%D7%91%D7%95%D7%9F-%D7%94%D7%92%D7%99%D7%95%D7%9F",
+      "destination": "/shop/logic-dreidel",
+      "permanent": true
+    },
+    {
+      "source": "/product-page/%D7%A4%D7%90%D7%96%D7%9C-%D7%9E%D7%A0%D7%A1%D7%A8%D7%95%D7%AA-1",
+      "destination": "/shop/prisms-puzzle",
+      "permanent": true
+    },
+    {
+      "source": "/product-page/%D7%A1%D7%91%D7%99%D7%91%D7%95%D7%9F-%D7%A7%D7%95%D7%91%D7%99%D7%AA-%D7%96%D7%A0%D7%91-%D7%A1%D7%A0%D7%95%D7%A0%D7%99%D7%AA",
+      "destination": "/shop/dovetail-cube-dreidel",
+      "permanent": true
+    },
+    {
+      "source": "/product-page/%D7%A7%D7%95%D7%91%D7%99%D7%AA-%D7%9E%D7%A0%D7%94%D7%A8%D7%AA-%D7%94%D7%96%D7%9E%D7%9F",
+      "destination": "/shop/time-tunnel-cube",
+      "permanent": true
+    },
+    {
+      "source": "/product-page/g550-%D7%A4%D7%90%D7%96%D7%9C-%D7%90%D7%95%D7%A8%D7%95%D7%9F",
+      "destination": "/shop/g550-oron-puzzle",
+      "permanent": true
+    },
+    {
+      "source": "/product-page/%D7%A7%D7%95%D7%91%D7%99%D7%AA-%D7%97%D7%95%D7%9B%D7%9E%D7%94",
+      "destination": "/shop/wisdom-cube",
+      "permanent": true
+    },
+    {
+      "source": "/product-page/%D7%A7%D7%95%D7%91%D7%99%D7%94-%D7%91%D7%A7%D7%95%D7%91%D7%99%D7%94",
+      "destination": "/shop/cube-in-cube",
+      "permanent": true
+    },
+    {
+      "source": "/product-page/%D7%A4%D7%9C%D7%90-%D7%9E%D7%92%D7%9F-%D7%93%D7%95%D7%93",
+      "destination": "/shop/star-of-david-wonder",
+      "permanent": true
+    },
+    {
+      "source": "/product-page/%D7%91%D7%99%D7%AA-%D7%97%D7%9C%D7%95%D7%9E%D7%95%D7%AA%D7%99",
+      "destination": "/shop/dream-house-puzzle",
+      "permanent": true
+    },
+    {
+      "source": "/product-page/%D7%A7%D7%95%D7%91%D7%99%D7%99%D7%94-%D7%9E%D7%97%D7%95%D7%9C%D7%A7%D7%AA-%D7%9C-4",
+      "destination": "/shop/four-part-cube",
+      "permanent": true
+    },
+    {
+      "source": "/product-page/%D7%9E%D7%A2%D7%95%D7%99%D7%99%D7%9F-%D7%94%D7%A7%D7%A1%D7%9D",
+      "destination": "/shop/magic-rhombus",
+      "permanent": true
+    },
+    {
+      "source": "/product-page/%D7%A2%D7%9C%D7%99%D7%96%D7%94-%D7%95%D7%A0%D7%99%D7%A0%D7%94-%D7%91%D7%97%D7%A6%D7%A8",
+      "destination": "/shop/aliza-and-nina-puzzle",
+      "permanent": true
+    },
+    {
+      "source": "/product-page/%D7%A4%D7%90%D7%96%D7%9C-%D7%9E%D7%A9%D7%95%D7%9C%D7%A9-%D7%A4%D7%A0%D7%A8%D7%95%D7%96",
+      "destination": "/shop/penrose-triangle-puzzle",
+      "permanent": true
+    },
+    {
+      "source": "/product-page/%D7%A4%D7%90%D7%96%D7%9C-%D7%94%D7%92%D7%90%D7%95%D7%9E%D7%98%D7%A8%D7%99%D7%95%D7%AA",
+      "destination": "/shop/geometries-puzzle",
+      "permanent": true
+    },
+    {
+      "source": "/product-page/%D7%A1%D7%99%D7%9E%D7%98%D7%A8%D7%99%D7%94-%D7%91%D7%A4%D7%99%D7%A0%D7%94",
+      "destination": "/shop/corner-symmetry",
+      "permanent": true
+    },
+    {
+      "source": "/product-page/%D7%A1%D7%98%D7%A0%D7%93-%D7%91%D7%9B%D7%99%D7%93%D7%95%D7%9F-%D7%9E%D7%97%D7%95%D7%96%D7%A7-petg",
+      "destination": "/shop/handlebar-phone-mount-petg",
+      "permanent": true
+    },
+    {
+      "source": "/product-page/%D7%A9%D7%95%D7%A2%D7%9C-%D7%A9%D7%95%D7%90%D7%9C",
+      "destination": "/shop/fox-puzzle",
+      "permanent": true
+    },
+    {
+      "source": "/product-page/%D7%A6%D7%9E%D7%99%D7%93-%D7%90%D7%95%D7%A4%D7%A0%D7%99%D7%99%D7%9D-3d",
+      "destination": "/shop/handlebar-phone-mount",
+      "permanent": true
+    },
+    {
+      "source": "/product-page/%D7%A4%D7%90%D7%96%D7%9C-%D7%A7%D7%95%D7%A0%D7%95%D7%A1-%D7%9E%D7%95%D7%A8%D7%A1",
+      "destination": "/shop/morse-cone-puzzle",
+      "permanent": true
+    },
+    {
+      "source": "/product-page/%D7%A4%D7%90%D7%96%D7%9C-%D7%9E%D7%92%D7%9F-%D7%93%D7%95%D7%93-%D7%93%D7%92%D7%9C-%D7%97%D7%A9",
+      "destination": "/shop/star-of-david-flag-puzzle",
+      "permanent": true
+    },
+    {
+      "source": "/product-page/%D7%A1%D7%98%D7%A0%D7%93-%D7%9C%D7%98%D7%9C%D7%A4%D7%95%D7%9F-%D7%A0%D7%99%D7%99%D7%93-%D7%A7%D7%99%D7%98-%D7%94%D7%A8%D7%9B%D7%91%D7%94",
+      "destination": "/shop/phone-stand-kit",
+      "permanent": true
+    },
+    {
+      "source": "/product-page/%D7%A7%D7%95%D7%91%D7%99%D7%AA-%D7%96%D7%A0%D7%91-%D7%A1%D7%A0%D7%95%D7%A0%D7%99%D7%AA",
+      "destination": "/shop/dovetail-cube",
+      "permanent": true
+    },
+    {
+      "source": "/product-page/%D7%A1%D7%98%D7%A0%D7%93-%D7%9C%D7%90%D7%99%D7%99%D7%A4%D7%93-%D7%90%D7%95-%D7%98%D7%9C%D7%A4%D7%95%D7%9F",
+      "destination": "/shop/ipad-phone-stand",
+      "permanent": true
+    },
+    {
+      "source": "/product-page/%D7%9E%D7%90%D7%A8%D7%96-%D7%9C%D7%A1%D7%A4%D7%A8-%D7%97%D7%AA-%D7%AA-%D7%A2%D7%9D-%D7%9B%D7%9C%D7%91%D7%99%D7%90",
+      "destination": "/shop/chitat-book-case",
+      "permanent": true
+    },
+    {
+      "source": "/product-page/%D7%9E%D7%A1%D7%9B%D7%94-%D7%93%D7%90%D7%9C%D7%99%D7%AA",
+      "destination": "/shop/dali-mask",
+      "permanent": true
+    },
+    {
+      "source": "/product-page/%D7%94%D7%92%D7%91%D7%94%D7%94%D7%9C%D7%9B%D7%99%D7%93%D7%95%D7%9F%D7%94%D7%A4%D7%95%D7%9A",
+      "destination": "/shop/handlebar-risers-pair",
+      "permanent": true
+    },
+    {
+      "source": "/product-page/%D7%A4%D7%90%D7%96%D7%9C-%D7%91%D7%A6%D7%9C-%D7%A1%D7%92%D7%95%D7%9C",
+      "destination": "/shop/purple-onion-puzzle",
+      "permanent": true
+    },
+    {
+      "source": "/product-page/%D7%A8%D7%90%D7%99-%D7%91%D7%A8%D7%99%D7%91%D7%95%D7%A2",
+      "destination": "/shop/mirror-square",
+      "permanent": true
+    },
+    {
+      "source": "/home",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/book-online",
+      "destination": "/workshops",
+      "permanent": true
+    },
+    {
+      "source": "/team-3",
+      "destination": "/about",
+      "permanent": true
+    },
+    {
+      "source": "/gift-card",
+      "destination": "/shop",
+      "permanent": true
+    },
+    {
+      "source": "/storepolicy",
+      "destination": "/privacy",
+      "permanent": true
+    },
+    {
+      "source": "/%D7%94%D7%A6%D7%94%D7%A8%D7%AA%D7%A0%D7%92%D7%99%D7%A9%D7%95%D7%AA",
+      "destination": "/accessibility",
+      "permanent": true
+    },
+    {
+      "source": "/product-page/:path*",
+      "destination": "/shop",
+      "permanent": true
+    },
+    {
+      "source": "/category/:path*",
+      "destination": "/shop",
+      "permanent": true
+    },
+    {
+      "source": "/service-page/:path*",
+      "destination": "/workshops",
+      "permanent": true
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": ".*\\.vercel\\.app"
+        }
+      ],
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
+      "source": "/img/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=604800, stale-while-revalidate=86400"
+        }
+      ]
+    },
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        }
+      ]
+    }
+  ]
+}
