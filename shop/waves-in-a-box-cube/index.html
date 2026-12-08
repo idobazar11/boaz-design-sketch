@@ -217,7 +217,7 @@ footer .lg{font-size:18px}
 @media(max-width:760px){
   .hx{height:250svh}
   .hx .h1{font-size:clamp(38px,11vw,54px)}
-  .hx-copy{gap:clamp(14px,2.6svh,22px)}
+  .hx-copy{gap:clamp(14px,3svh,26px)}
   .hx-copy .btns{display:grid;grid-template-columns:1fr 1fr;width:100%;gap:12px;margin-top:clamp(4px,1.2svh,12px)}
   .b-xl{min-height:52px;padding:0 12px;font-size:15.5px}
   .b-wao .dt{display:none}
@@ -1350,15 +1350,20 @@ const layout = () => {
   const key = vw + 'x' + vh + 'x' + COPY.offsetHeight; if (key === geo) return; geo = key;
   const m = vw < 760, nav = 76, gap = m ? Math.min(34, vh * .045) : 14, pad = m ? 92 : 34;
   const copyH = COPY.offsetHeight;
-  const cubeH = Math.max(m ? 112 : 150, Math.min(vh - nav - copyH - gap - pad - 10, vh * (m ? .25 : .34), 330));
-  const top0 = nav + Math.max(6, (vh - nav - pad - cubeH - gap - copyH) / 2);
+  const cubeH = Math.max(m ? 112 : 150, Math.min(vh - nav - copyH - gap - pad - 10, vh * (m ? .27 : .34), 330));
+  let g2 = gap, top0;
+  if (m) { // phones: fill the opening screen, more air above the cube than under the copy
+    const free = Math.max(0, vh - nav - pad - cubeH - copyH);
+    g2 = Math.min(64, Math.max(18, free * .38));
+    top0 = nav + Math.max(6, (free - g2) * .72);
+  } else top0 = nav + Math.max(6, (vh - nav - pad - cubeH - gap - copyH) / 2);
   const w = cubeH / ((m ? .115 : .145) * 3.25);
   const y0 = top0 + cubeH / 2;
   const fh = vh - nav - (m ? 140 : 100);
   const w1 = Math.min(fh, vw * .96, 900);
   const st = PIN.style;
   st.setProperty('--w', w.toFixed(1) + 'px'); st.setProperty('--y0', y0.toFixed(1) + 'px');
-  st.setProperty('--ct', (top0 + cubeH + gap).toFixed(1) + 'px'); st.setProperty('--gy', y0.toFixed(1) + 'px');
+  st.setProperty('--ct', (top0 + cubeH + g2).toFixed(1) + 'px'); st.setProperty('--gy', y0.toFixed(1) + 'px');
   st.setProperty('--y1', (nav + 12 + fh / 2).toFixed(1) + 'px'); st.setProperty('--s1', (w1 / w).toFixed(4));
 };
 const prog = () => { const r = HX.getBoundingClientRect(), span = r.height - innerHeight; return span > 0 ? Math.min(1, Math.max(0, -r.top / span)) : 0; };
