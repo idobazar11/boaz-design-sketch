@@ -146,6 +146,8 @@ P.forEach(p => { p.H = pose(); p.T = pose(); p.A = pose(); p.m1 = pose(); p.out 
 /* ---------- DOM anchors ---------- */
 let cubeSlot = null, tblImg = null, TBL = null;
 let want = 0, snap = 0, snapT = 0;
+/* once the closer cube is whole it holds still, then turns into a plain picture in the slot */
+let still = 0, clDone = false, clBusy = false, clImg = null, capNow = null;
 const grab = () => {
   TBL = D.getElementById('tbl');
   cubeSlot = D.querySelector('#closer .cube-slot');
@@ -273,9 +275,11 @@ const frame = () => {
     if (r.height) {
       const cy = r.top + r.height / 2, sA = r.height / 3.1;
       const cc = clamp((vh * 1.02 - cy) / (vh * .5));
-      cubeQ(.45 + my * .12, -.36 + mx * .25 + Math.sin(t * .5) * .05, aq);
+      const k = 1 - ease(still);
+      cubeQ(.45 + my * .12 * k, -.36 + (mx * .25 + Math.sin(t * .5) * .05) * k, aq);
       const AC = toW(r.left + r.width / 2, cy);
       if (cc < .35) { want = 0; snapT = 0; }
+      if (clDone && r.top > vh) { clDone = false; still = 0; if (clImg) clImg.style.opacity = 0; }
       if (touch && cc >= 1) { snapT += dt; if (snapT > 1.1) want = 1; }
       snap += ((want ? 1 : 0) - snap) * (want ? .07 : .06);
       const pulse = 1 + .07 * Math.sin(Math.PI * clamp((snap - .82) / .18));
@@ -292,6 +296,12 @@ const frame = () => {
         if (pc.name === 'yellow' && si < 1) pc.A.q.multiply(qa.setFromAxisAngle(pc.ax, (1 - si) * (.25 + Math.sin(t * 1.2) * .08)));
         pc.A.s = sA * pulse;
       });
+      const whole = snap > .985 && P.every(pc => pc.c > .985);
+      still = whole ? Math.min(1, still + dt / .7) : clDone ? 1 : Math.max(0, still - dt * 3);
+      if (whole && still >= 1 && !clDone && !clBusy) {
+        const S = Math.min(r.height * 1.7, vw);
+        capNow = {x: r.left + r.width / 2 - S / 2, y: cy - S / 2, S};
+      }
     }
   }
 
@@ -301,7 +311,7 @@ const frame = () => {
     let o = L > .001 ? pc.T : pc.H;
     if (pc.c > .001) o = mix(o, pc.A, clamp(pc.c / .62), pc.out, 0, pc.ax, 1);
     pc.mesh.position.copy(o.p); pc.mesh.quaternion.copy(o.q); pc.mesh.scale.setScalar(o.s);
-    const op = 1 - melt * (1 - clamp(pc.c * 6));
+    const op = clDone && pc.c > .9 ? 0 : 1 - melt * (1 - clamp(pc.c * 6));
     pc.m.opacity = op; pc.mesh.visible = op > .01;
     if (pc.dm) pc.dm.opacity = op;
     const rr = pc.ext * o.s, y = -o.p.y;
@@ -309,7 +319,24 @@ const frame = () => {
   });
   if (any) { R.render(scene, cam); cleared = false; }
   else if (!cleared) { R.clear(); cleared = true; }
+  if (capNow && any) shoot(capNow);
+  capNow = null;
 };
+
+function shoot(c) {
+  const pr = R.getPixelRatio(), src = R.domElement, out = D.createElement('canvas');
+  const sx = Math.max(0, c.x * pr), sy = Math.max(0, c.y * pr), sw = Math.min(src.width - sx, c.S * pr), sh = Math.min(src.height - sy, c.S * pr);
+  if (sw < 10 || sh < 10) return;
+  out.width = Math.round(sw); out.height = Math.round(sh);
+  out.getContext('2d').drawImage(src, sx, sy, sw, sh, 0, 0, out.width, out.height);
+  if (!clImg) { clImg = new Image(); clImg.alt = ''; clImg.className = 'cube-shot'; cubeSlot.append(clImg); }
+  clBusy = true;
+  clImg.style.width = (sw / pr) + 'px'; clImg.style.height = (sh / pr) + 'px';
+  clImg.style.left = (c.x + (sx / pr - c.x)) - cubeSlot.getBoundingClientRect().left + 'px';
+  clImg.style.top = (c.y + (sy / pr - c.y)) - cubeSlot.getBoundingClientRect().top + 'px';
+  clImg.src = out.toDataURL('image/png');
+  (clImg.decode ? clImg.decode() : Promise.resolve()).then(() => { clImg.style.opacity = 1; clDone = true; }).catch(() => {}).finally(() => { clBusy = false; });
+}
 
 grab();
 H.classList.add('gl3d');
