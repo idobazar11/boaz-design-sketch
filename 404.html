@@ -218,12 +218,12 @@ footer .lg{font-size:18px}
 @media(max-width:760px){
   .hx{height:250svh}
   .hx .h1{font-size:clamp(38px,11vw,54px)}
-  .hx-copy{gap:11px}
-  .hx-copy .btns{display:grid;grid-template-columns:1fr 1fr;width:100%;gap:10px}
+  .hx-copy{gap:clamp(14px,2.6svh,22px)}
+  .hx-copy .btns{display:grid;grid-template-columns:1fr 1fr;width:100%;gap:12px;margin-top:clamp(4px,1.2svh,12px)}
   .b-xl{min-height:52px;padding:0 12px;font-size:15.5px}
   .b-wao .dt{display:none}
   .hx-pill{font-size:12.5px;padding:7px 14px}
-  .hx-feats{display:grid;grid-template-columns:1fr 1fr;gap:9px 14px;font-size:13.5px;justify-items:start;width:100%;max-width:340px}
+  .hx-feats{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,1.9svh,16px) 14px;font-size:13.5px;justify-items:start;width:100%;max-width:340px;margin-top:clamp(6px,1.6svh,16px)}
   .hx-copy .lead{font-size:15.5px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
   .spec{bottom:86px;font-size:12.5px;gap:10px}
   .spec .name{display:none}
@@ -1349,9 +1349,9 @@ let ee = 0, raf = 0, vis = false, geo = '';
 const layout = () => {
   const vw = PIN.clientWidth, vh = PIN.clientHeight; if (!vw || !vh) return;
   const key = vw + 'x' + vh + 'x' + COPY.offsetHeight; if (key === geo) return; geo = key;
-  const m = vw < 760, nav = 76, gap = m ? 6 : 14, pad = m ? 86 : 34;
+  const m = vw < 760, nav = 76, gap = m ? Math.min(34, vh * .045) : 14, pad = m ? 92 : 34;
   const copyH = COPY.offsetHeight;
-  const cubeH = Math.max(m ? 120 : 150, Math.min(vh - nav - copyH - gap - pad - 10, vh * (m ? .3 : .34), 330));
+  const cubeH = Math.max(m ? 112 : 150, Math.min(vh - nav - copyH - gap - pad - 10, vh * (m ? .25 : .34), 330));
   const top0 = nav + Math.max(6, (vh - nav - pad - cubeH - gap - copyH) / 2);
   const w = cubeH / ((m ? .115 : .145) * 3.25);
   const y0 = top0 + cubeH / 2;
