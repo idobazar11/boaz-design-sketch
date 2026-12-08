@@ -210,6 +210,10 @@ footer .lg{font-size:18px}
 .say{font-size:clamp(26px,3.3vw,48px);line-height:1.28;font-weight:500;letter-spacing:-.025em;color:var(--mute-2);max-width:31ch;margin:0;text-wrap:pretty}
 .say b{color:var(--text);font-weight:700;white-space:nowrap}
 @media(max-width:760px){.say{font-size:25px}}
+.sayb{text-align:center;overflow:hidden;padding-block:clamp(80px,9vw,130px)}
+.sayb .pp{opacity:.22}
+.sayb .say{margin-inline:auto;color:#7d8783;max-width:27ch}
+.sayb .say b{color:#16201e;background:linear-gradient(transparent 62%,rgba(242,196,110,.6) 62%);padding-inline:.08em}
 
 /* section heads */
 .sec-head{display:flex;justify-content:space-between;align-items:end;gap:28px;flex-wrap:wrap;margin-bottom:clamp(40px,5vw,70px)}
@@ -303,7 +307,9 @@ footer .lg{font-size:18px}
 .arrows button{width:50px;height:50px;border-radius:50%;border:0;background:rgba(243,241,236,.06);box-shadow:inset 0 0 0 1px var(--line);display:grid;place-items:center;transition:background .25s,color .25s}
 .arrows button:hover{background:var(--text);color:#111}
 .arrows svg{width:20px;height:20px}
-.rail{display:grid;grid-auto-flow:column;grid-auto-columns:min(70vw,290px);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;scrollbar-width:none}
+.rail{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,1.6vw,20px)}
+.rail>*:nth-child(n+5){display:none}
+@media(max-width:1000px){.rail{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .rail::-webkit-scrollbar{display:none}
 .rail>*{scroll-snap-align:start}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:clamp(14px,1.6vw,20px)}
@@ -338,9 +344,13 @@ footer .lg{font-size:18px}
 .ticks li{display:flex;gap:12px;align-items:flex-start}
 .ticks li::before{content:"";flex:none;width:20px;height:20px;margin-top:4px;border-radius:6px;background:var(--mustard) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23111' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l4 4 10-10'/%3E%3C/svg%3E") center/12px no-repeat}
 .botsec .ticks li::before{background-color:var(--wa)}
-.phone{width:100%;max-width:360px;margin-inline:auto;aspect-ratio:9/18.5;border-radius:46px;background:#050707;padding:10px;box-shadow:0 0 0 1.5px #2a3433,0 60px 120px -40px #000,0 0 140px -40px rgba(37,211,102,.35)}
+.phone{height:clamp(460px,calc(100svh - 180px),700px);width:auto;max-width:92vw;margin-inline:auto;aspect-ratio:9/18.5;border-radius:46px;background:#050707;padding:10px;box-shadow:0 0 0 1.5px #2a3433,0 60px 120px -40px #000,0 0 140px -40px rgba(37,211,102,.35)}
 .phone .screen{height:100%;border-radius:37px;overflow:hidden;display:flex;flex-direction:column}
-@media(max-width:900px){.botsec{grid-template-columns:1fr}.phone{max-width:300px}}
+@media(max-width:900px){.botsec{grid-template-columns:1fr}.phone{height:clamp(440px,calc(100svh - 200px),600px)}}
+.phone .ch-body{scrollbar-width:none;padding:12px 10px}
+.phone .ch-body::-webkit-scrollbar{display:none}
+.phone .msg{font-size:14px;padding:7px 11px 5px}
+.phone .ch-top{padding:12px 14px}
 
 /* chat */
 .chat{display:flex;flex-direction:column;height:100%;background:#efe7de;color:#111;color-scheme:light}
@@ -778,13 +788,14 @@ html.a11y-still *,html.a11y-still *::before,html.a11y-still *::after{animation:n
     </div>
   </div>
 
-  <section class="band" style="padding-top:clamp(50px,6vw,80px)">
+  <section class="band cream sayb">
+    <svg class="pp" viewBox="0 0 110 110" style="--c:var(--mustard);--w:clamp(120px,12vw,180px);--r:-16deg;--d:0s;top:-30px;right:4%" aria-hidden="true"><use href="#pz"/></svg><svg class="pp" viewBox="0 0 110 110" style="--c:var(--sky);--w:clamp(100px,10vw,150px);--r:22deg;--d:-3s;bottom:-40px;left:5%" aria-hidden="true"><use href="#pz"/></svg><svg class="pp" viewBox="0 0 110 110" style="--c:var(--terra);--w:clamp(56px,5vw,80px);--r:8deg;--d:-5s;top:30%;left:16%" aria-hidden="true"><use href="#pz"/></svg>
     <div class="wrap">
-      <p class="say rv">בכל סדנה <b>שעתיים</b> של פתרון, <b>5 עד 20</b> משתתפים סביב שולחן אחד, ו<b>יותר ממאה פאזלים</b> בשלוש מזוודות. פתוחים <b>שבעה ימים</b> בשבוע, גם במוצאי שבת.</p>
+      <p class="say rv">בכל סדנה <b>שעתיים</b> של פתרון, <b>5 עד 20</b> משתתפים סביב שולחן אחד, <b>ויותר ממאה פאזלים</b> בשלוש מזוודות. פתוחים <b>שבעה ימים</b> בשבוע, גם במוצאי שבת.</p>
     </div>
   </section>
 
-  <section class="band" style="padding-top:0">
+  <section class="band">
     <div class="wrap">
       <div class="sec-head rv"><div><span class="kicker">מה עושים אצלנו</span><h2 class="h2">ארבע דרכים לשבת<br>סביב השולחן.</h2></div><p>בכל מפגש פותרים פאזלים שבועז תכנן והדפיס, ממזוודות שמגיעות לכל סדנה. כל משתתף מקבל דף פותר ומסמן כל פאזל שהצליח.</p></div>
       <div class="acts">
@@ -824,9 +835,8 @@ html.a11y-still *,html.a11y-still *::before,html.a11y-still *::after{animation:n
 
   <section class="band b2">
     <div class="wrap">
-      <div class="sec-head rv"><div><span class="kicker">החנות</span><h2 class="h2">מהסטודיו הביתה.</h2></div><div class="arrows"><button id="rPrev" aria-label="הקודם"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button><button id="rNext" aria-label="הבא"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5m6-6-6 6 6 6"/></svg></button></div></div>
+      <div class="sec-head rv"><div><span class="kicker">החנות</span><h2 class="h2">מהסטודיו הביתה.</h2></div><a class="btn b-line" href="/shop">לכל המוצרים</a></div>
       <div class="rail rv" id="rail" tabindex="0" aria-label="מוצרים נבחרים"></div>
-      <div style="margin-top:30px"><a class="link" href="/shop">לכל המוצרים ←</a></div>
     </div>
   </section>
 
@@ -1020,8 +1030,43 @@ html.a11y-still *,html.a11y-still *::before,html.a11y-still *::after{animation:n
     <p>האתר נבנה לפי הנחיות התקן הישראלי 5568 ברמת AA: ניווט מלא במקלדת, טקסט חלופי לתמונות, ניגודיות צבעים תקינה ותמיכה בקוראי מסך. בכפתור הנגישות בפינת המסך אפשר להגדיל טקסט, להגביר ניגודיות, להדגיש קישורים ולעצור אנימציות.</p>
     <h2>נגישות הסטודיו</h2>
     <ul><li>הגישה לסדנה במדרגות בלבד. אין מעלית במבנה.</li><li>הישיבה בסדנה סביב שולחנות, ואפשר להתאים את המקום מראש.</li><li>אפשר לקיים סדנה בבית המזמינים, כולל הקרנה למסך.</li></ul>
+    <h2>התאמות באתר</h2>
+    <ul><li>ניווט פשוט ואחיד בכל העמודים, ותפריט נגיש גם בטלפון.</li><li>תמיכה בדפדפנים הנפוצים ובכל גודל מסך, מטלפון ועד מחשב.</li><li>תוכן כתוב בעברית פשוטה, ולכל מוצר תיאור טקסטואלי ותמונה עם טקסט חלופי.</li><li>אין טקסט מהבהב, ואפשר לעצור את כל האנימציות מכפתור הנגישות.</li></ul>
     <h2>נתקלתם בבעיה?</h2>
+    <p>אחראי הנגישות הוא בועז מתן. כדי שנוכל לטפל מהר, ספרו לנו מה הבעיה, מה ניסיתם לעשות, באיזה עמוד, באיזה דפדפן ומכשיר, ואם השתמשתם בטכנולוגיה מסייעת.</p>
     <p>ספרו לבועז בטלפון <a href="tel:+972508711961" dir="ltr">050-871-1961</a> או במייל <a href="mailto:boazmatan@gmail.com">boazmatan@gmail.com</a>, והוא יטפל בהקדם.</p>
+    <p class="mono" style="color:var(--mute-2);margin-top:30px">עודכן לאחרונה: דצמבר 2026</p>
+  </div>
+</section>
+
+<!-- ============ TERMS ============ -->
+<section class="page" id="pg-terms" data-title="תקנון ותנאי רכישה · BO AZ DESIGN">
+  <div class="ph-hero" style="padding-bottom:40px">
+    <div class="wrap"><div class="crumbs"><a href="/">בית</a> / תקנון</div><h1 class="h1">תקנון ותנאי רכישה.</h1><p class="lead">התנאים לרכישה בחנות ולהזמנת סדנאות באתר BO AZ DESIGN.</p></div>
+  </div>
+  <div class="wrap doc" style="padding-bottom:120px">
+    <h2>כללי</h2>
+    <p>האתר מופעל על ידי בועז מתן, BO AZ DESIGN, מתחם מתן, היצירה 1, ראש העין. ביצוע הזמנה באתר מהווה הסכמה לתנאים אלה. אפשר לרכוש באתר מגיל 18, בכרטיס אשראי של בנק ישראלי או באפליקציית תשלום.</p>
+    <h2>הזמנה ותשלום</h2>
+    <p>התשלום מתבצע בעמוד מאובטח של חברת הסליקה Grow, באשראי, Bit, Apple Pay או Google Pay. ההזמנה נקלטת לאחר אישור חברת האשראי, ואישור נשלח בוואטסאפ ובמייל.</p>
+    <h2>קבלת מוצרים</h2>
+    <p>איסוף עצמי ללא עלות מהסטודיו בראש העין, בתיאום מראש. הזמנות מוכנות לאיסוף בתוך עד 5 ימי עסקים, לא כולל שישי, שבת וחגים. נעדכן בוואטסאפ כשההזמנה מוכנה.</p>
+    <h2>ביטול והחזרת מוצרים</h2>
+    <ul><li>אפשר להחזיר מוצר בתוך 14 ימים מיום קבלתו, בצירוף הקבלה.</li><li>מוצרים שהודפסו בהתאמה אישית או לפי מידה לא ניתנים להחלפה או להחזרה.</li><li>הזיכוי יינתן באמצעי התשלום המקורי, בניכוי דמי ביטול של 5% ממחיר העסקה או 100 ₪, הנמוך מביניהם.</li></ul>
+    <h2>ביטול סדנה</h2>
+    <p>אפשר לבטל הזמנה של סדנה בתוך 14 ימים מיום ההזמנה, ובתנאי שהביטול נעשה לפחות 2 ימי עסקים לפני מועד הסדנה. הזיכוי יינתן בניכוי דמי ביטול של 5% מהמחיר או 100 ₪, הנמוך מביניהם. לשינוי מועד דברו עם בועז בוואטסאפ.</p>
+    <h2>אחריות למוצרים</h2>
+    <p>חלק פגום יתוקן או יוחלף בתוך עד 5 ימי עסקים. האחריות לא חלה על שריטות, שבר, קריעה או אובדן.</p>
+    <h2>טעויות בהזמנה</h2>
+    <p>במקרה של טעות ברורה במחיר או בתיאור מוצר, רשאי בית העסק לבטל את ההזמנה ולהחזיר את מלוא התשלום.</p>
+    <h2>אחריות כללית</h2>
+    <p>השירות באתר ניתן כמות שהוא. בית העסק לא יהיה אחראי לנזק עקיף או תוצאתי הנובע משימוש באתר או במוצרים.</p>
+    <h2>קניין רוחני</h2>
+    <p>כל העיצובים, הפאזלים, התמונות והתכנים באתר שייכים לבועז מתן ומוגנים בזכויות יוצרים. אין להעתיק או להשתמש בהם ללא אישור בכתב.</p>
+    <h2>פרטיות</h2>
+    <p>השימוש במידע האישי מפורט ב<a href="/privacy">מדיניות הפרטיות</a>.</p>
+    <h2>יצירת קשר</h2>
+    <p>בועז מתן · <a href="tel:+972508711961" dir="ltr">050-871-1961</a> · <a href="mailto:boazmatan@gmail.com">boazmatan@gmail.com</a></p>
     <p class="mono" style="color:var(--mute-2);margin-top:30px">עודכן לאחרונה: דצמבר 2026</p>
   </div>
 </section>
@@ -1083,7 +1128,7 @@ html.a11y-still *,html.a11y-still *::before,html.a11y-still *::after{animation:n
       <div><h4>חנות</h4><ul><li><a href="/shop" data-cat-link="puzzles">פאזלים</a></li><li><a href="/shop" data-cat-link="stand">מעמדים לנייד</a></li><li><a href="/shop" data-cat-link="bike">מוצרי אופניים</a></li><li><a href="/shop" data-cat-link="judaica">יודאיקה</a></li></ul></div>
       <div><h4>קשר</h4><ul><li><a href="tel:+972508711961" dir="ltr">050-871-1961</a></li><li><a href="mailto:boazmatan@gmail.com">boazmatan@gmail.com</a></li><li><a href="https://www.instagram.com/matan.boaz/">Instagram</a></li><li><a href="https://www.facebook.com/boaz.matan.7">Facebook</a></li></ul></div>
     </div>
-    <div class="legal"><span>© BO AZ DESIGN · <a href="#">תקנון ותנאי רכישה</a> · <a href="/privacy">מדיניות פרטיות</a> · <a href="/accessibility">הצהרת נגישות</a> · <button type="button" class="lnk" data-consent>הגדרות עוגיות</button></span><span>סקיצה מאת SLICE</span></div>
+    <div class="legal"><span>© BO AZ DESIGN · <a href="/terms">תקנון ותנאי רכישה</a> · <a href="/privacy">מדיניות פרטיות</a> · <a href="/accessibility">הצהרת נגישות</a> · <button type="button" class="lnk" data-consent>הגדרות עוגיות</button></span><span>סקיצה מאת SLICE</span></div>
   </div>
 </footer>
 
@@ -1120,8 +1165,8 @@ html.a11y-still *,html.a11y-still *::before,html.a11y-still *::after{animation:n
 /* ---------- site: paths, meta, tracking ---------- */
 const PM = document.documentElement.dataset.mode === 'path';
 const SITE = 'https://www.boaz-design.com';
-const PATHS = {"home": "/", "workshops": "/workshops", "shop": "/shop", "about": "/about", "contact": "/contact", "book": "/book", "access": "/accessibility", "privacy": "/privacy"};
-const META = {"home": {"t": "סדנאות פאזלים וימי הולדת בראש העין | BO AZ DESIGN", "d": "סטודיו לפאזלים של המעצב התעשייתי בועז מתן: סדנאות פאזלים לימי הולדת, ימי גיבוש ומשפחות בראש העין או אצלכם בבית, וחנות פאזלים תלת־ממדיים. הזמנה ותשלום באתר."}, "workshops": {"t": "סדנת פאזלים ליום הולדת, יום גיבוש ומשפחה | ראש העין", "d": "סדנאות פאזלים של שעתיים ל־5 עד 20 משתתפים: ימי הולדת לילדים, ימי גיבוש לצוותים, משפחות מורחבות וסדנה אצלכם בבית. 100–120 ₪ למשתתף, הזמנה ותשלום באתר."}, "shop": {"t": "חנות פאזלים תלת־ממדיים ומעמדים לנייד | BO AZ DESIGN", "d": "פאזלים תלת־ממדיים, מעמדים לנייד ולכידון האופניים ויודאיקה, בעיצוב מקורי ובהדפסת תלת־ממד. איסוף עצמי מהסטודיו בראש העין."}, "about": {"t": "בועז מתן, מעצב תעשייתי ויוצר פאזלים | BO AZ DESIGN", "d": "בועז מתן הוא מעצב תעשייתי מראש העין שמתכנן ומדפיס פאזלים דו־ממדיים ותלת־ממדיים מקוריים, ומעביר סדנאות פאזלים לילדים, למשפחות ולצוותים."}, "contact": {"t": "צור קשר והגעה לסטודיו בראש העין | BO AZ DESIGN", "d": "הסטודיו של BO AZ DESIGN במתחם מתן, היצירה 1, קומה ב׳, ראש העין. וואטסאפ וטלפון 050-871-1961, שעות פעילות ודרכי הגעה."}, "book": {"t": "הזמנת סדנת פאזלים אונליין | BO AZ DESIGN", "d": "מזמינים סדנת פאזלים בכמה הודעות: מועדים פנויים, מחיר מדויק ותשלום מאובטח באתר. אישור ההזמנה מגיע בוואטסאפ."}, "access": {"t": "הצהרת נגישות | BO AZ DESIGN", "d": "הצהרת הנגישות של אתר BO AZ DESIGN והסטודיו בראש העין: נגישות האתר, הגעה לסטודיו וחלופות."}, "privacy": {"t": "מדיניות פרטיות ועוגיות | BO AZ DESIGN", "d": "איזה מידע נאסף באתר BO AZ DESIGN, למה הוא משמש, אילו עוגיות וכלי מדידה פועלים ואיך יוצרים קשר בנושאי פרטיות."}};
+const PATHS = {"home": "/", "workshops": "/workshops", "shop": "/shop", "about": "/about", "contact": "/contact", "book": "/book", "access": "/accessibility", "privacy": "/privacy", "terms": "/terms"};
+const META = {"home": {"t": "סדנאות פאזלים וימי הולדת בראש העין | BO AZ DESIGN", "d": "סטודיו לפאזלים של המעצב התעשייתי בועז מתן: סדנאות פאזלים לימי הולדת, ימי גיבוש ומשפחות בראש העין או אצלכם בבית, וחנות פאזלים תלת־ממדיים. הזמנה ותשלום באתר."}, "workshops": {"t": "סדנת פאזלים ליום הולדת, יום גיבוש ומשפחה | ראש העין", "d": "סדנאות פאזלים של שעתיים ל־5 עד 20 משתתפים: ימי הולדת לילדים, ימי גיבוש לצוותים, משפחות מורחבות וסדנה אצלכם בבית. 100–120 ₪ למשתתף, הזמנה ותשלום באתר."}, "shop": {"t": "חנות פאזלים תלת־ממדיים ומעמדים לנייד | BO AZ DESIGN", "d": "פאזלים תלת־ממדיים, מעמדים לנייד ולכידון האופניים ויודאיקה, בעיצוב מקורי ובהדפסת תלת־ממד. איסוף עצמי מהסטודיו בראש העין."}, "about": {"t": "בועז מתן, מעצב תעשייתי ויוצר פאזלים | BO AZ DESIGN", "d": "בועז מתן הוא מעצב תעשייתי מראש העין שמתכנן ומדפיס פאזלים דו־ממדיים ותלת־ממדיים מקוריים, ומעביר סדנאות פאזלים לילדים, למשפחות ולצוותים."}, "contact": {"t": "צור קשר והגעה לסטודיו בראש העין | BO AZ DESIGN", "d": "הסטודיו של BO AZ DESIGN במתחם מתן, היצירה 1, קומה ב׳, ראש העין. וואטסאפ וטלפון 050-871-1961, שעות פעילות ודרכי הגעה."}, "book": {"t": "הזמנת סדנת פאזלים אונליין | BO AZ DESIGN", "d": "מזמינים סדנת פאזלים בכמה הודעות: מועדים פנויים, מחיר מדויק ותשלום מאובטח באתר. אישור ההזמנה מגיע בוואטסאפ."}, "access": {"t": "הצהרת נגישות | BO AZ DESIGN", "d": "הצהרת הנגישות של אתר BO AZ DESIGN והסטודיו בראש העין: נגישות האתר, הגעה לסטודיו וחלופות."}, "terms": {"t": "תקנון ותנאי רכישה | BO AZ DESIGN", "d": "תנאי הרכישה בחנות ותנאי הזמנת סדנאות באתר BO AZ DESIGN: תשלום, איסוף עצמי, ביטולים והחזרות, ואחריות למוצרים."}, "privacy": {"t": "מדיניות פרטיות ועוגיות | BO AZ DESIGN", "d": "איזה מידע נאסף באתר BO AZ DESIGN, למה הוא משמש, אילו עוגיות וכלי מדידה פועלים ואיך יוצרים קשר בנושאי פרטיות."}};
 const SLUGS = ["time-tunnel-cube", "morse-cone-puzzle", "polygonal-geometries", "magic-rhombus", "mirror-square", "star-of-david-flag-puzzle", "dovetail-cube-dreidel", "logic-dreidel", "aliza-and-nina-puzzle", "dovetail-cube", "four-part-cube", "waves-in-a-box-cube", "foldable-phone-stand", "ipad-phone-stand", "phone-stand-kit", "handlebar-phone-mount-petg", "handlebar-phone-mount", "handlebar-risers-pair", "zorea-tzedakot", "corner-symmetry", "two-pencils-puzzle", "dream-house-puzzle", "cube-in-cube", "dali-mask", "geometries-puzzle", "fox-puzzle", "prisms-puzzle", "wisdom-cube", "penrose-triangle-puzzle", "purple-onion-puzzle", "star-of-david-wonder", "pyramid-in-pyramid", "bed-table-chair-lamp-puzzle", "g550-oron-puzzle", "chitat-book-case"];
 const CAT_WORD = {puzzles: 'פאזל תלת־ממדי', stand: 'מעמד לנייד', bike: 'אביזר לאופניים', judaica: 'יודאיקה'};
 const num = x => Number.isInteger(x) ? String(x) : String(+x.toFixed(2));
@@ -1345,7 +1390,7 @@ const card = p => `<article class="card${p.oos ? ' dim' : ''}" data-pid="${p.id}
   <div class="meta"><span class="price">${fmt(p.now)}${p.sale ? `<s>${fmt(p.price)}</s>` : ''}</span><span class="mono" style="color:var(--mute)">${esc(CATS[p.cats[0]])}</span></div></article>`;
 $('#rail').innerHTML = P.filter(p => !p.oos).slice(0, 10).map(card).join('');
 const rail = $('#rail'), step = d => rail.scrollBy({left: -d * (rail.firstElementChild.offsetWidth + 20), behavior: RM ? 'auto' : 'smooth'});
-$('#rNext').onclick = () => step(1); $('#rPrev').onclick = () => step(-1);
+
 rail.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') step(1); if (e.key === 'ArrowRight') step(-1); });
 $('#mosaic').innerHTML = P.slice(0, 18).map(p => `<button class="${p.cut ? 'cut' : ''}" data-pid="${p.id}" aria-label="${esc(p.n)}"><img src="${p.img}" alt="" loading="lazy"></button>`).join('');
 
@@ -1408,7 +1453,7 @@ const renderCart = () => {
   foot.innerHTML = `<div class="total"><span>סה״כ</span><span class="price">${fmt(total)}</span></div>
     <div class="pickup"><b>איסוף עצמי מהסטודיו</b><span>מתחם מתן, היצירה 1, ראש העין · קומה ב׳. נעדכן בוואטסאפ כשההזמנה מוכנה.</span></div>
     <button class="btn b-or" id="coPay" type="button">מעבר לתשלום</button>
-    <p class="note" style="margin:0">תשלום מאובטח ב־Grow: אשראי, Bit, Apple Pay, Google Pay ותשלומים. חשבונית נשלחת אוטומטית למייל.</p>`;
+    <p class="note" style="margin:0">תשלום מאובטח ב־Grow: אשראי, Bit, Apple Pay, Google Pay ותשלומים. חשבונית נשלחת אוטומטית למייל. המעבר לתשלום מהווה הסכמה <a href="${PM ? '/terms' : '#terms'}" style="color:inherit">לתקנון</a>.</p>`;
   $('#coPay').onclick = () => { track('begin_checkout', {currency: 'ILS', value: total, items: cart.map(c => { const p = byId(c.id); return {item_id: p.id, item_name: p.n, price: p.now, quantity: c.q}; })}); toast('בסקיצה: כאן נפתח דף התשלום המאובטח'); };
 };
 $('#cartBody').addEventListener('click', e => {

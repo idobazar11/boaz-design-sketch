@@ -194,7 +194,7 @@
     },
     {
       "source": "/storepolicy",
-      "destination": "/privacy",
+      "destination": "/terms",
       "permanent": true
     },
     {
