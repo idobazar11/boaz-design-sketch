@@ -161,14 +161,26 @@ footer .lg{font-size:18px}
 /* ===== HERO: title, then Boaz's cube centered ===== */
 .hx{position:relative;height:300vh}
 .hx-pin{position:sticky;top:0;height:100svh;overflow:hidden;isolation:isolate;--e:0}
-.hx-copy{position:absolute;inset:calc(var(--nav) + 3svh) 0 auto;z-index:3;display:grid;justify-items:center;text-align:center;gap:clamp(14px,2.2svh,22px);padding-inline:max(5vw,20px);opacity:calc(1 - var(--e) * 1.6);transform:translateY(calc(var(--e) * -70px));will-change:transform,opacity}
+.hx-copy{position:absolute;inset:var(--ct,46svh) 0 auto;z-index:3;display:grid;justify-items:center;text-align:center;gap:clamp(12px,2svh,20px);padding-inline:max(5vw,20px);opacity:calc(1 - var(--e) * 1.6);transform:translateY(calc(var(--e) * -70px));will-change:transform,opacity}
 .hx-copy .lead{max-width:60ch;margin-inline:auto}
-.hx-copy .btns{justify-content:center}
+.hx-copy .btns{justify-content:center;gap:14px;margin-top:4px}
+.b-xl{min-height:62px;padding:0 36px;font-size:18px;font-weight:700}
+.hx-copy .b-main{box-shadow:0 18px 50px -14px rgba(242,196,110,.75)}
+.b-wao{background:rgba(37,211,102,.04);color:var(--text);box-shadow:inset 0 0 0 2px var(--wa)}
+.b-wao:hover{background:rgba(37,211,102,.12)}
+.b-wao svg{width:24px;height:24px;color:var(--wa)}
+.btn.b-wao:hover svg{transform:none}
+.hx-pill{display:inline-flex;align-items:center;gap:10px;padding:8px 18px;border-radius:999px;font-size:14.5px;font-weight:500;color:#cfe8f0;background:rgba(159,208,224,.07);box-shadow:inset 0 0 0 1.5px rgba(159,208,224,.42)}
+.hx-pill i{width:8px;height:8px;border-radius:50%;background:var(--sky);box-shadow:0 0 0 0 rgba(159,208,224,.6);animation:ping 2.2s ease-out infinite}
+@keyframes ping{to{box-shadow:0 0 0 9px rgba(159,208,224,0)}}
+.hx-feats{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 30px;list-style:none;margin:8px 0 0;padding:0;font-size:15.5px;font-weight:500;color:var(--text)}
+.hx-feats li{display:flex;align-items:center;gap:9px}
+.hx-feats svg{width:21px;height:21px;fill:none;stroke:var(--c);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .hx .h1{font-size:clamp(44px,min(7vw,10.5svh),116px);line-height:.98}
 .hx-stage{position:absolute;z-index:2;left:50%;top:0;width:var(--w,480px);aspect-ratio:591/587;transform:translate(-50%,-50%) translateY(calc(var(--y0,620px) + (var(--y1,460px) - var(--y0,620px)) * var(--e))) scale(calc(1 + (var(--s1,1) - 1) * var(--e)));transform-origin:50% 50%;will-change:transform}
 .hx-stage canvas,.hx-stage img{position:absolute;inset:0;width:100%;height:100%}
 .hx-stage img{object-fit:contain}
-.hx-stage #cubeStill{inset:auto;left:50%;top:50%;width:45%;height:auto;transform:translate(-50%,-50%);transition:opacity .5s}
+.hx-stage #cubeStill{inset:auto;left:50%;top:50%;width:41%;height:auto;transform:translate(-50%,-50%);transition:opacity .5s}
 .gl3d #cubeStill{opacity:0}
 .tbl{position:relative;overflow:hidden;background:var(--bg);isolation:isolate}
 .tbl-in{position:relative;transform:scale(var(--ts,1));transform-origin:50% 30%}
@@ -189,7 +201,7 @@ footer .lg{font-size:18px}
 .hx-float img{width:100%;height:100%;object-fit:contain;padding:12%;filter:drop-shadow(0 16px 14px rgba(0,0,0,.5))}
 @keyframes bob{from{translate:0 8px}to{translate:0 -10px}}
 @media(max-width:1000px){.hx-float{display:none}}
-.hx-glow{position:absolute;z-index:1;left:50%;top:60%;width:min(90vh,110vw);height:min(70vh,90vw);transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(242,196,110,.16),rgba(159,208,224,.07) 55%,transparent);filter:blur(10px);pointer-events:none}
+.hx-glow{position:absolute;z-index:1;left:50%;top:var(--gy,30%);width:min(90vh,110vw);height:min(70vh,90vw);transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(242,196,110,.16),rgba(159,208,224,.07) 55%,transparent);filter:blur(10px);pointer-events:none}
 .hx-floor{position:absolute;z-index:1;left:50%;bottom:6svh;width:min(60vw,640px);height:40px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.55),transparent);opacity:calc(.4 + var(--e) * .6)}
 .spec{position:absolute;z-index:3;left:50%;bottom:22px;transform:translateX(-50%);display:flex;align-items:center;gap:14px;padding:9px 10px 9px 16px;border-radius:999px;background:rgba(21,29,28,.72);backdrop-filter:blur(14px);box-shadow:inset 0 0 0 1px var(--line);font-size:14px;white-space:nowrap;opacity:calc(.35 + var(--e) * .65)}
 .spec .mono{color:var(--mustard);direction:ltr}
@@ -206,14 +218,18 @@ footer .lg{font-size:18px}
 @media(max-width:760px){
   .hx{height:250svh}
   .hx .h1{font-size:clamp(38px,11vw,54px)}
-  .hx-copy{gap:12px;inset-block-start:calc(var(--nav) + 2svh)}
+  .hx-copy{gap:11px}
+  .hx-copy .btns{display:grid;grid-template-columns:1fr 1fr;width:100%;gap:10px}
+  .b-xl{min-height:52px;padding:0 12px;font-size:15.5px}
+  .b-wao .dt{display:none}
+  .hx-pill{font-size:12.5px;padding:7px 14px}
+  .hx-feats{display:grid;grid-template-columns:1fr 1fr;gap:9px 14px;font-size:13.5px;justify-items:start;width:100%;max-width:340px}
   .hx-copy .lead{font-size:15.5px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-  .hx-copy .btn{min-height:48px;padding:0 18px;font-size:15px}
   .spec{bottom:86px;font-size:12.5px;gap:10px}
   .spec .name{display:none}
   .hx-hint{display:none}
 }
-@media(max-width:760px) and (max-height:700px){.hx-copy .lead{display:none}}
+@media(max-width:760px) and (max-height:740px){.hx-copy .lead{display:none}}
 
 /* stats row */
 .stats{display:grid;grid-template-columns:repeat(4,1fr);border-radius:var(--r);background:var(--card);box-shadow:inset 0 0 0 1px var(--line);overflow:hidden}
@@ -785,21 +801,24 @@ html.a11y-still *,html.a11y-still *::before,html.a11y-still *::after{animation:n
       <div class="atmo" aria-hidden="true"><i></i><i></i><i></i></div>
       <div class="hx-glow" aria-hidden="true"></div>
       <div class="hx-floor" aria-hidden="true"></div>
-      <div class="hx-float" aria-hidden="true">
-        <figure style="left:6vw;top:40%;--r:-8deg;--dx:-180;--d:0s"><img src="/img/pc/p27.webp" alt=""></figure>
-        <figure style="left:13vw;top:68%;--r:6deg;--dx:-140;--d:-2s;width:clamp(100px,8.5vw,138px)"><img src="/img/pc/p23.webp" alt=""></figure>
-        <figure style="right:6vw;top:42%;--r:7deg;--dx:180;--d:-1s"><img src="/img/pc/p18.webp" alt=""></figure>
-        <figure style="right:13vw;top:70%;--r:-5deg;--dx:140;--d:-3s;width:clamp(100px,8.5vw,138px)"><img src="/img/pc/p29.webp" alt=""></figure>
-      </div>
-      <div class="hx-copy">
-        <h1 class="h1">פאזלים <span class="grad">שמחברים</span> אנשים.</h1>
-        <p class="lead">סדנאות פאזלים לימי הולדת, ימי גיבוש ומשפחות בראש העין. המעצב התעשייתי בועז מתן מתכנן ומדפיס את כל הפאזלים, ואתם פותרים אותם סביב השולחן.</p>
-        <div class="btns"><a class="btn b-main" href="/book">לבדוק תאריך פנוי<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M19 12H5m6-6-6 6 6 6"/></svg></a><a class="btn b-line" href="/workshops">סדנאות ומחירים</a></div>
-      </div>
       <div class="hx-stage" aria-hidden="true">
         <img id="cubeStill" src="/img/cube-hero.webp" alt="" fetchpriority="high">
       </div>
-      <div class="hx-hint" id="hxHint" aria-hidden="true"><span></span>גללו לפרק</div>
+      <div class="hx-copy">
+        <span class="hx-pill"><i></i>פתוחים שבעה ימים בשבוע, גם במוצאי שבת</span>
+        <h1 class="h1">פאזלים <span class="grad">שמחברים</span> אנשים.</h1>
+        <p class="lead">סדנאות פאזלים לימי הולדת, ימי גיבוש ומשפחות בראש העין. המעצב התעשייתי בועז מתן מתכנן ומדפיס את כל הפאזלים, ואתם פותרים אותם סביב השולחן.</p>
+        <div class="btns">
+          <a class="btn b-main b-xl" href="/book">לבדוק תאריך פנוי</a>
+          <a class="btn b-wao b-xl" href="https://wa.me/972508711961?text=%D7%94%D7%99%D7%99%20%D7%91%D7%95%D7%A2%D7%96%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A2%D7%9C%20%D7%94%D7%A1%D7%93%D7%A0%D7%90%D7%95%D7%AA" data-wa><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#wa"/></svg><span><span class="dt">דברו איתנו ב</span>וואטסאפ</span></a>
+        </div>
+        <ul class="hx-feats">
+          <li style="--c:var(--mustard)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>שעתיים של פתרון</li>
+          <li style="--c:var(--sky)"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 19c.6-3.3 3-5 6-5s5.4 1.7 6 5"/><circle cx="17" cy="9" r="2.4"/><path d="M16 14c2.6 0 4.4 1.4 5 4.4"/></svg>5 עד 20 משתתפים</li>
+          <li style="--c:var(--terra)"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>לכל הגילאים</li>
+          <li style="--c:var(--cream)"><svg viewBox="0 0 24 24"><path d="M12 21s-6-5.6-6-11a6 6 0 0 1 12 0c0 5.4-6 11-6 11z"/><circle cx="12" cy="10" r="2.2"/></svg>מתחם מתן, ראש העין</li>
+        </ul>
+      </div>
     </div>
   </div>
 
@@ -940,8 +959,8 @@ html.a11y-still *,html.a11y-still *::before,html.a11y-still *::after{animation:n
     <div class="sheet rv" id="caseGrid"></div>
   </div></section>
   <section class="band paper"><div class="wrap">
-    <div class="sec-head rv"><div><span class="kicker">מהסדנאות</span><h2 class="h2">ככה זה נראה.</h2></div></div>
-    <div class="gallery rv"><div class="photo"><img src="/img/ws-team.webp" alt="משתתפים בוחנים יחד פאזל טבעות בחדר הסדנאות" loading="lazy"></div><div class="photo"><img src="/img/hands-coral.webp" alt="ידיים מרכיבות פאזל אדום־כחול" loading="lazy"></div><div class="photo"><img src="/img/ws-birthday.webp" alt="ילדים פותרים את פאזל הביצה" loading="lazy"></div><div class="photo"><img src="/img/pair.webp" alt="זוג מרכיב פאזל בסדנה" loading="lazy"></div><div class="photo"><img src="/img/boy.webp" alt="נער מרכיב פאזל" loading="lazy"></div></div>
+    <div class="sec-head rv"><div><span class="kicker">מהסדנאות</span><h2 class="h2">ככה זה נראה.</h2></div><p>צילומים אמיתיים מסדנאות של בועז, בלי הדמיות.</p></div>
+    <div class="gallery rv"><div class="photo"><img src="/img/real-team.webp" alt="ערב גיבוש בחדר הסדנאות: צוות שלם פותר פאזלים סביב השולחנות" loading="lazy" style="object-position:50% 35%"></div><div class="photo"><img src="/img/real-kids.webp" alt="ילדים מנסים להעמיד את פאזל הביצה" loading="lazy"></div><div class="photo"><img src="/img/real-hands.webp" alt="הרכבת הפאזל האדום־כחול" loading="lazy"></div><div class="photo"><img src="/img/real-family.webp" alt="סבא, נכדים ובני משפחה פותרים פאזלים" loading="lazy" style="object-position:50% 30%"></div><div class="photo"><img src="/img/real-room.webp" alt="חדר הסדנאות מלא משתתפים" loading="lazy"></div></div>
   </div></section>
   <section class="band" id="faq"><div class="wrap faq">
     <div><span class="kicker">שאלות</span><h2 class="h2">לפני שמגיעים.</h2><p class="lead">לא מצאתם תשובה? <a class="link" href="/contact">דברו עם בועז</a></p></div>
@@ -1352,20 +1371,22 @@ live(); setInterval(live, 60000);
 /* ---------- hero: copy clears, the stage centres. the cube itself lives in cube3d.js ---------- */
 const HX = $('#hero'), PIN = $('#hxPin'), COPY = $('.hx-copy');
 let ee = 0, raf = 0, vis = false, geo = '';
-/* place the cube in the free space under the buttons, then centre it in the viewport once the copy is gone */
+/* the cube sits on top, the copy right under it; the whole block is centred in the first screen.
+   then the copy clears and the cube moves to the middle of the viewport */
 const layout = () => {
   const vw = PIN.clientWidth, vh = PIN.clientHeight; if (!vw || !vh) return;
   const key = vw + 'x' + vh + 'x' + COPY.offsetHeight; if (key === geo) return; geo = key;
-  const m = vw < 760, nav = 76;
-  const top = COPY.offsetTop + COPY.offsetHeight + (m ? 34 : 56);
-  const bottom = vh - (m ? 104 : 56);
-  const avail = Math.max(150, bottom - top);
-  const w = Math.min(avail / .47, vw * (m ? 1.45 : 1.2), 1000);
-  const y0 = top + avail / 2 - .05 * w;
+  const m = vw < 760, nav = 76, gap = m ? 6 : 14, pad = m ? 86 : 34;
+  const copyH = COPY.offsetHeight;
+  const cubeH = Math.max(m ? 120 : 150, Math.min(vh - nav - copyH - gap - pad - 10, vh * (m ? .3 : .34), 330));
+  const top0 = nav + Math.max(6, (vh - nav - pad - cubeH - gap - copyH) / 2);
+  const w = cubeH / ((m ? .115 : .145) * 3.25);
+  const y0 = top0 + cubeH / 2;
   const fh = vh - nav - (m ? 140 : 100);
   const w1 = Math.min(fh, vw * .96, 900);
   const st = PIN.style;
   st.setProperty('--w', w.toFixed(1) + 'px'); st.setProperty('--y0', y0.toFixed(1) + 'px');
+  st.setProperty('--ct', (top0 + cubeH + gap).toFixed(1) + 'px'); st.setProperty('--gy', y0.toFixed(1) + 'px');
   st.setProperty('--y1', (nav + 12 + fh / 2).toFixed(1) + 'px'); st.setProperty('--s1', (w1 / w).toFixed(4));
 };
 const prog = () => { const r = HX.getBoundingClientRect(), span = r.height - innerHeight; return span > 0 ? Math.min(1, Math.max(0, -r.top / span)) : 0; };
