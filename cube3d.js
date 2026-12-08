@@ -1,8 +1,8 @@
 /* BO AZ — the dovetail cube in real 3D.
    Hero: the cube turns to show BOAZ, then comes apart the way the real puzzle does
          (the yellow piece slides out, the white lifts, the bottom pair parts).
-   Table photo: the pieces drop onto the family table.
-   Workshop cards: each piece is picked up and lands on the card of its colour.
+   Table photo: the pieces close back into a cube on the way down, the cube settles on the
+         empty spot of the table and melts into the photograph of the real one.
    Closer: the cube rebuilds itself, the yellow piece waits for the visitor. */
 import * as THREE from './vendor/three.module.min.js';
 import { RoomEnvironment } from './vendor/RoomEnvironment.js';
@@ -32,9 +32,10 @@ const scene = new THREE.Scene();
 const pm = new THREE.PMREMGenerator(R);
 scene.environment = pm.fromScene(new RoomEnvironment(), .04).texture;
 scene.environmentIntensity = .32;
-const key = new THREE.DirectionalLight(0xfff2df, 2.7); key.position.set(-.75, .95, .55); scene.add(key);
+const key = new THREE.DirectionalLight(0xfff2df, 2.35); key.position.set(-.75, .95, .55); scene.add(key);
 const fill = new THREE.DirectionalLight(0xdfeeff, .28); fill.position.set(.9, -.1, .35); scene.add(fill);
 const rim = new THREE.DirectionalLight(0xffffff, .55); rim.position.set(.3, .6, -1); scene.add(rim);
+const front = new THREE.DirectionalLight(0xfff6ea, .85); front.position.set(-.25, .15, 1); scene.add(front);
 scene.add(new THREE.HemisphereLight(0xffffff, 0x1c2220, .3));
 
 const cam = new THREE.OrthographicCamera(0, 1, 0, -1, -4000, 4000);
@@ -60,16 +61,17 @@ const piece = (pts, x0, x1) => {
 const YEL = [[2, 1], [2, 2], [1.05, 2], [1.05, 1.8], [.8, 1.8], [.8, 1.45], [1.05, 1.45], [1.05, 1]];
 const WHT = [[0, 1], [.75, 1], [.75, 1.3], [1.05, 1.3], [1.05, 1.45], [.8, 1.45], [.8, 1.8], [1.05, 1.8], [1.05, 2], [0, 2]];
 const BOT = [[0, 0], [2, 0], [2, 1], [1.05, 1], [1.05, 1.3], [.75, 1.3], [.75, 1], [0, 1]];
-const mat = hex => new THREE.MeshStandardMaterial({ color: hex, roughness: .58, metalness: 0 });
+/* the real cube in the table photo: centre (fractions of the image), unit size (of the image width), tilt, turn */
+const CUBE = [.6654, .652, .0476, .55, -.55];
+const mat = hex => new THREE.MeshStandardMaterial({ color: hex, roughness: .58, metalness: 0, transparent: true });
 
 /* slide: how the piece leaves the cube (cube units); win: when, inside the hero's take-apart;
-   spot: where it rests on the table photo (fractions of the image, then its yaw);
-   card: which workshop card; order: when it returns in the closer */
+   order: when it goes back in (on the way down, and in the closer) */
 const DEF = [
-  { name: 'yellow', ...piece(YEL, 0, 2), m: mat(0xefbb5c), slide: [-2.45, .5, .45], first: 'x', win: [0, .42], spin: [.3, 1, .2], spot: [.385, .15, .55], card: 0, order: 3 },
-  { name: 'white', ...piece(WHT, 0, 2), m: mat(0xdcd7cf), slide: [.3, 1.7, -.35], first: 'y', win: [.3, .66], spin: [-.2, -1, -.3], spot: [.515, .25, -.75], card: 3, order: 2 },
-  { name: 'terra', ...piece(BOT, 0, 1), m: mat(0xd0765f), slide: [-1.35, -.75, .55], first: 'x', win: [.56, .9], spin: [.2, -1, .3], spot: [.255, .23, 1.9], card: 2, order: 1 },
-  { name: 'blue', ...piece(BOT, 1, 2), m: mat(0x93bfd3), slide: [1.4, -.7, -.3], first: 'x', win: [.6, .96], spin: [-.4, 1, .1], spot: [.645, .16, -.3], card: 1, order: 0 },
+  { name: 'yellow', ...piece(YEL, 0, 2), m: mat(0xefbb5c), slide: [-2.45, .5, .45], first: 'x', win: [0, .42], spin: [.3, 1, .2], order: 3 },
+  { name: 'white', ...piece(WHT, 0, 2), m: mat(0xdcd7cf), slide: [.3, 1.35, -.35], first: 'y', win: [.3, .66], spin: [-.2, -1, -.3], order: 2 },
+  { name: 'terra', ...piece(BOT, 0, 1), m: mat(0xd0765f), slide: [-1.35, -.75, .55], first: 'x', win: [.56, .9], spin: [.2, -1, .3], order: 1 },
+  { name: 'blue', ...piece(BOT, 1, 2), m: mat(0x93bfd3), slide: [1.4, -.7, -.3], first: 'x', win: [.6, .96], spin: [-.4, 1, .1], order: 0 },
 ];
 
 /* soft contact shadow, drawn under the pieces */
@@ -86,10 +88,10 @@ const shGeo = new THREE.PlaneGeometry(1, 1);
 
 const P = DEF.map((d, i) => {
   const mesh = new THREE.Mesh(d.g, d.m); mesh.renderOrder = 2; scene.add(mesh);
-  const sh = new THREE.Mesh(shGeo, new THREE.MeshBasicMaterial({ map: shTex, transparent: true, depthWrite: false, opacity: 0, toneMapped: false }));
-  sh.renderOrder = 1; scene.add(sh);
-  return { ...d, i, mesh, sh, ext: d.g.boundingSphere.radius, ax: new THREE.Vector3(...d.spin).normalize(), sv: new THREE.Vector3(...d.slide), t: 0, k: 0, c: 0, got: false };
+  return { ...d, i, mesh, ext: d.g.boundingSphere.radius, ax: new THREE.Vector3(...d.spin).normalize(), sv: new THREE.Vector3(...d.slide), c: 0 };
 });
+const shadow = new THREE.Mesh(shGeo, new THREE.MeshBasicMaterial({ map: shTex, transparent: true, depthWrite: false, opacity: 0, toneMapped: false }));
+shadow.renderOrder = 1; scene.add(shadow);
 
 /* BOAZ, embossed on the blue end face */
 {
@@ -103,6 +105,7 @@ const P = DEF.map((d, i) => {
   x.fillStyle = '#9dc8da'; x.fillText(T, cx, cy);
   const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 4;
   const dm = new THREE.MeshStandardMaterial({ map: tex, transparent: true, roughness: .55, depthWrite: false });
+  P[3].dm = dm;
   const dg = new THREE.PlaneGeometry(1.62, .61); dg.rotateY(Math.PI / 2);
   const blue = P[3], dec = new THREE.Mesh(dg, dm);
   dec.position.set(1.004 - blue.o.x, -.42 - blue.o.y, -.02 - blue.o.z);
@@ -138,15 +141,15 @@ const slideOff = (pc, e, out) => {
   else out.set(v.x * b, v.y * a, v.z * b);
   return out;
 };
-P.forEach(p => { p.H = pose(); p.T = pose(); p.L = pose(); p.A = pose(); p.m1 = pose(); p.m2 = pose(); p.out = pose(); });
+P.forEach(p => { p.H = pose(); p.T = pose(); p.A = pose(); p.m1 = pose(); p.out = pose(); });
 
 /* ---------- DOM anchors ---------- */
-let slots = [], cubeSlot = null, tblImg = null;
+let cubeSlot = null, tblImg = null, TBL = null;
 let want = 0, snap = 0, snapT = 0;
 const grab = () => {
-  slots = [...D.querySelectorAll('#pg-home .acts .slot')];
+  TBL = D.getElementById('tbl');
   cubeSlot = D.querySelector('#closer .cube-slot');
-  tblImg = D.querySelector('#tbl img');
+  tblImg = D.querySelector('#tbl .t0');
   const cta = D.querySelector('#closer .b-main');
   if (cta && !cta._bz) {
     cta._bz = 1;
@@ -170,7 +173,7 @@ size(); addEventListener('resize', size);
 const heroProg = () => { const r = HX.getBoundingClientRect(), span = r.height - vh; return span > 0 ? clamp(-r.top / span) : 0; };
 /* where a point of the table photo is on screen (object-fit: cover, object-position 58% 50%) */
 const onPhoto = (img, fx, fy) => {
-  const r = img.getBoundingClientRect(), nw = img.naturalWidth || 1914, nh = img.naturalHeight || 822;
+  const r = img.getBoundingClientRect(), nw = img.naturalWidth || 1817, nh = img.naturalHeight || 866;
   const sc = Math.max(r.width / nw, r.height / nh), dw = nw * sc, dh = nh * sc;
   const ox = (r.width - dw) * .58, oy = (r.height - dh) * .5;
   return { x: r.left + ox + fx * dw, y: r.top + oy + fy * dh, dw, r };
@@ -178,13 +181,14 @@ const onPhoto = (img, fx, fy) => {
 
 /* ---------- the frame ---------- */
 const clock = new THREE.Clock();
-let ps = -1, cleared = false, last = 0;
-const hq = Q(), aq = Q();
+let ps = -1, Ls = 0, melt = 0, cleared = false, last = 0;
+const hq = Q(), aq = Q(), tq = Q(), gq = Q(), up = new THREE.Vector3(0, 1, 0);
+const gC = V(), tC = V();
 const frame = () => {
   requestAnimationFrame(frame);
   if (!HOME.classList.contains('on') || D.hidden) { if (!cleared) { R.clear(); cleared = true; } cv.style.visibility = 'hidden'; return; }
   cv.style.visibility = '';
-  if (!slots.length || !cubeSlot || !tblImg) grab();
+  if (!cubeSlot || !tblImg) grab();
   const t = clock.getElapsedTime(), dt = Math.min(.05, t - last || .016); last = t;
   const sm = 1 - Math.pow(1 - .14, dt * 60);       /* scroll inertia */
   mx += (tmx - mx) * .06; my += (tmy - my) * .06;
@@ -198,7 +202,7 @@ const frame = () => {
   const hcx = sr.left + sr.width / 2;
   const hcy = sr.top + sr.height / 2 - Math.min(0, pr.top);
   const e = clamp(+PIN.style.getPropertyValue('--e') || 0);
-  const s0 = sr.width * ((narrow ? .13 : .145) + .03 * e);
+  const s0 = sr.width * ((narrow ? .115 : .145) + .03 * e);
   const tA = ease(clamp((p - .08) / .2));             /* turn to BOAZ */
   const tB = ease(clamp((p - .3) / .16));             /* turn back so the slides read */
   const d = clamp((p - .36) / .52);                   /* take-apart */
@@ -216,41 +220,46 @@ const frame = () => {
     pc.H.s = s0;
   });
 
-  /* --- table photo --- */
+  /* --- the way down: close up, fall softly, settle on the table, melt into the photo --- */
+  let L = 0, sT = s0;
   if (tblImg) {
-    const ph0 = onPhoto(tblImg, 0, 0);
-    const tbl = clamp((vh - ph0.r.top) / (vh * .72));
-    const sT = ph0.dw * (narrow ? .034 : .038);
-    P.forEach(pc => {
-      const ph = onPhoto(tblImg, pc.spot[0], pc.spot[1]);
-      toW(ph.x, ph.y, pc.T.p);
-      cubeQ(.6, pc.spot[2], pc.T.q);
-      pc.T.s = sT;
-      const tgt = clamp((tbl - pc.i * .07) / .79);
-      pc.t += (tgt - pc.t) * sm;
-    });
+    const top = tblImg.getBoundingClientRect().top;
+    const raw = clamp((vh - top) / (vh * .79));
+    Ls += (raw - Ls) * sm;
+    L = Ls;
+    const land = onPhoto(tblImg, CUBE[0], CUBE[1]);
+    sT = land.dw * CUBE[2];
+    toW(land.x, land.y, tC);
+    cubeQ(CUBE[3], CUBE[4], tq);
   }
-
-  /* --- workshop cards --- */
-  const desk = vw > 1060;
-  P.forEach(pc => {
-    const el = slots[pc.card];
-    let tgt = 0;
-    if (el) {
-      const r = el.getBoundingClientRect();
-      if (r.width) {
-        const cy = r.top + r.height / 2;
-        toW(r.left + r.width / 2, cy + Math.sin(t * 1.4 + pc.i) * r.width * .03, pc.L.p);
-        cubeQ(.42, -.75 + t * .35 + pc.i * 1.3, pc.L.q);
-        pc.L.s = r.width / 2.45;
-        const raw = clamp((vh * .97 - cy) / (vh * .42));
-        tgt = desk ? clamp((raw - pc.card * .1) / .7) : raw;
-      }
-      const got = pc.k > .97;
-      if (got !== pc.got) { pc.got = got; el.classList.toggle('got', got); }
-    }
-    pc.k += (tgt - pc.k) * sm;
-  });
+  melt += ((L > .985 ? 1 : 0) - melt) * (L > .985 ? .05 : .12);
+  if (TBL) TBL.style.setProperty('--m', melt.toFixed(3));
+  const g = ease(clamp((L - .12) / .88));              /* travel */
+  const r = clamp(L / .55);                            /* pieces close back in */
+  if (L > .001) {
+    /* group pose */
+    gC.lerpVectors(C, tC, g);
+    gC.x += Math.sin(Math.PI * g) * Math.min(vw * .07, 90) * -1;
+    gC.y += Math.sin(Math.PI * clamp((g - .86) / .14)) * sT * .1;   /* a soft settle */
+    gq.slerpQuaternions(hq, tq, g).premultiply(qa.setFromAxisAngle(up, Math.sin(Math.PI * g) * .55));
+    const gs = lerp(s0, sT, g);
+    P.forEach(pc => {
+      const ep = ease(clamp((d - pc.win[0]) / (pc.win[1] - pc.win[0])));
+      const back = ease(clamp((r - pc.order * .16) / .52));
+      slideOff(pc, ep * (1 - back), tv).add(pc.o);
+      tv.x += shift * (1 - g);
+      tv.applyQuaternion(gq).multiplyScalar(gs);
+      pc.T.p.copy(gC).add(tv);
+      pc.T.q.copy(gq).multiply(qa.setFromAxisAngle(pc.ax, ep * ep * .5 * (1 - back)));
+      pc.T.s = gs;
+    });
+    /* shadow grows and sharpens as the cube nears the table */
+    const w = sT * 2.9 * (1 + (1 - g) * 1.6);
+    shadow.position.set(tC.x + sT * 1.05, tC.y - sT * .75, -500);
+    shadow.scale.set(w * 1.15, w * .62, 1);
+    shadow.material.opacity = Math.pow(g, 3) * .9 * (1 - melt);
+    shadow.visible = shadow.material.opacity > .01;
+  } else shadow.visible = false;
 
   /* --- closer: the cube rebuilds, yellow waits for the visitor --- */
   if (cubeSlot) {
@@ -283,23 +292,14 @@ const frame = () => {
   /* --- compose --- */
   let any = false;
   P.forEach(pc => {
-    let o = pc.H;
-    if (pc.t > .001) o = mix(o, pc.T, pc.t, pc.m1, Math.max(40, pc.H.p.distanceTo(pc.T.p) * .1), pc.ax, 1);
-    if (pc.k > .001) o = mix(o, pc.L, pc.k, pc.m2, o.p.distanceTo(pc.L.p) * .12, pc.ax, 1);
+    let o = L > .001 ? pc.T : pc.H;
     if (pc.c > .001) o = mix(o, pc.A, clamp(pc.c / .62), pc.out, 0, pc.ax, 1);
     pc.mesh.position.copy(o.p); pc.mesh.quaternion.copy(o.q); pc.mesh.scale.setScalar(o.s);
-    /* shadow: on the table photo, and faintly in the card sockets */
-    const onT = pc.t * (1 - pc.k), onC = pc.k * (1 - pc.c);
-    const sh = onT * onT * .8 + onC * .35;
-    pc.sh.material.opacity = sh;
-    pc.sh.visible = sh > .01;
-    if (pc.sh.visible) {
-      const w = pc.ext * o.s;
-      pc.sh.position.set(o.p.x + w * .42, o.p.y - w * .5, -500);
-      pc.sh.scale.set(w * 2.5, w * 1.5, 1);
-    }
+    const op = 1 - melt * (1 - clamp(pc.c * 6));
+    pc.m.opacity = op; pc.mesh.visible = op > .01;
+    if (pc.dm) pc.dm.opacity = op;
     const rr = pc.ext * o.s, y = -o.p.y;
-    if (y + rr > -40 && y - rr < vh + 40) any = true;
+    if (pc.mesh.visible && y + rr > -40 && y - rr < vh + 40) any = true;
   });
   if (any) { R.render(scene, cam); cleared = false; }
   else if (!cleared) { R.clear(); cleared = true; }

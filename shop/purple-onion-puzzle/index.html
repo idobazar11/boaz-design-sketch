@@ -170,17 +170,17 @@ footer .lg{font-size:18px}
 .hx-stage #cubeStill{inset:auto;left:50%;top:50%;width:45%;height:auto;transform:translate(-50%,-50%);transition:opacity .5s}
 .gl3d #cubeStill{opacity:0}
 .tbl{position:relative;overflow:hidden;background:var(--bg);isolation:isolate}
-.tbl img{display:block;width:100%;height:auto;aspect-ratio:1914/822;min-height:280px;object-fit:cover;object-position:58% 50%;transform:scale(var(--ts,1));transform-origin:50% 30%}
+.tbl-in{position:relative;transform:scale(var(--ts,1));transform-origin:50% 30%}
+.tbl .t0{display:block;width:100%;height:auto;aspect-ratio:1817/866;min-height:280px;object-fit:cover;object-position:58% 50%}
+.tbl .t1{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:58% 50%}
+.gl3d .tbl .t1{opacity:var(--m,0)}
 .tbl::before{content:"";position:absolute;inset:0 0 auto;height:22%;z-index:1;background:linear-gradient(var(--bg),transparent);pointer-events:none}
 .tbl::after{content:"";position:absolute;inset:auto 0 0;height:10%;z-index:1;background:linear-gradient(transparent,rgba(12,17,16,.25));pointer-events:none}
 .cases-ph{aspect-ratio:3/2;width:100%;margin-bottom:6px}
 .case-wide{aspect-ratio:21/8;margin-bottom:28px}.case-wide img{object-position:50% 45%}
 @media(max-width:760px){.case-wide{aspect-ratio:16/10}}
 .gl-pieces{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:40}
-.slot,.cube-slot{display:none}
-.gl3d .act .slot{display:block;position:absolute;top:-48px;inset-inline-end:16px;width:92px;height:92px;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--c) 26%,transparent),transparent 75%);border:1.5px dashed color-mix(in srgb,var(--c) 60%,transparent);pointer-events:none}
-.gl3d .act .slot.got{border-style:solid;animation:got .9s ease-out}
-@keyframes got{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--c) 75%,transparent)}100%{box-shadow:0 0 0 26px transparent}}
+.cube-slot{display:none}
 .gl3d .cube-slot{display:block;width:100%;height:clamp(170px,21vw,250px);margin:0 auto 10px}
 .hx-pin{background:radial-gradient(70% 55% at 50% 68%,rgba(242,196,110,.07),transparent 70%),radial-gradient(40% 40% at 12% 30%,rgba(159,208,224,.05),transparent 70%),radial-gradient(40% 40% at 88% 75%,rgba(226,115,93,.05),transparent 70%)}
 .hx-float{position:absolute;inset:0;z-index:1;pointer-events:none}
@@ -254,7 +254,7 @@ footer .lg{font-size:18px}
 .act .go:hover{filter:brightness(1.1);transform:rotate(-10deg)}
 .act .go svg{width:18px;height:18px}
 @media(max-width:1060px){.acts{grid-template-columns:1fr 1fr}}
-@media(max-width:560px){.gl3d .act .slot{width:74px;height:74px;top:-40px}.acts{grid-template-columns:1fr}.act .ph{aspect-ratio:16/10}}
+@media(max-width:560px){.acts{grid-template-columns:1fr}.act .ph{aspect-ratio:16/10}}
 
 /* split / photos */
 .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,7vw,110px);align-items:center}
@@ -803,13 +803,9 @@ html.a11y-still *,html.a11y-still *::before,html.a11y-still *::after{animation:n
   </div>
 
   <section class="tbl" id="tbl" aria-label="סביב שולחן אחד">
-    <img src="/img/table-wide.webp" alt="מבט מלמעלה על שולחן עץ: ידיים של ילדים ומבוגרים מרכיבות פאזלים תלת־ממדיים, ובמרכז קוביית BOAZ" width="1914" height="822" loading="lazy" decoding="async">
-  </section>
-
-  <section class="band cream sayb">
-    <svg class="pp" viewBox="0 0 110 110" style="--c:var(--mustard);--w:clamp(120px,12vw,180px);--r:-16deg;--d:0s;top:-30px;right:4%" aria-hidden="true"><use href="#pz"/></svg><svg class="pp" viewBox="0 0 110 110" style="--c:var(--sky);--w:clamp(100px,10vw,150px);--r:22deg;--d:-3s;bottom:-40px;left:5%" aria-hidden="true"><use href="#pz"/></svg><svg class="pp" viewBox="0 0 110 110" style="--c:var(--terra);--w:clamp(56px,5vw,80px);--r:8deg;--d:-5s;top:30%;left:16%" aria-hidden="true"><use href="#pz"/></svg>
-    <div class="wrap">
-      <p class="say rv">בכל סדנה <b>שעתיים</b> של פתרון, <b>5 עד 20</b> משתתפים סביב שולחן אחד, <b>ויותר ממאה פאזלים</b> בשלוש מזוודות. פתוחים <b>שבעה ימים</b> בשבוע, גם במוצאי שבת.</p>
+    <div class="tbl-in">
+      <img class="t0" src="/img/table-empty.webp" alt="מבט מלמעלה על שולחן עץ: ידיים של ילדים ומבוגרים מרכיבות פאזלים תלת־ממדיים, ולצדן קוביית BOAZ" width="1817" height="866" decoding="async">
+      <img class="t1" src="/img/table-cube.webp" alt="" aria-hidden="true" width="1817" height="866" decoding="async">
     </div>
   </section>
 
@@ -817,10 +813,10 @@ html.a11y-still *,html.a11y-still *::before,html.a11y-still *::after{animation:n
     <div class="wrap">
       <div class="sec-head rv"><div><span class="kicker">מה עושים אצלנו</span><h2 class="h2">ארבע דרכים לשבת<br>סביב השולחן.</h2></div><p>בכל מפגש פותרים פאזלים שבועז תכנן והדפיס, ממזוודות שמגיעות לכל סדנה. כל משתתף מקבל דף פותר ומסמן כל פאזל שהצליח.</p></div>
       <div class="acts">
-        <article class="act rv" style="--c:var(--mustard)"><div class="ph"><img src="/img/kids.webp" alt="שלושה ילדים מרכיבים יחד פאזל תלת־ממדי בסדנה" loading="lazy"></div><div class="tx"><span class="slot" aria-hidden="true"></span><span class="chip">ימי הולדת</span><h3>סדנאות לילדים וימי הולדת</h3><p>החוגגים והחברים פותרים יחד, וההורים מצטרפים בלי תשלום.</p><div class="ft"><span class="from">מ־<b>100 ₪</b> לילד/ה</span><button class="go" data-book="birthday" aria-label="לבדוק תאריך ליום הולדת"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M19 12H5m6-6-6 6 6 6"/></svg></button></div></div></article>
-        <article class="act rv" style="--c:var(--sky)"><div class="ph"><img src="/img/family.webp" alt="סבא ונכד מרכיבים פאזל תלת־ממדי, ולידם אמא ובת" loading="lazy"></div><div class="tx"><span class="slot" aria-hidden="true"></span><span class="chip">כל הגילאים</span><h3>משפחה מורחבת</h3><p>שלושה דורות סביב שולחן אחד. במזוודות יש פאזל לכל גיל.</p><div class="ft"><span class="from">מ־<b>100 ₪</b> למשתתף</span><button class="go" data-book="family" aria-label="לבדוק תאריך למשפחה"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M19 12H5m6-6-6 6 6 6"/></svg></button></div></div></article>
-        <article class="act rv" style="--c:var(--terra)"><div class="ph"><img src="/img/team.webp" alt="צוות עובדים פותר פאזלים סביב שולחנות בחדר הסדנאות" loading="lazy"></div><div class="tx"><span class="slot" aria-hidden="true"></span><span class="chip">צוותים</span><h3>ימי גיבוש</h3><p>משימות פתרון בקבוצות קטנות. מגלים מי מוביל ומי מוצא את החתיכה החסרה.</p><div class="ft"><span class="from">מ־<b>100 ₪</b> למשתתף</span><button class="go" data-book="team" aria-label="לבדוק תאריך ליום גיבוש"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M19 12H5m6-6-6 6 6 6"/></svg></button></div></div></article>
-        <article class="act rv" style="--c:var(--cream)"><div class="ph"><img src="/img/home-family.webp" alt="משפחה מרכיבה פאזלים של בועז סביב שולחן האוכל בבית" loading="lazy"></div><div class="tx"><span class="slot" aria-hidden="true"></span><span class="chip">אצלכם</span><h3>סדנה אצלכם בבית</h3><p>בועז מגיע עם המזוודות, כולל הקרנה למסך שלכם.</p><div class="ft"><span class="from">מ־<b>100 ₪</b> למשתתף</span><button class="go" data-book="home" aria-label="לבדוק תאריך לסדנה בבית"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M19 12H5m6-6-6 6 6 6"/></svg></button></div></div></article>
+        <article class="act rv" style="--c:var(--mustard)"><div class="ph"><img src="/img/kids.webp" alt="שלושה ילדים מרכיבים יחד פאזל תלת־ממדי בסדנה" loading="lazy"></div><div class="tx"><span class="chip">ימי הולדת</span><h3>סדנאות לילדים וימי הולדת</h3><p>החוגגים והחברים פותרים יחד, וההורים מצטרפים בלי תשלום.</p><div class="ft"><span class="from">מ־<b>100 ₪</b> לילד/ה</span><button class="go" data-book="birthday" aria-label="לבדוק תאריך ליום הולדת"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M19 12H5m6-6-6 6 6 6"/></svg></button></div></div></article>
+        <article class="act rv" style="--c:var(--sky)"><div class="ph"><img src="/img/family.webp" alt="סבא ונכד מרכיבים פאזל תלת־ממדי, ולידם אמא ובת" loading="lazy"></div><div class="tx"><span class="chip">כל הגילאים</span><h3>משפחה מורחבת</h3><p>שלושה דורות סביב שולחן אחד. במזוודות יש פאזל לכל גיל.</p><div class="ft"><span class="from">מ־<b>100 ₪</b> למשתתף</span><button class="go" data-book="family" aria-label="לבדוק תאריך למשפחה"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M19 12H5m6-6-6 6 6 6"/></svg></button></div></div></article>
+        <article class="act rv" style="--c:var(--terra)"><div class="ph"><img src="/img/team.webp" alt="צוות עובדים פותר פאזלים סביב שולחנות בחדר הסדנאות" loading="lazy"></div><div class="tx"><span class="chip">צוותים</span><h3>ימי גיבוש</h3><p>משימות פתרון בקבוצות קטנות. מגלים מי מוביל ומי מוצא את החתיכה החסרה.</p><div class="ft"><span class="from">מ־<b>100 ₪</b> למשתתף</span><button class="go" data-book="team" aria-label="לבדוק תאריך ליום גיבוש"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M19 12H5m6-6-6 6 6 6"/></svg></button></div></div></article>
+        <article class="act rv" style="--c:var(--cream)"><div class="ph"><img src="/img/home-family.webp" alt="משפחה מרכיבה פאזלים של בועז סביב שולחן האוכל בבית" loading="lazy"></div><div class="tx"><span class="chip">אצלכם</span><h3>סדנה אצלכם בבית</h3><p>בועז מגיע עם המזוודות, כולל הקרנה למסך שלכם.</p><div class="ft"><span class="from">מ־<b>100 ₪</b> למשתתף</span><button class="go" data-book="home" aria-label="לבדוק תאריך לסדנה בבית"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M19 12H5m6-6-6 6 6 6"/></svg></button></div></div></article>
       </div>
       <div style="margin-top:34px" class="rv"><a class="link" href="/workshops" data-to="prices">למחירון המלא ←</a></div>
     </div>
@@ -929,6 +925,13 @@ html.a11y-still *,html.a11y-still *::before,html.a11y-still *::after{animation:n
     </div>
     <div class="btns rv" style="margin-top:36px"><a class="btn b-main" href="/book">להזמין ולשלם עכשיו<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M19 12H5m6-6-6 6 6 6"/></svg></a><span class="paylogos" style="margin:0"><span>אשראי</span><span>Bit</span><span>Apple Pay</span><span>Google Pay</span></span></div>
   </div></section>
+  <section class="band cream sayb" aria-label="הסדנה במספרים">
+    <svg class="pp" viewBox="0 0 110 110" style="--c:var(--mustard);--w:clamp(120px,12vw,180px);--r:-16deg;--d:0s;top:-30px;right:4%" aria-hidden="true"><use href="#pz"/></svg><svg class="pp" viewBox="0 0 110 110" style="--c:var(--sky);--w:clamp(100px,10vw,150px);--r:22deg;--d:-3s;bottom:-40px;left:5%" aria-hidden="true"><use href="#pz"/></svg><svg class="pp" viewBox="0 0 110 110" style="--c:var(--terra);--w:clamp(56px,5vw,80px);--r:8deg;--d:-5s;top:30%;left:16%" aria-hidden="true"><use href="#pz"/></svg>
+    <div class="wrap">
+      <p class="say rv">בכל סדנה <b>שעתיים</b> של פתרון, <b>5 עד 20</b> משתתפים סביב שולחן אחד, <b>ויותר ממאה פאזלים</b> בשלוש מזוודות. פתוחים <b>שבעה ימים</b> בשבוע, גם במוצאי שבת.</p>
+    </div>
+  </section>
+
   <section class="band" id="cases"><div class="atmo" aria-hidden="true"><i></i><i></i></div><div class="wrap">
     <div class="sec-head rv"><div><span class="kicker">המזוודות</span><h2 class="h2">שלוש מזוודות.<br>יותר ממאה פאזלים.</h2></div><p>בועז מגיע לכל סדנה עם מזוודות הפאזלים. כל משתתף מקבל דף פותר עם הפאזלים שבמזוודה, ומסמן כל פאזל שהצליח לפתור.</p></div>
     <div class="photo case-wide rv"><img src="/img/cases.webp" alt="שלוש מזוודות הסדנה פתוחות ומלאות בפאזלים" loading="lazy"></div>
