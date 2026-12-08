@@ -218,6 +218,12 @@
       "permanent": true
     }
   ],
+  "rewrites": [
+    {
+      "source": "/shop/:slug",
+      "destination": "/shop/index.html"
+    }
+  ],
   "headers": [
     {
       "source": "/(.*)",
@@ -240,6 +246,32 @@
         {
           "key": "Cache-Control",
           "value": "public, max-age=2592000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/data/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, must-revalidate"
+        }
+      ]
+    },
+    {
+      "source": "/admin(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
         }
       ]
     },

@@ -25,9 +25,9 @@
 <meta name="format-detection" content="telephone=no">
 <meta name="google-site-verification" content="">
 <meta name="facebook-domain-verification" content="">
-<link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
-<link rel="icon" href="/img/icon-192.png" sizes="192x192" type="image/png">
-<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="icon" href="/img/cube-icon.svg" type="image/svg+xml">
+<link rel="icon" href="/img/cube-icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="/img/cube-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
 <script src="/config.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -696,6 +696,9 @@ footer{background:#080c0b;color:var(--mute);padding:80px 0 34px;font-size:15px;b
 .x svg{width:18px;height:18px}
 .dr-body{flex:1;overflow-y:auto;padding:22px}
 .pd-img{margin-bottom:22px}
+.pv-bar{position:fixed;inset-inline:0;top:0;z-index:300;padding:7px 14px;text-align:center;font-size:13.5px;font-weight:600;color:#1a1408;background:var(--mustard)}
+html.bz-preview .nav{top:34px}
+.pd-desc{color:var(--mute);font-size:15.5px;line-height:1.7;margin:-4px 0 18px;max-width:52ch}
 .pd .tag{font:500 12px/1 var(--mono);color:var(--mustard)}
 .pd h2{font-size:30px;margin:10px 0 10px}
 .pd .price{font-size:24px}
@@ -805,7 +808,6 @@ html.a11y-still *,html.a11y-still *::before,html.a11y-still *::after{animation:n
         <img id="cubeStill" src="/img/cube-hero.webp" alt="" fetchpriority="high">
       </div>
       <div class="hx-copy">
-        <span class="hx-pill"><i></i>פתוחים שבעה ימים בשבוע, גם במוצאי שבת</span>
         <h1 class="h1">פאזלים <span class="grad">שמחברים</span> אנשים.</h1>
         <p class="lead">סדנאות פאזלים לימי הולדת, ימי גיבוש ומשפחות בראש העין. המעצב התעשייתי בועז מתן מתכנן ומדפיס את כל הפאזלים, ואתם פותרים אותם סביב השולחן.</p>
         <div class="btns">
@@ -844,7 +846,7 @@ html.a11y-still *,html.a11y-still *::before,html.a11y-still *::after{animation:n
 
   <section class="band cream">
     <div class="wrap split">
-      <div class="drawing rv"><div class="photo" style="aspect-ratio:4/3.2"><img src="/img/designer.webp" alt="ידיו של בועז בודקות התאמה של חלק בפאזל, לצד מחברת שרטוטים ומדיד" loading="lazy"><span class="chip">מהשרטוט לבדיקת ההתאמה</span></div><img class="art" src="/img/boaz-drawing.webp" alt="" loading="lazy"></div>
+      <div class="drawing rv"><div class="photo" style="aspect-ratio:4/3.2"><img src="/img/designer.webp" alt="ידיו של בועז בודקות התאמה של חלק בפאזל, לצד מחברת שרטוטים ומדיד" loading="lazy"></div><img class="art" src="/img/boaz-drawing.webp" alt="" loading="lazy"></div>
       <div class="copy rv">
         <span class="kicker">הסטודיו של בועז מתן</span>
         <h2 class="h2">משחק שמתוכנן כמו מוצר תעשייתי.</h2>
@@ -900,8 +902,8 @@ html.a11y-still *,html.a11y-still *::before,html.a11y-still *::after{animation:n
     </div>
     <div class="wrap">
       <div class="room rv">
-        <figure class="photo"><img src="/img/room-kids.webp" alt="הדמיה של חדר הסדנאות: ילדים פותרים פאזלים סביב שולחנות עץ, ועל הקירות לוחות עם שרטוטי פאזלים" loading="lazy"><figcaption class="chip">הדמיה · חדר הסדנאות</figcaption></figure>
-        <figure class="photo"><img src="/img/room-screen.webp" alt="הדמיה של חדר הסדנאות מהכיוון השני, עם מסך להקרנת הפתרונות" loading="lazy"><figcaption class="chip">מסך להקרנת הפתרונות</figcaption></figure>
+        <figure class="photo"><img src="/img/room-kids.webp" alt="הדמיה של חדר הסדנאות: ילדים פותרים פאזלים סביב שולחנות עץ, ועל הקירות לוחות עם שרטוטי פאזלים" loading="lazy"></figure>
+        <figure class="photo"><img src="/img/room-screen.webp" alt="הדמיה של חדר הסדנאות מהכיוון השני, עם מסך להקרנת הפתרונות" loading="lazy"></figure>
       </div>
     </div>
   </section>
@@ -913,7 +915,7 @@ html.a11y-still *,html.a11y-still *::before,html.a11y-still *::after{animation:n
     <img class="bg" src="/img/room-kids.webp" alt="">
     <div class="wrap">
       <div class="txt"><div class="crumbs"><a href="/">בית</a> / סדנאות</div><h1 class="h1">סדנאות <span class="grad">פאזלים</span>.</h1><p class="lead">שעתיים סביב שולחן, מזוודות מלאות בפאזלים שבועז תכנן, והרגע שבו החתיכה האחרונה נכנסת למקום. בסטודיו בראש העין או אצלכם בבית, עם הזמנה ותשלום ישר מהאתר.</p><div class="btns"><a class="btn b-main" href="/book">להזמין ולשלם<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M19 12H5m6-6-6 6 6 6"/></svg></a><a class="btn b-line" href="/workshops" data-to="prices">למחירון</a></div></div>
-      <div class="stack" aria-hidden="true"><figure><img src="/img/ws-birthday.webp" alt="" loading="lazy"><figcaption>ימי הולדת</figcaption></figure><figure><img src="/img/ws-team.webp" alt="" loading="lazy"><figcaption>ימי גיבוש</figcaption></figure></div>
+      <div class="stack" aria-hidden="true"><figure><img src="/img/ws-birthday.webp" alt="" loading="lazy"></figure><figure><img src="/img/ws-team.webp" alt="" loading="lazy"></figure></div>
     </div>
   </div>
   <nav class="subnav" aria-label="ניווט בעמוד"><div class="wrap"><a href="/workshops" data-to="formats">סוגי סדנאות</a><a href="/workshops" data-to="prices">מחירון</a><a href="/workshops" data-to="pay">הזמנה ותשלום</a><a href="/workshops" data-to="cases">המזוודות</a><a href="/workshops" data-to="faq">שאלות</a></div></nav>
@@ -948,7 +950,7 @@ html.a11y-still *,html.a11y-still *::before,html.a11y-still *::after{animation:n
   <section class="band cream sayb" aria-label="הסדנה במספרים">
     <svg class="pp" viewBox="0 0 110 110" style="--c:var(--mustard);--w:clamp(120px,12vw,180px);--r:-16deg;--d:0s;top:-30px;right:4%" aria-hidden="true"><use href="#pz"/></svg><svg class="pp" viewBox="0 0 110 110" style="--c:var(--sky);--w:clamp(100px,10vw,150px);--r:22deg;--d:-3s;bottom:-40px;left:5%" aria-hidden="true"><use href="#pz"/></svg><svg class="pp" viewBox="0 0 110 110" style="--c:var(--terra);--w:clamp(56px,5vw,80px);--r:8deg;--d:-5s;top:30%;left:16%" aria-hidden="true"><use href="#pz"/></svg>
     <div class="wrap">
-      <p class="say rv">בכל סדנה <b>שעתיים</b> של פתרון, <b>5 עד 20</b> משתתפים סביב שולחן אחד, <b>ויותר ממאה פאזלים</b> בשלוש מזוודות. פתוחים <b>שבעה ימים</b> בשבוע, גם במוצאי שבת.</p>
+      <p class="say rv">בכל סדנה <b>שעתיים</b> של פתרון, <b>5 עד 20</b> משתתפים סביב שולחן אחד, <b>ויותר ממאה פאזלים</b> בשלוש מזוודות.</p>
     </div>
   </section>
 
@@ -1002,7 +1004,7 @@ html.a11y-still *,html.a11y-still *::before,html.a11y-still *::after{animation:n
     <img class="bg" src="/img/designer.webp" alt="">
     <div class="wrap">
       <div class="txt"><div class="crumbs"><a href="/">בית</a> / אודות</div><h1 class="h1">שמי <span class="grad">בועז מתן</span>.</h1><p class="lead">מעצב תעשייתי בעל ניסיון רב בתעשיית המתכת והמבלטנות. מתוך תשוקה לעיצוב וליצירה פיתחתי סדרת פאזלים דו־ממדיים ותלת־ממדיים מקוריים.</p><div class="btns"><a class="btn b-main" href="/workshops">לסדנאות</a><a class="btn b-line" href="/shop">לחנות</a></div></div>
-      <div class="stack" aria-hidden="true"><figure><img src="/img/ws-family.webp" alt="" loading="lazy"><figcaption>שלושה דורות סביב שולחן</figcaption></figure><figure><img src="/img/boy.webp" alt="" loading="lazy"></figure></div>
+      <div class="stack" aria-hidden="true"><figure><img src="/img/ws-family.webp" alt="" loading="lazy"></figure><figure><img src="/img/boy.webp" alt="" loading="lazy"></figure></div>
     </div>
   </div>
   <section class="band cream"><div class="wrap">
@@ -1034,7 +1036,7 @@ html.a11y-still *,html.a11y-still *::before,html.a11y-still *::after{animation:n
     <img class="bg" src="/img/room-empty.webp" alt="">
     <div class="wrap">
       <div class="txt"><div class="crumbs"><a href="/">בית</a> / צור קשר</div><h1 class="h1">בואו <span class="grad">נדבר</span>.</h1><p class="lead">שאלה על סדנה, הזמנה מהחנות או מוצר בהתאמה אישית? הכי מהר בוואטסאפ. הסטודיו במתחם מתן, היצירה 1, ראש העין.</p><div class="btns"><a class="btn b-wa" href="https://wa.me/972508711961"><svg viewBox="0 0 24 24" fill="currentColor"><use href="#wa"/></svg>וואטסאפ לבועז</a><a class="btn b-line" href="tel:+972508711961" dir="ltr">050-871-1961</a></div></div>
-      <div class="stack" aria-hidden="true"><figure><img src="/img/room-screen.webp" alt="" loading="lazy"><figcaption>חדר הסדנאות</figcaption></figure><figure><img src="/img/home-family.webp" alt="" loading="lazy"></figure></div>
+      <div class="stack" aria-hidden="true"><figure><img src="/img/room-screen.webp" alt="" loading="lazy"></figure><figure><img src="/img/home-family.webp" alt="" loading="lazy"></figure></div>
     </div>
   </div>
   <section class="band cream" style="padding-top:clamp(50px,6vw,80px)"><div class="wrap cgrid">
@@ -1204,16 +1206,16 @@ html.a11y-still *,html.a11y-still *::before,html.a11y-still *::after{animation:n
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="pz" viewBox="0 0 110 110"><path d="M20 30H42C42 22 46 16 50 16S58 22 58 30H80V52C88 52 94 56 94 60S88 68 80 68V90H58C58 82 54 78 50 78S42 82 42 90H20V68C28 68 32 64 32 60S28 52 20 52Z"/></symbol><symbol id="wa" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.3-.5 0-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 .9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></symbol></svg>
 
+<script src="/data/products.js"></script>
 <script>
 /* ---------- site: paths, meta, tracking ---------- */
 const PM = document.documentElement.dataset.mode === 'path';
 const SITE = 'https://www.boaz-design.com';
 const PATHS = {"home": "/", "workshops": "/workshops", "shop": "/shop", "about": "/about", "contact": "/contact", "book": "/book", "access": "/accessibility", "privacy": "/privacy", "terms": "/terms"};
 const META = {"home": {"t": "סדנאות פאזלים וימי הולדת בראש העין | BO AZ DESIGN", "d": "סטודיו לפאזלים של המעצב התעשייתי בועז מתן: סדנאות פאזלים לימי הולדת, ימי גיבוש ומשפחות בראש העין או אצלכם בבית, וחנות פאזלים תלת־ממדיים. הזמנה ותשלום באתר."}, "workshops": {"t": "סדנת פאזלים ליום הולדת, יום גיבוש ומשפחה | ראש העין", "d": "סדנאות פאזלים של שעתיים ל־5 עד 20 משתתפים: ימי הולדת לילדים, ימי גיבוש לצוותים, משפחות מורחבות וסדנה אצלכם בבית. 100–120 ₪ למשתתף, הזמנה ותשלום באתר."}, "shop": {"t": "חנות פאזלים תלת־ממדיים ומעמדים לנייד | BO AZ DESIGN", "d": "פאזלים תלת־ממדיים, מעמדים לנייד ולכידון האופניים ויודאיקה, בעיצוב מקורי ובהדפסת תלת־ממד. איסוף עצמי מהסטודיו בראש העין."}, "about": {"t": "בועז מתן, מעצב תעשייתי ויוצר פאזלים | BO AZ DESIGN", "d": "בועז מתן הוא מעצב תעשייתי מראש העין שמתכנן ומדפיס פאזלים דו־ממדיים ותלת־ממדיים מקוריים, ומעביר סדנאות פאזלים לילדים, למשפחות ולצוותים."}, "contact": {"t": "צור קשר והגעה לסטודיו בראש העין | BO AZ DESIGN", "d": "הסטודיו של BO AZ DESIGN במתחם מתן, היצירה 1, קומה ב׳, ראש העין. וואטסאפ וטלפון 050-871-1961, שעות פעילות ודרכי הגעה."}, "book": {"t": "הזמנת סדנת פאזלים אונליין | BO AZ DESIGN", "d": "מזמינים סדנת פאזלים בכמה הודעות: מועדים פנויים, מחיר מדויק ותשלום מאובטח באתר. אישור ההזמנה מגיע בוואטסאפ."}, "access": {"t": "הצהרת נגישות | BO AZ DESIGN", "d": "הצהרת הנגישות של אתר BO AZ DESIGN והסטודיו בראש העין: נגישות האתר, הגעה לסטודיו וחלופות."}, "terms": {"t": "תקנון ותנאי רכישה | BO AZ DESIGN", "d": "תנאי הרכישה בחנות ותנאי הזמנת סדנאות באתר BO AZ DESIGN: תשלום, איסוף עצמי, ביטולים והחזרות, ואחריות למוצרים."}, "privacy": {"t": "מדיניות פרטיות ועוגיות | BO AZ DESIGN", "d": "איזה מידע נאסף באתר BO AZ DESIGN, למה הוא משמש, אילו עוגיות וכלי מדידה פועלים ואיך יוצרים קשר בנושאי פרטיות."}};
-const SLUGS = ["time-tunnel-cube", "morse-cone-puzzle", "polygonal-geometries", "magic-rhombus", "mirror-square", "star-of-david-flag-puzzle", "dovetail-cube-dreidel", "logic-dreidel", "aliza-and-nina-puzzle", "dovetail-cube", "four-part-cube", "waves-in-a-box-cube", "foldable-phone-stand", "ipad-phone-stand", "phone-stand-kit", "handlebar-phone-mount-petg", "handlebar-phone-mount", "handlebar-risers-pair", "zorea-tzedakot", "corner-symmetry", "two-pencils-puzzle", "dream-house-puzzle", "cube-in-cube", "dali-mask", "geometries-puzzle", "fox-puzzle", "prisms-puzzle", "wisdom-cube", "penrose-triangle-puzzle", "purple-onion-puzzle", "star-of-david-wonder", "pyramid-in-pyramid", "bed-table-chair-lamp-puzzle", "g550-oron-puzzle", "chitat-book-case"];
 const CAT_WORD = {puzzles: 'פאזל תלת־ממדי', stand: 'מעמד לנייד', bike: 'אביזר לאופניים', judaica: 'יודאיקה'};
 const num = x => Number.isInteger(x) ? String(x) : String(+x.toFixed(2));
-const prodDesc = p => `${p.n}: ${CAT_WORD[p.cats[0]]} בעיצוב מקורי של המעצב התעשייתי בועז מתן, מודפס בתלת־ממד. ${num(p.now)} ₪, איסוף עצמי מהסטודיו בראש העין.`;
+const prodDesc = p => p.desc ? p.desc.replace(/\s+/g, ' ').slice(0, 158) : `${p.n}: ${CAT_WORD[p.cats[0]] || CATS[p.cats[0]] || 'מוצר'} בעיצוב מקורי של המעצב התעשייתי בועז מתן, מודפס בתלת־ממד. ${num(p.now)} ₪, איסוף עצמי מהסטודיו בראש העין.`;
 let curPage = 'home', pPrev = null;
 const setMeta = (h, p) => {
   const m = p ? {t: `${p.n} | BO AZ DESIGN`, d: prodDesc(p)} : META[h] || META.home;
@@ -1223,6 +1225,8 @@ const setMeta = (h, p) => {
   set('meta[name="description"]', m.d); set('link[rel="canonical"]', url, 'href'); set('link[rel="alternate"][hreflang]', url, 'href');
   set('meta[property="og:title"]', m.t); set('meta[property="og:description"]', m.d); set('meta[property="og:url"]', url);
   set('meta[name="twitter:title"]', m.t); set('meta[name="twitter:description"]', m.d);
+  const ld = document.getElementById('ld');
+  if (p && ld) try { const g = JSON.parse(ld.textContent); (g['@graph'] || []).forEach(n => { if (n['@type'] === 'Product' && n.offers) { n.name = p.n; n.offers.price = num(p.now); n.offers.availability = 'https://schema.org/' + (p.oos ? 'OutOfStock' : 'InStock'); } }); ld.textContent = JSON.stringify(g); } catch (e) {}
 };
 
 /* tracking: Google consent mode v2, GA4 / Google Ads / GTM, Meta, TikTok, Clarity. IDs live in config.js */
@@ -1301,7 +1305,6 @@ document.addEventListener('click', e => {
   else if (h.startsWith('mailto:')) track('contact', {method: 'email'});
   else if (/waze\.com|google\.com\/maps/.test(h)) track('get_directions', {method: h.includes('waze') ? 'waze' : 'google_maps'});
 });
-const CUT = new Set(["p07", "p08", "p14", "p15", "p16", "p17", "p18", "p19", "p21", "p22", "p23", "p24", "p25", "p26", "p27", "p28", "p29", "p30", "p31", "p32", "p33", "p34", "p35", "p36", "p37", "p38", "p40"]);
 {
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1312,44 +1315,14 @@ const toast = t => { const el = $('#toast'); el.textContent = t; el.classList.ad
 $$('[data-logo]').forEach(el => el.innerHTML = '<svg viewBox="0 0 24 24" width="24" height="24"><rect x="3" y="3" width="8.5" height="8.5" rx="2" fill="#e8b65a"/><rect x="12.5" y="3" width="8.5" height="8.5" rx="2" fill="#8cc3d4"/><rect x="3" y="12.5" width="8.5" height="8.5" rx="2" fill="#d2705f"/><rect x="12.5" y="12.5" width="8.5" height="8.5" rx="2" fill="#2f4040"/></svg>');
 
 /* ---------- data ---------- */
-const CATS = {puzzles: 'פאזלים', stand: 'מעמדים לנייד', bike: 'מוצרי אופניים', judaica: 'יודאיקה'};
-const P = [
-  ['p12', 'קובית מנהרת הזמן', 'puzzles', 169, 140, 0, '50×50×50 מ״מ'],
-  ['p17', 'פאזל קונוס מורס', 'puzzles', 179, 160, 0, ''],
-  ['p33', 'גאומטריות מצולעות', 'puzzles', 179, 160, 0, ''],
-  ['p26', 'מעויין הקסם', 'puzzles', 145, 130.5, 0, 'פאזל 3D כולל מארז'],
-  ['p22', 'ראי בריבוע', 'puzzles', 145, 130, 0, '73×53×43 מ״מ'],
-  ['p11', 'פאזל מגן דוד דגל חדש', 'puzzles', 200, 0, 0, '140×140×24 מ״מ'],
-  ['p20', 'סביבון קובית זנב סנונית', 'puzzles', 45, 35, 0, '', 'מבצע חג'],
-  ['p21', 'סביבון הגיון', 'puzzles', 45, 40.5, 0, 'קוטר 103 מ״מ'],
-  ['p24', 'עליזה ונינה בחצר', 'puzzles', 55, 49.5, 0, '70×80 מ״מ'],
-  ['p29', 'קובית זנב סנונית', 'puzzles', 40, 34, 0, ''],
-  ['p30', 'קוביה מחולקת ל־4', 'puzzles', 70, 0, 0, ''],
-  ['p19', 'קוביה תלת־ממדית גלים בתיבה', 'puzzles', 70, 0, 0, ''],
-  ['p35', 'סטנד מתקפל לפלאפון', 'stand', 95, 85.5, 0, ''],
-  ['p36', 'סטנד לאייפד או טלפון', 'stand', 45, 0, 0, ''],
-  ['p37', 'סטנד לטלפון נייד, קיט הרכבה', 'stand', 35, 0, 0, ''],
-  ['p16', 'סטנד בכידון מחוזק PETG', 'bike', 90, 80, 0, 'PETG'],
-  ['p16', 'סטנד בכידון מחוזק', 'bike', 160, 120, 0, ''],
-  ['p38', 'הגבהה לכידון הפוך, זוג', 'bike', 125, 0, 0, ''],
-  ['p40', 'זורע צדקות', 'judaica', 90, 0, 0, ''],
-  ['p07', 'סימטריה בפינה', 'puzzles', 170, 0, 1, ''],
-  ['p08', 'שני עפרונות אוחזין', 'puzzles', 175, 0, 1, ''],
-  ['p09', 'בית חלומותי', 'puzzles', 175, 0, 1, ''],
-  ['p10', 'קוביה בקוביה', 'puzzles', 160, 0, 1, ''],
-  ['p13', 'מסכה דאלית', 'puzzles', 175, 0, 1, '112×114×4 מ״מ'],
-  ['p14', 'פאזל הגאומטריות', 'puzzles', 185, 0, 1, '68×68×36 מ״מ'],
-  ['p15', 'שועל שואל', 'puzzles', 55, 49.5, 1, '70×80 מ״מ'],
-  ['p18', 'פאזל מנסרות', 'puzzles', 175, 0, 1, ''],
-  ['p23', 'קובית חוכמה', 'puzzles', 175, 157.5, 1, '60×60×60 מ״מ'],
-  ['p25', 'פאזל משולש פנרוז', 'puzzles', 150, 140, 1, 'פאזל 3D כולל מארז'],
-  ['p27', 'פאזל בצל סגול', 'puzzles', 110, 0, 1, ''],
-  ['p28', 'פלא מגן דוד', 'puzzles judaica', 95, 0, 1, ''],
-  ['p31', 'פרמידה בפרמידה', 'puzzles', 84, 0, 1, ''],
-  ['p32', 'פאזל 3D מיטה, שולחן, כיסא ומנורה', 'puzzles judaica', 125, 112.5, 1, ''],
-  ['p34', 'G550 פאזל אורון', 'puzzles', 42, 0, 1, ''],
-  ['p39', 'מארז לספר חת״ת עם כלביא', 'judaica', 365, 0, 1, '']
-].map(([img, n, c, price, sale, oos, dim, rib], i) => ({id: 'item' + (i + 1), slug: SLUGS[i], img: (CUT.has(img) ? '/img/pc/' : '/img/') + img + '.webp', cut: CUT.has(img), n, cats: c.split(' '), price, sale, oos: !!oos, dim, rib, now: sale || price}));
+/* products and categories live in data/products.js, edited from /admin */
+const BZD = (() => {
+  if (/[?&]preview=draft/.test(location.search)) try { const d = JSON.parse(localStorage.getItem('bz-admin-draft')); if (d && d.data) { document.documentElement.classList.add('bz-preview'); d.data.products.forEach(p => { if (p._thumb) p.img = p._thumb; }); return d.data; } } catch (e) {}
+  return window.BZ_DATA || {cats: [], products: []};
+})();
+if (document.documentElement.classList.contains('bz-preview')) document.body.insertAdjacentHTML('beforeend', '<div class="pv-bar" role="status">תצוגה מקדימה של טיוטה מחדר העריכה · עוד לא פורסם</div>');
+const CATS = Object.fromEntries(BZD.cats.map(c => [c.id, c.n]));
+const P = BZD.products.filter(p => !p.hidden).map(p => ({...p, cats: p.cats.filter(c => CATS[c]).length ? p.cats.filter(c => CATS[c]) : [BZD.cats[0].id], now: p.sale || p.price}));
 const byId = id => P.find(p => p.id === id);
 const fmt = n => (n % 1 ? n.toFixed(2) : n) + ' ₪';
 
@@ -1460,10 +1433,11 @@ const openProduct = (id, fromRoute) => {
     <span class="tag">${esc(p.cats.map(c => CATS[c]).join(' · '))}</span>
     <h2>${esc(p.n)}</h2>
     <div class="price">${fmt(p.now)}${p.sale ? `<s>${fmt(p.price)}</s>` : ''}</div>
+    ${p.desc ? `<p class="pd-desc">${esc(p.desc).replace(/\n/g, '<br>')}</p>` : ''}
     <div class="specs">${p.dim ? `<div><span>מידות / פרטים</span><span>${esc(p.dim)}</span></div>` : ''}<div><span>ייצור</span><span>הדפסת תלת־ממד</span></div><div><span>זמינות</span><span>${p.oos ? 'אזל זמנית מהמלאי' : 'במלאי'}</span></div><div><span>קבלה</span><span>איסוף עצמי מהסטודיו, היצירה 1 ראש העין</span></div></div>
     ${p.oos ? `<div class="pd-actions"><a class="btn b-wa" href="https://wa.me/${PHONE}?text=${encodeURIComponent('היי בועז, אשמח לדעת מתי ״' + p.n + '״ יחזור למלאי')}"><svg viewBox="0 0 24 24" fill="currentColor"><use href="#wa"/></svg>עדכנו אותי כשיחזור</a></div>`
       : `<div class="pd-actions"><div class="qty"><button data-q="1" aria-label="הוספה">+</button><output id="pdQ">1</output><button data-q="-1" aria-label="הפחתה">−</button></div><button class="btn b-dk" data-add="${p.id}" data-from-pd>הוספה לסל</button></div>`}
-    <p class="note">המחירים והמלאי כפי שמופיעים באתר הנוכחי.</p>`;
+    `;
   const upd = () => {};
   $$('#pdBody [data-q]').forEach(b => b.onclick = () => { pdQty = Math.max(1, Math.min(20, pdQty + +b.dataset.q)); $('#pdQ').textContent = pdQty; upd(); });
   openDr($('#pDrawer'));

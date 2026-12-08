@@ -158,13 +158,16 @@ const grab = () => {
   }
 };
 const touch = matchMedia('(hover: none)').matches;
+const stick = touch || innerWidth < 900;
 
 let mx = 0, my = 0, tmx = 0, tmy = 0;
 addEventListener('pointermove', e => { tmx = e.clientX / innerWidth - .5; tmy = e.clientY / innerHeight - .5; }, { passive: true });
 
-let vw = 0, vh = 0;
+let vw = 0, vh = 0, vhS = 0, lastW = 0;
 const size = () => {
   vw = innerWidth; vh = innerHeight;
+  /* phones resize the viewport while the address bar hides; keep a stable height for scroll maths */
+  if (vw !== lastW || !vhS) { vhS = vh; lastW = vw; }
   R.setSize(vw, vh, false);
   cam.left = 0; cam.right = vw; cam.top = 0; cam.bottom = -vh; cam.updateProjectionMatrix();
 };
@@ -181,7 +184,7 @@ const onPhoto = (img, fx, fy) => {
 
 /* ---------- the frame ---------- */
 const clock = new THREE.Clock();
-let ps = -1, Ls = 0, melt = 0, cleared = false, last = 0;
+let ps = -1, Ls = 0, melt = 0, landed = false, cleared = false, last = 0;
 const hq = Q(), aq = Q(), tq = Q(), gq = Q(), up = new THREE.Vector3(0, 1, 0);
 const gC = V(), tC = V();
 const frame = () => {
@@ -224,8 +227,10 @@ const frame = () => {
   let L = 0, sT = s0;
   if (tblImg) {
     const top = tblImg.getBoundingClientRect().top;
-    const raw = clamp((vh - top) / (vh * .79));
-    Ls += (raw - Ls) * sm;
+    const raw = clamp((vhS - top) / (vhS * .79));
+    /* on phones, once the cube has settled into the photo it stays there until the photo leaves the screen */
+    if (landed && top > vhS) landed = false;
+    if (landed) Ls = 1; else Ls += (raw - Ls) * sm;
     L = Ls;
     const land = onPhoto(tblImg, CUBE[0], CUBE[1]);
     sT = land.dw * CUBE[2];
@@ -233,6 +238,7 @@ const frame = () => {
     cubeQ(CUBE[3], CUBE[4], tq);
   }
   melt += ((L > .985 ? 1 : 0) - melt) * (L > .985 ? .05 : .12);
+  if (stick && melt > .97) landed = true;
   if (TBL) TBL.style.setProperty('--m', melt.toFixed(3));
   const g = ease(clamp((L - .12) / .88));              /* travel */
   const r = clamp(L / .55);                            /* pieces close back in */
