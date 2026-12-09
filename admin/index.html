@@ -7,6 +7,7 @@
 <meta name="theme-color" content="#0c1110">
 <title>חדר עריכה · BO AZ DESIGN</title>
 <link rel="icon" href="../img/cube-icon.svg" type="image/svg+xml">
+<script src="../config.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -207,6 +208,25 @@ dialog::backdrop{background:rgba(4,7,6,.65)}
 .login .b{width:100%;min-height:52px;font-size:16px}
 .login .err{min-height:20px;margin:-2px 0 8px}
 
+.orders{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.ord{display:grid;gap:10px;padding:16px;border-radius:var(--r);background:var(--card);box-shadow:inset 0 0 0 1px var(--line)}
+.ord.new{box-shadow:inset 0 0 0 1.5px var(--mustard)}
+.ord-h{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.ord-h b{font-size:16.5px}
+.ord-h small{color:var(--mute-2);font:500 12.5px var(--mono)}
+.ord-h .tot{margin-inline-start:auto;font:600 16px var(--mono);color:var(--mustard)}
+.ord-c{display:flex;gap:8px 16px;flex-wrap:wrap;font-size:14px;color:var(--mute)}
+.ord-c a{color:var(--text)}
+.ord ul{margin:0;padding:0;list-style:none;display:grid;gap:4px;font-size:14px}
+.ord li{display:flex;gap:8px}
+.ord li span{margin-inline-start:auto;font-family:var(--mono);color:var(--mute)}
+.ord-a{display:flex;gap:8px;flex-wrap:wrap}
+.ord-a .b{min-height:38px;font-size:13.5px}
+.st{padding:3px 10px;border-radius:999px;font-size:12px;font-weight:600;background:var(--card-3);color:var(--mute)}
+.st.paid{background:var(--mustard);color:#1a1408}
+.st.ready{background:rgba(159,208,224,.16);color:var(--sky)}
+.st.collected{background:rgba(127,207,154,.14);color:var(--ok)}
+.st.review,.st.failed,.st.cancelled{background:rgba(226,115,93,.16);color:#f0a291}
 .toast{position:fixed;z-index:70;left:50%;bottom:max(22px,env(safe-area-inset-bottom));transform:translate(-50%,20px);opacity:0;padding:11px 18px;border-radius:999px;background:var(--text);color:var(--bg);font-weight:500;font-size:14.5px;transition:.3s var(--ease);pointer-events:none;max-width:calc(100% - 32px);text-align:center}
 .toast.on{transform:translate(-50%,0);opacity:1}
 .fab{display:none}
@@ -262,6 +282,7 @@ dialog::backdrop{background:rgba(4,7,6,.65)}
   <div class="tabs" role="tablist">
     <button class="tab" role="tab" id="tb-p" aria-selected="true" aria-controls="t-p">מוצרים<small id="cntP"></small></button>
     <button class="tab" role="tab" id="tb-c" aria-selected="false" aria-controls="t-c">קטגוריות<small id="cntC"></small></button>
+    <button class="tab" role="tab" id="tb-o" aria-selected="false" aria-controls="t-o" hidden>הזמנות<small id="cntO"></small></button>
   </div>
 </header>
 
@@ -284,6 +305,10 @@ dialog::backdrop{background:rgba(4,7,6,.65)}
     <p class="hint" style="margin:0 0 14px">הסדר כאן הוא סדר הלשוניות בחנות. אפשר למחוק קטגוריה רק כשאין בה מוצרים.</p>
     <ul class="cats" id="cats"></ul>
     <form class="cadd" id="catAdd"><input class="in" id="catNew" placeholder="שם קטגוריה חדשה" maxlength="40" aria-label="שם קטגוריה חדשה"><button class="b main"><svg><use href="#i-plus"/></svg>הוספה</button></form>
+  </section>
+  <section id="t-o" role="tabpanel" aria-labelledby="tb-o" hidden>
+    <div class="bar"><div class="filters" id="oFilters" role="group" aria-label="סינון הזמנות" style="margin:0"></div><span style="flex:1"></span><button class="b ghost" id="oRefresh">רענון</button></div>
+    <ul class="orders" id="orders"></ul>
   </section>
 </main>
 <button class="b main fab" id="addM"><svg><use href="#i-plus"/></svg>מוצר חדש</button>
@@ -338,6 +363,7 @@ dialog::backdrop{background:rgba(4,7,6,.65)}
     <h1>חדר העריכה</h1>
     <p>BO AZ DESIGN · ניהול החנות</p>
     <label class="sr" for="pw">סיסמה</label>
+    <input class="in" id="em" type="email" autocomplete="username" placeholder="מייל" dir="ltr" hidden>
     <input class="in" id="pw" type="password" autocomplete="current-password" placeholder="סיסמה" required>
     <span class="err" id="eLogin" role="alert"></span>
     <button class="b main">כניסה</button>
@@ -446,7 +472,7 @@ const changes = () => {
   return out;
 };
 const catName = id => (D.cats.find(c => c.id === id) || {}).n || '—';
-const imgSrc = p => p._thumb || (p.img ? BASE + p.img : '');
+const imgSrc = p => p._thumb || (p.img ? (/^https?:/.test(p.img) ? p.img : BASE + p.img) : '');
 
 /* ---------- product list ---------- */
 const FILTERS = [['all', 'הכול', () => true], ['in', 'במלאי', p => !p.oos], ['oos', 'אזלו', p => p.oos], ['sale', 'במבצע', p => p.sale > 0], ['hid', 'מוסתרים', p => p.hidden], ['dirty', 'לא פורסמו', p => dirtyFields(p).length]];
@@ -565,8 +591,8 @@ $('#cats').addEventListener('click', async e => {
 $('#catAdd').onsubmit = e => { e.preventDefault(); const v = $('#catNew').value.trim(); if (!v) return; if (D.cats.some(c => c.n === v)) { toast('כבר יש קטגוריה בשם הזה'); return; } D.cats.push({id: 'c' + Date.now().toString(36), n: v}); $('#catNew').value = ''; saveDraft(); toast('הקטגוריה נוספה'); };
 
 /* tabs */
-const tab = t => { view.tab = t; $('#tb-p').setAttribute('aria-selected', t === 'p'); $('#tb-c').setAttribute('aria-selected', t === 'c'); $('#t-p').hidden = t !== 'p'; $('#t-c').hidden = t !== 'c'; $('#addM').hidden = t !== 'p'; };
-$('#tb-p').onclick = () => tab('p'); $('#tb-c').onclick = () => tab('c');
+const tab = t => { view.tab = t; ['p', 'c', 'o'].forEach(k => { $('#tb-' + k).setAttribute('aria-selected', t === k); $('#t-' + k).hidden = t !== k; }); $('#addM').hidden = t !== 'p'; if (t === 'o') loadOrders(); };
+$('#tb-p').onclick = () => tab('p'); $('#tb-c').onclick = () => tab('c'); $('#tb-o').onclick = () => tab('o');
 
 /* ---------- editor ---------- */
 let W = null, slugTouched = false, pendingImg = null, lastFocus = null;
@@ -721,6 +747,7 @@ $('#publish').onclick = async () => {
 };
 const runPublish = () => modal(`<h3>מפרסם…</h3><div class="steps" id="st"></div><div class="acts"><button class="b main" data-v="" id="stOk" disabled>סגירה</button></div>`, async () => {
   const st = $('#st'), line = (t, c = '') => { const d = document.createElement('div'); d.className = c; d.textContent = t; st.append(d); return d; };
+  if (sb) return supaPublish(line);
   try {
     const imgs = [...new Set(D.products.filter(p => p._thumb && p.img).map(p => p.img))], files = [];
     for (let i = 0; i < imgs.length; i++) {
@@ -747,25 +774,122 @@ const runPublish = () => modal(`<h3>מפרסם…</h3><div class="steps" id="st"
   }
 });
 
+/* ---------- Supabase backend (the Lovable site) ---------- */
+let sb = null;
+const SUPA = window.BZ_SUPA && window.BZ_SUPA.url && window.BZ_SUPA.key ? window.BZ_SUPA : null;
+const siteFile = (name, body, type) => sb.storage.from('site').upload(name, new Blob([body], {type}), {upsert: true, cacheControl: '30', contentType: type});
+async function supaPublish(line) {
+  const fail = m => { $('#dlgB h3').textContent = 'הפרסום לא הצליח'; line(m, 'bad'); $('#stOk').disabled = false; };
+  try {
+    const {data: s} = await sb.auth.getSession();
+    if (!s.session) { fail('פג תוקף הכניסה. נכנסים שוב ומפרסמים, הטיוטה שמורה.'); $('#stOk').onclick = () => { dlg.close(); showLogin(); }; return; }
+    const imgs = [...new Set(D.products.filter(p => p._thumb && p.img && !/^https?:/.test(p.img)).map(p => p.img))];
+    for (let i = 0; i < imgs.length; i++) {
+      const l = line(`מעלה תמונה ${i + 1} מתוך ${imgs.length}…`);
+      const blob = await idb.get(imgs[i]);
+      if (!blob) return fail('תמונה אחת לא נמצאה בדפדפן. פותחים את המוצר ומעלים אותה שוב.');
+      const path = imgs[i].replace(/^img\//, '');
+      const up = await sb.storage.from('products').upload(path, blob, {upsert: true, cacheControl: '31536000', contentType: blob.type});
+      if (up.error) throw up.error;
+      const url = sb.storage.from('products').getPublicUrl(path).data.publicUrl;
+      D.products.forEach(p => { if (p.img === imgs[i]) { p.img = url; delete p._thumb; } });
+      await idb.del(imgs[i]); saveDraft();
+      l.textContent = `תמונה ${i + 1} עלתה`; l.className = 'done';
+    }
+    const l = line('שומר את המוצרים…');
+    const data = cleanData();
+    const {data: rev, error} = await sb.rpc('publish_store', {base_rev: pub.rev, new_data: data});
+    if (error) return fail(/conflict/.test(error.message) ? 'מישהו עדכן את החנות ממקום אחר בינתיים. מרעננים את הדף ומנסים שוב (הטיוטה שמורה).' : /not_admin/.test(error.message) ? 'המשתמש הזה לא מוגדר כמנהל החנות.' : 'משהו השתבש בשמירה. הטיוטה שמורה, אפשר לנסות שוב.');
+    const out = {...data, rev, updated: new Date().toISOString().slice(0, 19)};
+    l.textContent = 'נשמר ✓'; l.className = 'done';
+    const w = line('מעדכן את האתר…');
+    const a = await siteFile('products.js', 'window.BZ_DATA = ' + JSON.stringify(out) + ';\n', 'text/javascript; charset=utf-8');
+    await siteFile('products.json', JSON.stringify(out), 'application/json');
+    if (a.error) throw a.error;
+    pub = clone(out); D = clone(pub); await clearDraft(); refresh();
+    $('#dlgB h3').textContent = 'פורסם ✓';
+    w.textContent = 'האתר עודכן ✓ (בדפדפנים שכבר פתוחים, תוך חצי דקה)'; w.className = 'done';
+    $('#stOk').disabled = false;
+  } catch (e) { console.error(e); fail('משהו השתבש בחיבור. הטיוטה שמורה, אפשר לנסות שוב בעוד רגע.'); }
+}
+
+/* orders */
+const O_ST = {pending: 'ממתינה לתשלום', paid: 'שולמה · להכין', ready: 'מוכנה לאיסוף', collected: 'נאספה', cancelled: 'בוטלה', failed: 'תשלום נכשל', review: 'לבדוק סכום'};
+const O_F = [['open', 'לטיפול', o => ['paid', 'ready', 'review'].includes(o.status)], ['done', 'נאספו', o => o.status === 'collected'], ['all', 'הכול', o => o.status !== 'pending' && o.status !== 'failed'], ['pend', 'לא שולמו', o => o.status === 'pending' || o.status === 'failed']];
+let orders = [], oView = 'open';
+const waNum = p => '972' + String(p).replace(/\D/g, '').replace(/^0/, '');
+const renderOrders = () => {
+  $('#oFilters').innerHTML = O_F.map(([k, l, f]) => `<button class="fc" data-of="${k}" aria-pressed="${oView === k}">${l}<small>${orders.filter(f).length}</small></button>`).join('');
+  const list = orders.filter(O_F.find(x => x[0] === oView)[2]);
+  const n = orders.filter(o => o.status === 'paid').length; $('#cntO').textContent = n || '';
+  $('#orders').innerHTML = list.length ? list.map(o => {
+    const d = new Date(o.created_at), first = o.name.split(' ')[0];
+    const msg = encodeURIComponent(`היי ${first}, ההזמנה שלך (${o.id}) מ־BO AZ DESIGN מוכנה לאיסוף במתחם מתן, היצירה 1, ראש העין. מתי נוח לך להגיע?`);
+    return `<li class="ord${o.status === 'paid' ? ' new' : ''}" data-o="${o.id}">
+      <div class="ord-h"><b>${esc(o.name)}</b><small>#${o.id} · ${d.toLocaleDateString('he-IL')} ${d.toLocaleTimeString('he-IL', {hour: '2-digit', minute: '2-digit'})}</small><span class="st ${o.status}">${O_ST[o.status] || o.status}</span><span class="tot"><bdi>${Number(o.total)} ₪</bdi></span></div>
+      <div class="ord-c"><a href="tel:${esc(o.phone)}" dir="ltr">${esc(o.phone)}</a><a href="https://wa.me/${waNum(o.phone)}" target="_blank" rel="noopener">וואטסאפ</a><a href="mailto:${esc(o.email)}" dir="ltr">${esc(o.email)}</a>${o.asmachta ? `<span>אסמכתא <bdi>${esc(o.asmachta)}</bdi></span>` : ''}</div>
+      <ul>${(o.items || []).map(i => `<li><b>${esc(i.n)}</b> × ${i.q}<span><bdi>${i.price * i.q} ₪</bdi></span></li>`).join('')}</ul>
+      ${o.note ? `<div class="hint">הערה: ${esc(o.note)}</div>` : ''}
+      <div class="ord-a">${o.status === 'paid' || o.status === 'review' ? '<button class="b main" data-os="ready">מוכנה לאיסוף</button>' : ''}${o.status === 'ready' ? `<a class="b main" href="https://wa.me/${waNum(o.phone)}?text=${msg}" target="_blank" rel="noopener">הודעה ללקוח בוואטסאפ</a><button class="b" data-os="collected">נאספה</button>` : ''}${['paid', 'ready', 'review'].includes(o.status) ? '<button class="b danger" data-os="cancelled">ביטול</button>' : ''}</div>
+    </li>`;
+  }).join('') : '<li class="empty">אין כאן הזמנות כרגע.</li>';
+};
+async function loadOrders() {
+  if (!sb) return;
+  const {data, error} = await sb.from('orders').select('*').order('id', {ascending: false}).limit(300);
+  if (error) { toast('לא הצלחתי לטעון הזמנות'); return; }
+  orders = data; renderOrders();
+}
+$('#oFilters').onclick = e => { const b = e.target.closest('[data-of]'); if (b) { oView = b.dataset.of; renderOrders(); } };
+$('#oRefresh').onclick = loadOrders;
+$('#orders').onclick = async e => {
+  const b = e.target.closest('[data-os]'); if (!b) return;
+  const id = +b.closest('[data-o]').dataset.o, st = b.dataset.os;
+  if (st === 'cancelled' && !await ask('לבטל את ההזמנה?', 'זה רק מסמן אותה כמבוטלת כאן. החזר כספי עושים מתוך Grow.', 'לבטל', 'השאר', true)) return;
+  const {error} = await sb.from('orders').update({status: st}).eq('id', id);
+  if (error) { toast('לא נשמר, נסו שוב'); return; }
+  orders.find(o => o.id === id).status = st; renderOrders(); toast('עודכן');
+};
+
 /* ---------- login / session ---------- */
-const showLogin = () => { $('#login').hidden = false; setTimeout(() => $('#pw').focus(), 50); };
+const showLogin = () => { $('#login').hidden = false; setTimeout(() => (sb && !$('#em').value ? $('#em') : $('#pw')).focus(), 50); };
 $('#loginF').onsubmit = async e => {
   e.preventDefault(); $('#eLogin').textContent = '';
   const b = $('#loginF .b'); b.disabled = true;
+  if (sb) {
+    const {error} = await sb.auth.signInWithPassword({email: $('#em').value.trim(), password: $('#pw').value});
+    if (error) $('#eLogin').textContent = /invalid/i.test(error.message) ? 'המייל או הסיסמה לא נכונים' : 'אין חיבור לשרת כרגע';
+    else { const {data: isA} = await sb.rpc('is_admin'); if (!isA) { $('#eLogin').textContent = 'המשתמש הזה לא מוגדר כמנהל החנות'; await sb.auth.signOut(); } else { $('#login').hidden = true; $('#pw').value = ''; toast('ברוך הבא'); loadOrders(); } }
+    b.disabled = false; return;
+  }
   try { await api('login', {password: $('#pw').value}); $('#login').hidden = true; $('#pw').value = ''; toast('ברוך הבא'); }
   catch (err) { $('#eLogin').textContent = err.status === 401 ? 'הסיסמה לא נכונה' : err.status === 429 ? 'יותר מדי ניסיונות. מחכים דקה.' : 'אין חיבור לשרת כרגע'; }
   b.disabled = false;
 };
-$('#logout').onclick = async () => { try { await api('logout', {}); } catch (e) {} showLogin(); };
+$('#logout').onclick = async () => { if (sb) await sb.auth.signOut(); else try { await api('logout', {}); } catch (e) {} showLogin(); };
 
 const setMode = (m, label) => { mode = m; const c = $('#mode'); c.className = 'chip ' + m; c.querySelector('.l').textContent = label; c.title = label; };
 
 /* ---------- boot ---------- */
 (async () => {
   let session = null;
+  if (SUPA) {
+    try {
+      const {createClient} = await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm');
+      sb = createClient(SUPA.url, SUPA.key);
+      const {data: row, error} = await sb.from('store').select('rev,data').eq('id', 1).single();
+      if (error) throw error;
+      pub = {...row.data, rev: row.rev};
+    } catch (e) { console.error(e); document.body.innerHTML = '<p style="padding:40px;text-align:center">אין חיבור לשרת החנות כרגע. נסו לרענן בעוד רגע.</p>'; return; }
+    setMode('live', 'מחובר לאתר'); $('#logout').hidden = false; $('#em').hidden = false; $('#em').required = true; $('#tb-o').hidden = false;
+    const {data: s} = await sb.auth.getSession();
+    const isA = s.session ? (await sb.rpc('is_admin')).data : false;
+    if (!isA) showLogin(); else loadOrders();
+  } else {
   try { session = await api('session'); } catch (e) {}
   try { pub = await loadPub(); } catch (e) { document.body.innerHTML = '<p style="padding:40px;text-align:center">לא הצלחתי לטעון את המוצרים. נסו לרענן.</p>'; return; }
-  if (session && session.configured) {
+  }
+  if (sb) {} else if (session && session.configured) {
     setMode('live', 'מחובר לאתר'); $('#logout').hidden = false;
     if (!session.authed) showLogin();
   } else {

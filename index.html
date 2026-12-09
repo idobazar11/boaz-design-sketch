@@ -723,6 +723,19 @@ html.bz-preview .nav{top:34px}
 .total{display:flex;justify-content:space-between;font-size:18px;font-weight:600}
 .pickup{display:grid;gap:2px;padding:14px 16px;border-radius:14px;background:var(--card);font-size:14.5px}
 .pickup span{color:var(--mute)}
+.co{display:grid;gap:12px}
+.co label{display:grid;gap:5px;font-size:14px;color:var(--mute)}
+.co label em{font-style:normal;color:var(--mute-2,var(--mute));font-size:12.5px}
+.co input:not([type=checkbox]){min-height:48px;border:0;border-radius:12px;padding:0 14px;font-size:16px;background:var(--card);color:var(--text);box-shadow:inset 0 0 0 1px var(--line)}
+.co input:focus{outline:none;box-shadow:inset 0 0 0 1.5px var(--mustard)}
+.co .co-ok{display:flex;gap:10px;align-items:center;color:var(--text)}
+.co .co-ok a{color:inherit}
+.co-err{margin:0;color:#f0a291;font-size:14px;min-height:0}
+.co-err:empty{display:none}
+.co-back{background:none;border:0;color:var(--mute);font-size:14px;padding:6px;cursor:pointer}
+.thanks{padding:40px 4px;text-align:center}
+.thanks b{display:block;font-size:24px;margin-bottom:12px}
+.thanks p{color:var(--mute);margin:0 0 10px;line-height:1.7}
 
 /* fab, widget, toast */
 .fab{position:fixed;bottom:22px;inset-inline-end:22px;z-index:70;width:60px;height:60px;border-radius:50%;border:0;background:var(--wa);color:#fff;display:grid;place-items:center;box-shadow:0 14px 34px -10px rgba(37,211,102,.6);transition:transform .35s var(--ease)}
@@ -1208,7 +1221,8 @@ html.a11y-still *,html.a11y-still *::before,html.a11y-still *::after{animation:n
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="pz" viewBox="0 0 110 110"><path d="M20 30H42C42 22 46 16 50 16S58 22 58 30H80V52C88 52 94 56 94 60S88 68 80 68V90H58C58 82 54 78 50 78S42 82 42 90H20V68C28 68 32 64 32 60S28 52 20 52Z"/></symbol><symbol id="wa" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.3-.5 0-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 .9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></symbol></svg>
 
-<script src="/data/products.js"></script>
+<script>(function(){var s=window.BZ_SUPA;if(s&&s.url&&s.key)document.write('<script src="'+s.url+'/storage/v1/object/public/site/products.js?v='+Math.floor(Date.now()/3e4)+'"><\/script>')})()</script>
+<script>window.BZ_DATA||document.write('<script src="/data/products.js"><\/script>')</script>
 <script>
 /* ---------- site: paths, meta, tracking ---------- */
 const PM = document.documentElement.dataset.mode === 'path';
@@ -1324,7 +1338,8 @@ const BZD = (() => {
 })();
 if (document.documentElement.classList.contains('bz-preview')) document.body.insertAdjacentHTML('beforeend', '<div class="pv-bar" role="status">תצוגה מקדימה של טיוטה מחדר העריכה · עוד לא פורסם</div>');
 const CATS = Object.fromEntries(BZD.cats.map(c => [c.id, c.n]));
-const P = BZD.products.filter(p => !p.hidden).map(p => ({...p, cats: p.cats.filter(c => CATS[c]).length ? p.cats.filter(c => CATS[c]) : [BZD.cats[0].id], now: p.sale || p.price}));
+const imgURL = s => !s || /^(https?:|data:|[/])/.test(s) ? s : (PM ? '/' : '') + s;
+const P = BZD.products.filter(p => !p.hidden).map(p => ({...p, img: imgURL(p.img), cats: p.cats.filter(c => CATS[c]).length ? p.cats.filter(c => CATS[c]) : [BZD.cats[0].id], now: p.sale || p.price}));
 const byId = id => P.find(p => p.id === id);
 const fmt = n => (n % 1 ? n.toFixed(2) : n) + ' ₪';
 
@@ -1463,8 +1478,65 @@ const renderCart = () => {
     <div class="pickup"><b>איסוף עצמי מהסטודיו</b><span>מתחם מתן, היצירה 1, ראש העין · קומה ב׳. נעדכן בוואטסאפ כשההזמנה מוכנה.</span></div>
     <button class="btn b-or" id="coPay" type="button">מעבר לתשלום</button>
     <p class="note" style="margin:0">תשלום מאובטח ב־Grow: אשראי, Bit, Apple Pay, Google Pay ותשלומים. חשבונית נשלחת אוטומטית למייל. המעבר לתשלום מהווה הסכמה <a href="${PM ? '/terms' : '#terms'}" style="color:inherit">לתקנון</a>.</p>`;
-  $('#coPay').onclick = () => { track('begin_checkout', {currency: 'ILS', value: total, items: cart.map(c => { const p = byId(c.id); return {item_id: p.id, item_name: p.n, price: p.now, quantity: c.q}; })}); toast('בסקיצה: כאן נפתח דף התשלום המאובטח'); };
+  $('#coPay').onclick = () => { track('begin_checkout', {currency: 'ILS', value: total, items: cart.map(c => { const p = byId(c.id); return {item_id: p.id, item_name: p.n, price: p.now, quantity: c.q}; })}); checkoutForm(total); };
 };
+/* ---------- checkout: details form -> Supabase function -> Grow payment page ---------- */
+const SUPA = window.BZ_SUPA && window.BZ_SUPA.url && window.BZ_SUPA.key ? window.BZ_SUPA : null;
+const checkoutForm = total => {
+  if (!SUPA) { toast('התשלום עוד לא מחובר באתר הזה'); return; }
+  const foot = $('#cartFoot'), saved = store.get('boaz-buyer', {});
+  foot.innerHTML = `<form class="co" id="coForm" novalidate>
+    <div class="total"><span>סה״כ לתשלום</span><span class="price">${fmt(total)}</span></div>
+    <label><span>שם מלא</span><input name="name" autocomplete="name" required value="${esc(saved.name || '')}"></label>
+    <label><span>טלפון נייד</span><input name="phone" type="tel" inputmode="tel" autocomplete="tel" required dir="ltr" value="${esc(saved.phone || '')}"></label>
+    <label><span>מייל לחשבונית</span><input name="email" type="email" autocomplete="email" required dir="ltr" value="${esc(saved.email || '')}"></label>
+    <label><span>הערה להזמנה <em>לא חובה</em></span><input name="note" maxlength="300"></label>
+    <label class="co-ok"><input type="checkbox" name="ok" required> <span>קראתי ואני מסכים/ה <a href="${PM ? '/terms' : '#terms'}" target="_blank" rel="noopener">לתקנון</a></span></label>
+    <p class="co-err" role="alert"></p>
+    <button class="btn b-or" type="submit">לתשלום מאובטח</button>
+    <button class="co-back" type="button">חזרה לסל</button>
+  </form>`;
+  const f = $('#coForm'), err = f.querySelector('.co-err');
+  f.querySelector('.co-back').onclick = renderCart;
+  setTimeout(() => (f.name.value ? f.querySelector('button[type=submit]') : f.name).focus(), 60);
+  f.onsubmit = async e => {
+    e.preventDefault(); err.textContent = '';
+    const v = {name: f.name.value.trim(), phone: f.phone.value.replace(/\D/g, ''), email: f.email.value.trim(), note: f.note.value.trim()};
+    const bad = !/\S+\s+\S+/.test(v.name) ? 'שם מלא, פרטי ומשפחה' : !/^05\d{8}$/.test(v.phone) ? 'טלפון נייד בן 10 ספרות, למשל 0501234567' : !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.email) ? 'כתובת מייל לא תקינה' : !f.ok.checked ? 'צריך לאשר את התקנון' : '';
+    if (bad) { err.textContent = bad; return; }
+    store.set('boaz-buyer', {name: v.name, phone: v.phone, email: v.email});
+    const b = f.querySelector('button[type=submit]'); b.disabled = true; b.textContent = 'פותח את דף התשלום…';
+    try {
+      const r = await fetch(SUPA.url + '/functions/v1/checkout', {method: 'POST', headers: {'Content-Type': 'application/json', apikey: SUPA.key}, body: JSON.stringify({...v, items: cart.map(c => ({id: c.id, q: c.q}))})});
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok || !j.url) throw new Error(j.message || 'שגיאה');
+      store.set('boaz-pending', {order: j.order, total: j.total, items: cart});
+      location.href = j.url;
+    } catch (x) {
+      err.textContent = x.message && x.message !== 'שגיאה' && !/fetch/i.test(x.message) ? x.message : 'לא הצלחנו לפתוח את דף התשלום. נסו שוב בעוד רגע או כתבו לנו בוואטסאפ.';
+      b.disabled = false; b.textContent = 'לתשלום מאובטח';
+    }
+  };
+};
+/* back from the payment page: ?order=…&response=success, or ?order=…&pay=cancel */
+(() => {
+  const q = new URLSearchParams(location.search), order = q.get('order');
+  if (!order) return;
+  const pend = store.get('boaz-pending', null), ok = q.get('response') === 'success' && q.get('pay') !== 'cancel';
+  history.replaceState(null, '', location.pathname + location.hash);
+  if (!ok) { setTimeout(() => toast('התשלום בוטל. הסל נשמר.'), 400); return; }
+  if (pend && String(pend.order) === order) {
+    track('purchase', {transaction_id: order, currency: 'ILS', value: pend.total, items: pend.items.map(c => { const p = byId(c.id); return p ? {item_id: p.id, item_name: p.n, price: p.now, quantity: c.q} : {item_id: c.id, quantity: c.q}; })});
+    store.set('boaz-pending', null);
+  }
+  cart = []; saveCart();
+  setTimeout(() => {
+    openDr($('#cDrawer'));
+    $('#cartBody').innerHTML = `<div class="thanks"><b>תודה, ההזמנה התקבלה!</b><p>מספר הזמנה <bdi>${esc(order)}</bdi>. אישור וחשבונית נשלחים למייל.</p><p>ההזמנה לאיסוף עצמי ממתחם מתן, היצירה 1, ראש העין. נעדכן אותך בוואטסאפ כשהיא מוכנה.</p></div>`;
+    $('#cartFoot').innerHTML = '';
+  }, 500);
+})();
+
 $('#cartBody').addEventListener('click', e => {
   const q = e.target.closest('[data-cq]'), r = e.target.closest('[data-rm]');
   if (q) { const it = cart.find(c => c.id === q.dataset.cq); it.q += +q.dataset.d; if (it.q < 1) cart = cart.filter(c => c !== it); }

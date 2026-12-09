@@ -11,3 +11,9 @@ window.BZ_CONFIG = {
   tiktokPixel: '',            // TikTok Pixel ID
   clarity: ''                 // Microsoft Clarity Project ID (מפות חום והקלטות)
 };
+
+/* חנות: Supabase (מוצרים, הזמנות, פאנל העריכה). המפתח הציבורי (publishable / anon) בלבד, לא המפתח הסודי. */
+window.BZ_SUPA = {
+  url: 'https://oqmwublylgxlecmboyoa.supabase.co',
+  key: ''                     // Project Settings → API Keys → Publishable key
+};
