@@ -7,7 +7,7 @@
 //   GOOGLE_SA_JSON       the service-account key file (the whole JSON)
 //   GOOGLE_CALENDAR_ID   Boaz's calendar (his Gmail address), shared with the service account: "Make changes to events"
 //   GROW_USER_ID, GROW_PAGE_CODE, GROW_ENV, SITE_URL   (same as checkout)
-//   optional: BOOKING_DEPOSIT (₪, default 200), BOOKING_MIN_HOURS (default 24), BOOKING_DAYS (default 45),
+//   optional: BOOKING_DEPOSIT (₪, default 300), BOOKING_MIN_HOURS (default 24), BOOKING_DAYS (default 45),
 //             BOOKING_HOURS (JSON, see HOURS below)
 // Deploy with "Verify JWT" turned OFF (the site calls it with the public key, Grow calls it directly).
 import { createClient } from "npm:@supabase/supabase-js@2";
@@ -24,10 +24,10 @@ const MIN = 60_000;
 const LEN = 120, GAP = 60, STEP = 30, SPREAD = 60, HOLD = 20;          // minutes
 const NOTICE = Number(env("BOOKING_MIN_HOURS") || 24) * 60 * MIN;
 const HORIZON = Number(env("BOOKING_DAYS") || 45);
-const DEPOSIT = Number(env("BOOKING_DEPOSIT") || 200);
+const DEPOSIT = Number(env("BOOKING_DEPOSIT") || 300);
 // opening hours per weekday (0 = Sunday): first possible start … latest possible END of a workshop
 const HOURS: Record<string, [string, string]> = JSON.parse(env("BOOKING_HOURS") || JSON.stringify({
-  0: ["10:00", "21:00"], 1: ["10:00", "21:00"], 2: ["10:00", "21:00"], 3: ["10:00", "21:00"], 4: ["10:00", "21:00"],
+  0: ["10:00", "21:00"], 1: ["10:00", "14:00"], 2: ["10:00", "21:00"], 3: ["10:00", "21:00"], 4: ["10:00", "21:00"],
   5: ["10:00", "14:30"], 6: ["19:30", "22:30"],
 }));
 const KINDS: Record<string, string> = { birthday: "יום הולדת / סדנת ילדים", team: "יום גיבוש", family: "משפחה מורחבת", home: "סדנה אצלכם בבית" };

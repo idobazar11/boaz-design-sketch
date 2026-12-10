@@ -1176,7 +1176,7 @@ html.a11y-still *,html.a11y-still *::before,html.a11y-still *::after{animation:n
       <p class="lead">כמה שאלות קצרות: מקבלים מחיר מדויק ומועדים פנויים מהיומן של בועז, משלמים מקדמה באתר בתשלום מאובטח, והמועד ננעל מיד ביומן.</p>
       <div class="inc">
         <div><i style="--c:var(--mustard)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/></svg></i><span><b>מחיר מדויק בשיחה</b>120 ₪ למשתתף עד 10 משתתפים, 100 ₪ מ־11 עד 20.</span></div>
-        <div><i style="--c:var(--sky)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></i><span><b>מועדים מהיומן של בועז</b>א׳–ה׳ 10:00–21:00 · ו׳ 10:00–14:30 · מוצ״ש 19:30–22:30</span></div>
+        <div><i style="--c:var(--sky)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></i><span><b>מועדים מהיומן של בועז</b>א׳, ג׳–ה׳ 10:00–21:00 · ב׳ בבוקר · ו׳ 10:00–14:30 · מוצ״ש 19:30–22:30</span></div>
         <div><i style="--c:var(--wa)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l4 4 10-10"/></svg></i><span><b>מקדמה מאובטחת ואישור מיידי</b>אשראי, Bit, Apple Pay או Google Pay. היתרה ביום הסדנה, ובועז חוזר אליכם לתיאום.</span></div>
       </div>
     </div>
@@ -1606,7 +1606,7 @@ const typing = (box, ms) => new Promise(res => { const d = document.createElemen
 const wait = ms => new Promise(r => setTimeout(r, RM ? 0 : ms));
 
 const demo = $('#demo');
-const script = [['bot', 'היי! כאן העוזר של בועז. מה חוגגים?'], ['me', 'יום הולדת'], ['bot', 'מזל טוב! כמה משתתפים יהיו?'], ['me', '14'], ['bot', 'אלה המועדים הפנויים ביומן של בועז:\nה׳ 16:30 · ו׳ 10:00 · מוצ״ש 19:30'], ['me', 'מוצ״ש 19:30'], ['bot', 'סה״כ 1,400 ₪ · 14 משתתפים × 100 ₪\nמקדמה לנעילת המועד: 200 ₪'], ['me', 'לתשלום מקדמה'], ['bot', 'המקדמה התקבלה ✓\nהמועד ננעל ביומן של בועז, והוא יחזור אליכם בוואטסאפ לתיאום.']];
+const script = [['bot', 'היי! כאן העוזר של בועז. מה חוגגים?'], ['me', 'יום הולדת'], ['bot', 'מזל טוב! כמה משתתפים יהיו?'], ['me', '14'], ['bot', 'אלה המועדים הפנויים ביומן של בועז:\nה׳ 16:30 · ו׳ 10:00 · מוצ״ש 19:30'], ['me', 'מוצ״ש 19:30'], ['bot', 'סה״כ 1,400 ₪ · 14 משתתפים × 100 ₪\nמקדמה לנעילת המועד: 300 ₪'], ['me', 'לתשלום מקדמה'], ['bot', 'המקדמה התקבלה ✓\nהמועד ננעל ביומן של בועז, והוא יחזור אליכם בוואטסאפ לתיאום.']];
 let demoOn = false;
 const runDemo = async () => { if (demoOn) return; demoOn = true; while (true) { demo.innerHTML = ''; for (const [w, t] of script) { if (w === 'bot') await typing(demo, 900); else await wait(900); bubble(demo, t, w); } await wait(4200); if (RM) break; } };
 new IntersectionObserver(([e]) => { if (e.isIntersecting) runDemo(); }, {threshold: .3}).observe(demo);
@@ -1618,7 +1618,7 @@ const TYPES = {birthday: 'יום הולדת / סדנת ילדים', team: 'יו�
 let st = {}, busy = false, run = 0, onInput = null;
 /* live mode: Boaz's Google Calendar + deposit through Grow (Supabase function "booking"); without a key the bot stays a demo */
 const BKS = window.BZ_SUPA && window.BZ_SUPA.url && window.BZ_SUPA.key ? window.BZ_SUPA : null;
-let DEP = 200;
+let DEP = 300;
 const bk = (q, body) => fetch(BKS.url + '/functions/v1/booking' + (q || ''), {method: body ? 'POST' : 'GET', headers: Object.assign({apikey: BKS.key, Authorization: 'Bearer ' + BKS.key}, body ? {'Content-Type': 'application/json'} : {}), body: body ? JSON.stringify(body) : undefined})
   .then(async r => { const j = await r.json().catch(() => ({})); if (!r.ok) { const e = new Error(j.message || 'שגיאה'); e.j = j; throw e; } return j; }, () => { throw new Error('אין חיבור כרגע. נסו שוב בעוד רגע.'); });
 const dayOf = x => { const [y, m, dd] = x.date.split('-').map(Number); return {label: `${DAYS[x.wd]} ${dd}.${m}`, y, m, dd, date: x.date, times: x.times}; };
