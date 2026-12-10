@@ -677,7 +677,7 @@ footer{background:#080c0b;color:var(--mute);padding:80px 0 34px;font-size:15px;b
 .field textarea{padding:12px 14px;min-height:130px;resize:vertical}
 .field input:focus,.field textarea:focus,.field select:focus{outline:none;box-shadow:inset 0 0 0 1.5px var(--mustard)}
 .ok{display:none;padding:16px;border-radius:14px;background:rgba(79,209,139,.12);color:#9fe7c1;font-size:15px}
-.ok.show{display:block}
+.ok.show,.msg.ok{display:block}
 @media(max-width:860px){.cgrid{grid-template-columns:1fr}.form{position:static}}
 @media(max-width:420px){.ctiles{grid-template-columns:1fr}}
 
@@ -909,8 +909,8 @@ html.a11y-still *,html.a11y-still *::before,html.a11y-still *::after{animation:n
       <div class="copy rv">
         <span class="kicker" style="color:var(--wa-d)">הזמנה ותשלום אונליין</span>
         <h2 class="h2">מזמינים ומשלמים בשיחה אחת.</h2>
-        <p class="lead">עוזר ההזמנות של הסטודיו שואל מה חוגגים וכמה אתם, מציג רק מועדים פנויים מהיומן של בועז, מחשב מחיר ומאפשר לשלם כבר באתר. האישור מגיע בוואטסאפ, ובועז חוזר אליכם לתיאום.</p>
-        <ul class="ticks"><li>מועדים פנויים ישר מהיומן של בועז</li><li>מחיר מדויק ותשלום מאובטח באתר</li><li>אישור בוואטסאפ ותזכורת יום לפני</li></ul>
+        <p class="lead">עוזר ההזמנות של הסטודיו שואל מה חוגגים וכמה אתם, מציג רק מועדים פנויים מהיומן של בועז, מחשב מחיר ומאפשר לשלם מקדמה כבר באתר. המועד ננעל מיד ביומן, ובועז חוזר אליכם בוואטסאפ לתיאום.</p>
+        <ul class="ticks"><li>מועדים פנויים ישר מהיומן של בועז</li><li>מחיר מדויק ומקדמה מאובטחת באתר</li><li>המועד ננעל מיד, היתרה ביום הסדנה</li></ul>
         <a class="btn b-wa" href="/book"><svg viewBox="0 0 24 24" fill="currentColor"><use href="#wa"/></svg>להזמין עכשיו</a>
       </div>
       <div class="phone rv" aria-hidden="true"><div class="screen"><div class="chat"><div class="ch-top"><span class="av" data-logo></span><div><b>BO AZ DESIGN</b><small>עוזר הזמנות · מקוון</small></div></div><div class="ch-body" id="demo"></div></div></div></div>
@@ -970,7 +970,7 @@ html.a11y-still *,html.a11y-still *::before,html.a11y-still *::after{animation:n
       <div class="fp rv" style="--c:var(--mustard)"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></i><b>בוחרים מועד פנוי</b><p>הבוט מציג רק שעות פנויות, ישר מיומן הגוגל של בועז.</p></div>
       <div class="fp rv" style="--c:var(--sky)"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h2M12 11h2M8 15h2M12 15h2M16 11v4"/></svg></i><b>מקבלים מחיר מדויק</b><p>לפי מספר המשתתפים והכיבוד, כבר בתוך השיחה.</p></div>
       <div class="fp rv" style="--c:var(--terra)"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M2.5 10h19M6 15h4"/></svg></i><b>משלמים באתר</b><p>תשלום מאובטח באשראי, Bit, Apple Pay או Google Pay.</p></div>
-      <div class="fp rv" style="--c:var(--wa)"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l4 4 10-10"/></svg></i><b>מקבלים אישור</b><p>אישור בוואטסאפ ובמייל, תזכורת יום לפני, ובועז חוזר אליכם לתיאום.</p></div>
+      <div class="fp rv" style="--c:var(--wa)"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l4 4 10-10"/></svg></i><b>מקבלים אישור</b><p>אישור מיידי באתר, המועד ננעל ביומן, ובועז חוזר אליכם בוואטסאפ לתיאום.</p></div>
     </div>
     <div class="btns rv" style="margin-top:36px"><a class="btn b-main" href="/book">להזמין ולשלם עכשיו<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M19 12H5m6-6-6 6 6 6"/></svg></a><span class="paylogos" style="margin:0"><span>אשראי</span><span>Bit</span><span>Apple Pay</span><span>Google Pay</span></span></div>
   </div></section>
@@ -996,7 +996,7 @@ html.a11y-still *,html.a11y-still *::before,html.a11y-still *::after{animation:n
     <div>
       <details open><summary>צריך להזמין מראש?</summary><p>כן. כל הפעילויות בהזמנה מראש. הכי מהיר בוואטסאפ, ומקבלים מועדים פנויים תוך דקה.</p></details>
       <details><summary>כמה זה עולה?</summary><p>120 ₪ למשתתף בקבוצה של 5 עד 10, ו־100 ₪ למשתתף בקבוצה של 11 עד 20. כיבוד ממאפיית המשפחה בתוספת 20 ₪. <a href="/workshops" data-to="prices">למחירון המלא</a></p></details>
-      <details><summary>אפשר לשלם באתר?</summary><p>כן. בסוף השיחה עם עוזר ההזמנות מקבלים מחיר מדויק ומשלמים בתשלום מאובטח: אשראי, Bit, Apple Pay או Google Pay. המועד נשמר ביומן של בועז, והאישור מגיע בוואטסאפ.</p></details>
+      <details><summary>אפשר לשלם באתר?</summary><p>כן. בסוף השיחה עם עוזר ההזמנות מקבלים מחיר מדויק ומשלמים מקדמה בתשלום מאובטח: אשראי, Bit, Apple Pay או Google Pay. המועד ננעל ביומן של בועז, ואת היתרה משלמים ביום הסדנה.</p></details>
       <details><summary>איפה הסטודיו נמצא?</summary><p>במתחם מתן, רחוב היצירה 1 בראש העין, קומה ב׳, מעל מאפיית המשפחה ומתחם VR-FUN.</p></details>
       <details><summary>יש מעלית?</summary><p>לא. הסדנה בקומה ב׳ והעלייה במדרגות בלבד. אם קשה לכם לעלות, בועז יכול להגיע אליכם עם המזוודות. <a href="/accessibility">להצהרת הנגישות</a></p></details>
       <details><summary>בועז מגיע גם אלינו הביתה או למשרד?</summary><p>כן. בסדנה אצלכם בועז מגיע עם מזוודות הפאזלים, יושבים סביב שולחן ומקרינים את הפתרונות על המסך שלכם. מחיר הנסיעה נקבע לפי המיקום. הסטודיו עצמו בראש העין, דקות מפתח תקווה, אלעד, שוהם וכפר סבא.</p></details>
@@ -1120,7 +1120,7 @@ html.a11y-still *,html.a11y-still *::before,html.a11y-still *::after{animation:n
     <h2>כללי</h2>
     <p>האתר מופעל על ידי בועז מתן, BO AZ DESIGN, מתחם מתן, היצירה 1, ראש העין. ביצוע הזמנה באתר מהווה הסכמה לתנאים אלה. אפשר לרכוש באתר מגיל 18, בכרטיס אשראי של בנק ישראלי או באפליקציית תשלום.</p>
     <h2>הזמנה ותשלום</h2>
-    <p>התשלום מתבצע בעמוד מאובטח של חברת הסליקה Grow, באשראי, Bit, Apple Pay או Google Pay. ההזמנה נקלטת לאחר אישור חברת האשראי, ואישור נשלח בוואטסאפ ובמייל.</p>
+    <p>התשלום מתבצע בעמוד מאובטח של חברת הסליקה Grow, באשראי, Bit, Apple Pay או Google Pay. ההזמנה נקלטת לאחר אישור חברת האשראי. בהזמנת סדנה משולמת באתר מקדמה, והיתרה משולמת ביום הסדנה.</p>
     <h2>קבלת מוצרים</h2>
     <p>איסוף עצמי ללא עלות מהסטודיו בראש העין, בתיאום מראש. הזמנות מוכנות לאיסוף בתוך עד 5 ימי עסקים, לא כולל שישי, שבת וחגים. נעדכן בוואטסאפ כשההזמנה מוכנה.</p>
     <h2>ביטול והחזרת מוצרים</h2>
@@ -1156,7 +1156,7 @@ html.a11y-still *,html.a11y-still *::before,html.a11y-still *::after{animation:n
     <h2>תשלומים</h2>
     <p>התשלום מתבצע בעמוד מאובטח של חברת הסליקה Grow. פרטי כרטיס האשראי לא עוברים דרך האתר ולא נשמרים אצלנו.</p>
     <h2>למה המידע משמש</h2>
-    <ul><li>לתיאום ואישור הזמנות, משלוח אישור ותזכורת, וחזרה אליכם בוואטסאפ או בטלפון.</li><li>לשיפור האתר ולמדידת ביצועי פרסום, רק בהסכמתכם.</li><li>לעמידה בחובות על פי דין, כמו הנהלת חשבונות.</li></ul>
+    <ul><li>לתיאום ואישור הזמנות וחזרה אליכם בוואטסאפ או בטלפון.</li><li>לשיפור האתר ולמדידת ביצועי פרסום, רק בהסכמתכם.</li><li>לעמידה בחובות על פי דין, כמו הנהלת חשבונות.</li></ul>
     <h2>עוגיות וכלי מדידה</h2>
     <p>האתר משתמש בעוגיות הכרחיות לתפקודו, כמו שמירת סל הקניות. עוגיות מדידה (Google Analytics) ושיווק (Google Ads, Meta, TikTok) פועלות רק אחרי שאישרתם אותן בחלון העוגיות. אפשר לשנות את הבחירה בכל רגע: <button type="button" class="lnk" data-consent>הגדרות עוגיות</button>.</p>
     <h2>שיתוף מידע</h2>
@@ -1173,11 +1173,11 @@ html.a11y-still *,html.a11y-still *::before,html.a11y-still *::after{animation:n
     <div class="side">
       <div class="crumbs"><a href="/">בית</a> / הזמנה</div>
       <h1 class="h1">הזמנת <span class="grad">סדנה</span>.</h1>
-      <p class="lead">כמה שאלות קצרות: מקבלים מחיר מדויק ומועדים פנויים מהיומן של בועז, משלמים באתר בתשלום מאובטח, והאישור מגיע בוואטסאפ.</p>
+      <p class="lead">כמה שאלות קצרות: מקבלים מחיר מדויק ומועדים פנויים מהיומן של בועז, משלמים מקדמה באתר בתשלום מאובטח, והמועד ננעל מיד ביומן.</p>
       <div class="inc">
         <div><i style="--c:var(--mustard)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/></svg></i><span><b>מחיר מדויק בשיחה</b>120 ₪ למשתתף עד 10 משתתפים, 100 ₪ מ־11 עד 20.</span></div>
-        <div><i style="--c:var(--sky)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></i><span><b>מועדים מהיומן של בועז</b>א׳–ה׳ 10:00–22:00 · ו׳ 10:00–15:00 · מוצ״ש 19:00–22:00</span></div>
-        <div><i style="--c:var(--wa)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l4 4 10-10"/></svg></i><span><b>תשלום מאובטח ואישור מיידי</b>אשראי, Bit, Apple Pay או Google Pay. האישור מגיע בוואטסאפ, ובועז חוזר אליכם לתיאום.</span></div>
+        <div><i style="--c:var(--sky)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></i><span><b>מועדים מהיומן של בועז</b>א׳–ה׳ 10:00–21:00 · ו׳ 10:00–14:30 · מוצ״ש 19:30–22:30</span></div>
+        <div><i style="--c:var(--wa)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l4 4 10-10"/></svg></i><span><b>מקדמה מאובטחת ואישור מיידי</b>אשראי, Bit, Apple Pay או Google Pay. היתרה ביום הסדנה, ובועז חוזר אליכם לתיאום.</span></div>
       </div>
     </div>
     <div id="chatSlot"></div>
@@ -1606,7 +1606,7 @@ const typing = (box, ms) => new Promise(res => { const d = document.createElemen
 const wait = ms => new Promise(r => setTimeout(r, RM ? 0 : ms));
 
 const demo = $('#demo');
-const script = [['bot', 'היי! כאן העוזר של בועז. מה חוגגים?'], ['me', 'יום הולדת'], ['bot', 'מזל טוב! כמה משתתפים יהיו?'], ['me', '14'], ['bot', 'אלה המועדים הפנויים ביומן של בועז:\nה׳ 16:30 · ו׳ 10:00 · מוצ״ש 19:30'], ['me', 'מוצ״ש 19:30'], ['bot', 'סה״כ לתשלום: 1,400 ₪\n14 משתתפים × 100 ₪'], ['me', 'לתשלום מאובטח'], ['bot', 'התשלום התקבל ✓\nההזמנה נכנסה ליומן של בועז, והאישור נשלח אליכם בוואטסאפ.']];
+const script = [['bot', 'היי! כאן העוזר של בועז. מה חוגגים?'], ['me', 'יום הולדת'], ['bot', 'מזל טוב! כמה משתתפים יהיו?'], ['me', '14'], ['bot', 'אלה המועדים הפנויים ביומן של בועז:\nה׳ 16:30 · ו׳ 10:00 · מוצ״ש 19:30'], ['me', 'מוצ״ש 19:30'], ['bot', 'סה״כ 1,400 ₪ · 14 משתתפים × 100 ₪\nמקדמה לנעילת המועד: 200 ₪'], ['me', 'לתשלום מקדמה'], ['bot', 'המקדמה התקבלה ✓\nהמועד ננעל ביומן של בועז, והוא יחזור אליכם בוואטסאפ לתיאום.']];
 let demoOn = false;
 const runDemo = async () => { if (demoOn) return; demoOn = true; while (true) { demo.innerHTML = ''; for (const [w, t] of script) { if (w === 'bot') await typing(demo, 900); else await wait(900); bubble(demo, t, w); } await wait(4200); if (RM) break; } };
 new IntersectionObserver(([e]) => { if (e.isIntersecting) runDemo(); }, {threshold: .3}).observe(demo);
@@ -1616,6 +1616,13 @@ const DAYS = ['א׳', 'ב׳', 'ג׳', 'ד׳', 'ה׳', 'ו׳', 'מוצ״ש'];
 const SLOTS = {week: ['10:00', '13:00', '16:30', '19:30'], fri: ['10:00', '12:30'], sat: ['19:30']};
 const TYPES = {birthday: 'יום הולדת / סדנת ילדים', team: 'יום גיבוש', family: 'משפחה מורחבת', home: 'סדנה אצלנו בבית', shop: 'שאלה על מוצר מהחנות'};
 let st = {}, busy = false, run = 0, onInput = null;
+/* live mode: Boaz's Google Calendar + deposit through Grow (Supabase function "booking"); without a key the bot stays a demo */
+const BKS = window.BZ_SUPA && window.BZ_SUPA.url && window.BZ_SUPA.key ? window.BZ_SUPA : null;
+let DEP = 200;
+const bk = (q, body) => fetch(BKS.url + '/functions/v1/booking' + (q || ''), {method: body ? 'POST' : 'GET', headers: Object.assign({apikey: BKS.key, Authorization: 'Bearer ' + BKS.key}, body ? {'Content-Type': 'application/json'} : {}), body: body ? JSON.stringify(body) : undefined})
+  .then(async r => { const j = await r.json().catch(() => ({})); if (!r.ok) { const e = new Error(j.message || 'שגיאה'); e.j = j; throw e; } return j; }, () => { throw new Error('אין חיבור כרגע. נסו שוב בעוד רגע.'); });
+const dayOf = x => { const [y, m, dd] = x.date.split('-').map(Number); return {label: `${DAYS[x.wd]} ${dd}.${m}`, y, m, dd, date: x.date, times: x.times}; };
+const waBtn = (label, txt) => `<a class="qbtn wa" href="https://wa.me/${PHONE}?text=${encodeURIComponent(txt)}"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><use href="#wa"/></svg>${label}</a>`;
 new ResizeObserver(() => { log.scrollTop = log.scrollHeight; }).observe(log);
 addEventListener('unhandledrejection', e => { if (e.reason === 'stale') e.preventDefault(); });
 const closeInput = () => { onInput = null; form.hidden = true; inp.value = ''; };
@@ -1661,8 +1668,27 @@ const flow = {
     if (st.k === 'home') { await say('לאן בועז מגיע? (הנסיעות מחושבות לפי המיקום)'); return setQ(['ראש העין והסביבה', 'מרכז', 'שרון', 'שפלה', 'ירושלים והסביבה', 'צפון או דרום'], o => { st.area = o.label; flow.date(); }); }
     flow.date();
   },
-  async date() { await say('בודק ביומן של בועז…'); await say('אלה הימים הקרובים שיש בהם מקום פנוי. מה מתאים?'); setQ(nextDays().map(d => ({...d, disabled: d.n % 5 === 0})), o => { st.day = o.label; st.d = o; flow.time(o); }); },
+  async date() {
+    await say('בודק ביומן של בועז…');
+    if (BKS) {
+      let j;
+      try { j = await bk('?days=45'); } catch (e) { await say(e.message + '\nאפשר גם לקבוע ישירות מול בועז:'); qr.innerHTML = waBtn('וואטסאפ לבועז', 'היי בועז, רציתי לקבוע סדנה'); return; }
+      DEP = Number(j.deposit) || DEP; st.free = j.days.map(dayOf);
+      if (!st.free.length) { await say('בשבועות הקרובים היומן מלא. כתבו לבועז ונמצא מועד.'); qr.innerHTML = waBtn('וואטסאפ לבועז', 'היי בועז, רציתי לקבוע סדנה'); return; }
+      return flow.days(0);
+    }
+    await say('אלה הימים הקרובים שיש בהם מקום פנוי. מה מתאים?'); setQ(nextDays().map(d => ({...d, disabled: d.n % 5 === 0})), o => { st.day = o.label; st.d = o; flow.time(o); });
+  },
+  async days(off) {
+    await say(off ? 'ועוד ימים פנויים:' : 'אלה הימים הקרובים שיש בהם מקום פנוי. מה מתאים?');
+    const list = st.free.slice(off, off + 8);
+    setQ(list.concat(st.free.length > off + 8 ? [{label: 'תאריכים נוספים', alt: true, more: true}] : []), o => o.more ? flow.days(off + 8) : (st.day = o.label, st.d = o, flow.time(o)));
+  },
   async time(d) {
+    if (BKS) {
+      await say(`השעות הפנויות ב${d.label.startsWith('מוצ') ? '' : 'יום '}${d.label}:\n(סדנה נמשכת שעתיים)`);
+      return setQ(d.times.concat([{label: 'יום אחר', alt: true, back: true}]), o => o.back ? flow.days(0) : (st.time = o.label, flow.food()));
+    }
     await say(`השעות הפנויות ב${d.label.startsWith('מוצ') ? '' : 'יום '}${d.label}:`);
     setQ(SLOTS[d.key].map((s, i) => ({label: s, disabled: (d.n + i) % 3 === 0 && SLOTS[d.key].length > 1})).concat([{label: 'תאריך אחר', alt: true, back: true}]), o => o.back ? flow.date() : (st.time = o.label, flow.food()));
   },
@@ -1671,15 +1697,18 @@ const flow = {
     await say('רוצים כיבוד ממאפיית המשפחה? כולל שתייה קלה, 20 ₪ למשתתף.');
     setQ(['כן, עם כיבוד', 'בלי כיבוד'], o => { st.food = o.label.startsWith('כן') ? 'כן' : 'לא'; flow.name(); });
   },
-  async name() { await say('כמעט סיימנו. על שם מי ההזמנה?'); ask('השם שלכם', 'name', v => { st.name = v; flow.phone(); }); },
+  async name(again) {
+    await say(again ? 'צריך שם פרטי ושם משפחה. איך לרשום?' : 'כמעט סיימנו. על שם מי ההזמנה? (שם פרטי ומשפחה)');
+    ask('שם מלא', 'name', v => { if (st.k !== 'shop' && !/\S+\s+\S+/.test(v)) return flow.name(true); st.name = v; flow.phone(); });
+  },
   async phone() {
-    await say('ומספר נייד? לשם יישלח אישור ההזמנה, ובועז יוכל לחזור אליכם בוואטסאפ.');
-    ask('050-0000000', 'tel', async v => { const d = v.replace(/\D/g, ''); if (d.length < 9 || d.length > 12) { await say('נראה שחסרה ספרה. אפשר לנסות שוב?'); return flow.phone(); } st.phone = v; flow.summary(); });
+    await say('ומספר נייד? בועז יחזור אליכם בוואטסאפ לתיאום.');
+    ask('050-0000000', 'tel', async v => { const d = v.replace(/\D/g, '').replace(/^972/, '0'); if (!/^05\d{8}$/.test(d)) { await say('צריך מספר נייד ישראלי, למשל 050-1234567. אפשר לנסות שוב?'); return flow.phone(); } st.phone = d.slice(0, 3) + '-' + d.slice(3); flow.summary(); });
   },
   async summary() {
     closeInput();
     const per = st.n <= 10 ? 120 : 100, food = st.food === 'כן' ? 20 : 0;
-    st.total = st.n * (per + food);
+    st.total = st.n * (per + food); st.dep = Math.min(DEP, st.total);
     const priced = st.k !== 'shop' && !st.big;
     const lines = [['סוג', st.type], ['נושא', st.cat], ['משתתפים', st.big ? 'יותר מ־20' : st.n], ['גיל', st.age], ['אירוע', st.kind], ['אזור', st.area], ['כיבוד', st.food], ['מועד', st.day && `${st.day} · ${st.time}`], ['שם', st.name], ['נייד', st.phone]].filter(l => l[1]);
     if (priced) lines.push(['מחיר', `${st.n} × ${per} ₪${food ? ` + ${st.n} × 20 ₪ כיבוד` : ''}`], ['סה״כ', ils(st.total) + (st.k === 'home' ? ' + נסיעות' : '')]);
@@ -1690,9 +1719,9 @@ const flow = {
       await say(st.k === 'shop' ? 'שולחים לבועז, והוא יחזור אליכם עם פרטים.' : 'לקבוצה של יותר מ־20 בועז מכין הצעה אישית. שולחים לו את הסיכום, והוא יחזור אליכם.');
       qr.innerHTML = `<a class="qbtn wa" href="https://wa.me/${PHONE}?text=${encodeURIComponent(txt)}"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><use href="#wa"/></svg>שליחה לבועז בוואטסאפ</a>`;
     } else {
-      bzTrack('begin_checkout', {currency: 'ILS', value: st.total, items: [{item_id: 'workshop-' + st.k, item_name: st.type, price: st.total / st.n, quantity: st.n}]});
-      await say(`אפשר לשלם עכשיו ${ils(st.total)} בתשלום מאובטח, והמועד ננעל לכם ביומן.${st.k === 'home' ? '\nאת הנסיעות בועז יתאם איתכם בנפרד.' : ''}`);
-      const pay = document.createElement('button'); pay.type = 'button'; pay.className = 'qbtn pay'; pay.textContent = `לתשלום מאובטח · ${ils(st.total)}`; pay.onclick = () => flow.pay();
+      bzTrack('begin_checkout', {currency: 'ILS', value: st.dep, items: [{item_id: 'workshop-' + st.k, item_name: st.type, price: st.total / st.n, quantity: st.n}]});
+      await say(`כדי לנעול את המועד ביומן של בועז משלמים עכשיו מקדמה של ${ils(st.dep)} בתשלום מאובטח.\nאת היתרה, ${ils(st.total - st.dep)}, משלמים ביום הסדנה.${st.k === 'home' ? '\nאת הנסיעות בועז יתאם איתכם בנפרד.' : ''}`);
+      const pay = document.createElement('button'); pay.type = 'button'; pay.className = 'qbtn pay'; pay.textContent = `לתשלום מקדמה · ${ils(st.dep)}`; pay.onclick = () => BKS ? flow.payLive(pay) : flow.pay();
       qr.innerHTML = ''; qr.append(pay);
       qr.insertAdjacentHTML('beforeend', `<a class="qbtn alt" href="https://wa.me/${PHONE}?text=${encodeURIComponent(txt)}">יצירת קשר</a>`);
     }
@@ -1702,9 +1731,9 @@ const flow = {
     if (chat.querySelector('.paysheet')) return;
     const sh = document.createElement('div'); sh.className = 'paysheet'; sh.setAttribute('role', 'dialog'); sh.setAttribute('aria-label', 'תשלום');
     sh.innerHTML = `<div class="ps-top"><b><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>תשלום מאובטח</b><span>BO AZ DESIGN · GROW</span></div>
-      <div class="ps-amt">${ils(st.total)}<small>${esc(st.type)} · ${esc(st.day)} · ${st.time} · ${st.n} משתתפים</small></div>
+      <div class="ps-amt">${ils(st.dep)}<small>מקדמה · ${esc(st.type)} · ${esc(st.day)} · ${st.time} · ${st.n} משתתפים</small></div>
       <div class="ps-m" role="radiogroup" aria-label="אמצעי תשלום">${['כרטיס אשראי', 'Bit', 'Apple Pay', 'Google Pay'].map((m, i) => `<button type="button" role="radio" aria-checked="${!i}" class="${i ? '' : 'on'}">${m}</button>`).join('')}</div>
-      <button type="button" class="ps-go">לתשלום ${ils(st.total)}</button>
+      <button type="button" class="ps-go">לתשלום ${ils(st.dep)}</button>
       <p class="ps-note">סקיצה: באתר החי ייפתח כאן עמוד התשלום המאובטח של GROW. בדמו הזה לא מזינים פרטי תשלום, והלחיצה רק מדמה תשלום שעבר.</p>
       <button type="button" class="ps-x">ביטול</button>`;
     chat.append(sh);
@@ -1714,20 +1743,63 @@ const flow = {
     go.onclick = async () => { go.disabled = true; go.innerHTML = '<span class="spin"></span>מאשר תשלום…'; st.method = sh.querySelector('.ps-m .on').textContent; await wait(1400); sh.remove(); flow.done(); };
     go.focus({preventScroll: true});
   },
+  async payLive(btn) {
+    if (btn.disabled) return;
+    const label = btn.textContent; btn.disabled = true; btn.innerHTML = '<span class="spin"></span>פותח דף תשלום…';
+    try {
+      const j = await bk('', {action: 'book', kind: st.k, n: st.n, food: st.food === 'כן', details: {age: st.age, kind: st.kind, area: st.area}, date: st.d.date, time: st.time, name: st.name, phone: st.phone, source: 'site'});
+      store.set('boaz-booking', {ref: j.ref, st: {type: st.type, k: st.k, day: st.day, time: st.time, n: j.participants, total: j.total, dep: j.deposit, name: st.name, d: {y: st.d.y, m: st.d.m, dd: st.d.dd}}});
+      location.href = j.url;
+    } catch (e) {
+      btn.disabled = false; btn.textContent = label;
+      if (e.j && e.j.taken) { qr.innerHTML = ''; await say(e.message); return flow.date(); }
+      await say(e.message);
+    }
+  },
   async done() {
     qr.innerHTML = '';
     st.id = 'BZ-' + pad(st.d.dd) + pad(st.d.m) + '-' + String(Math.floor(Math.random() * 900) + 100);
-    bzTrack('purchase', {transaction_id: st.id, currency: 'ILS', value: st.total, items: [{item_id: 'workshop-' + st.k, item_name: st.type, price: st.total / st.n, quantity: st.n}]});
-    bubble(log, `שולם ${ils(st.total)} ב${st.method === 'כרטיס אשראי' ? 'כרטיס אשראי' : st.method} ✓`, 'me');
-    await say(`ההזמנה אושרה ✓\nמספר הזמנה: ${st.id}\n${st.type} · ${st.day} · ${st.time}\n${st.n} משתתפים · שולם ${ils(st.total)}\n\n✓ נכנס ליומן של בועז\n✓ אישור נשלח בוואטסאפ ל־${st.phone}\n✓ תזכורת תגיע יום לפני`, 'ok');
+    bubble(log, `שולמה מקדמה ${ils(st.dep)} ב${st.method} ✓`, 'me');
+    flow.confirmed();
+  },
+  async confirmed() {
+    bzTrack('purchase', {transaction_id: String(st.id), currency: 'ILS', value: st.dep, items: [{item_id: 'workshop-' + st.k, item_name: st.type, price: st.dep, quantity: 1}]});
+    await say(`ההזמנה אושרה ✓\nמספר הזמנה: ${st.id}\n${st.type} · ${st.day} · ${st.time}\n${st.n} משתתפים · שולמה מקדמה ${ils(st.dep)}\nיתרה ליום הסדנה: ${ils(st.total - st.dep)}\n\n✓ המועד ננעל ביומן של בועז`, 'ok');
     await say('בועז ייצור איתכם קשר בוואטסאפ לתיאום אחרון. נתראה בסדנה!');
-    const txt = `היי בועז, כאן ${st.name}. שילמתי באתר, הזמנה ${st.id} (${st.day} · ${st.time}).`;
+    const txt = `היי בועז, כאן ${st.name || ''}. שילמתי מקדמה באתר, הזמנה ${st.id} (${st.day} · ${st.time}).`;
     qr.innerHTML = `<a class="qbtn pay" href="${calLink()}" target="_blank" rel="noopener">הוספה ליומן שלי</a><a class="qbtn wa" href="https://wa.me/${PHONE}?text=${encodeURIComponent(txt)}"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><use href="#wa"/></svg>וואטסאפ לבועז</a>`;
     const r = document.createElement('button'); r.type = 'button'; r.className = 'qbtn alt'; r.textContent = 'הזמנה חדשה'; r.onclick = () => flow.start(); qr.append(r);
   }
 };
 form.addEventListener('submit', e => { e.preventDefault(); const v = inp.value.trim().slice(0, 40); if (!v || !onInput || busy) return; const cb = onInput; closeInput(); qr.innerHTML = ''; bubble(log, v, 'me'); cb(v); });
 
+const backFromPay = async () => {
+  const q = new URLSearchParams(location.search), ref = q.get('booking');
+  if (!ref || !BKS) return;
+  history.replaceState(null, '', location.pathname + location.hash);
+  if (curPage !== 'book') { W.classList.add('open'); $('#tip').classList.remove('show'); }
+  run++; st = {}; log.innerHTML = ''; qr.innerHTML = ''; closeInput();
+  const saved = store.get('boaz-booking', null), mine = saved && saved.ref === ref ? saved.st : {};
+  const again = () => { const r = document.createElement('button'); r.type = 'button'; r.className = 'qbtn alt'; r.textContent = 'לבחור מועד אחר'; r.onclick = () => flow.start(); qr.append(r); };
+  if (q.get('pay') === 'cancel') {
+    bk('', {action: 'release', ref}).catch(() => {});
+    await say('התשלום בוטל, והמועד שוחרר. אפשר לבחור מועד חדש מתי שנוח.'); again(); return;
+  }
+  await say('בודק את התשלום…');
+  let s = null;
+  for (let i = 0; i < 10; i++) { try { s = await bk('?booking=' + encodeURIComponent(ref)); } catch (_) { /* retry */ } if (s && s.status !== 'hold') break; await new Promise(r => setTimeout(r, 1500)); }
+  if (s && s.status === 'paid') {
+    const [y, m, dd] = s.date.split('-').map(Number), wd = new Date(Date.UTC(y, m - 1, dd, 12)).getUTCDay();
+    st = Object.assign({}, mine, {id: s.id, type: s.label, k: s.kind, n: s.participants, total: s.total, dep: s.deposit, time: s.time, day: `${DAYS[wd]} ${dd}.${m}`, d: {y, m, dd}});
+    store.set('boaz-booking', null);
+    return flow.confirmed();
+  }
+  const txt = `היי בועז, שילמתי מקדמה באתר ורציתי לוודא שההזמנה נקלטה (${s ? 'הזמנה ' + s.id : ref.slice(0, 8)})`;
+  if (s && s.status === 'review') await say('התשלום התקבל ✓\nבועז יעבור על ההזמנה ויחזור אליכם לאשר את המועד.');
+  else if (s && s.status === 'hold') await say('התשלום עוד בעיבוד. ברגע שיאושר, המועד ננעל ביומן.\nאם משהו לא מסתדר, כתבו לבועז.');
+  else await say('לא מצאנו תשלום להזמנה הזאת. אם חויבתם, כתבו לבועז ונסדר.');
+  qr.innerHTML = waBtn('וואטסאפ לבועז', txt); again();
+};
 const openBot = pre => {
   if (curPage === 'book') { flow.start(pre); return; }
   W.classList.add('open'); $('#tip').classList.remove('show');
@@ -1738,7 +1810,7 @@ $('#wClose').onclick = () => W.classList.remove('open');
 document.addEventListener('click', e => { const b = e.target.closest('[data-book]'); if (b) { e.stopPropagation(); openBot(b.dataset.book); } }, true);
 setTimeout(() => { if (!W.classList.contains('open') && curPage !== 'book') $('#tip').classList.add('show'); }, 7000);
 setTimeout(() => $('#tip').classList.remove('show'), 15000);
-
+setTimeout(backFromPay, 0);
 /* ---------- router ---------- */
 const ROUTES = Object.keys(PATHS);
 const curRoute = () => {
