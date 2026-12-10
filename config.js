@@ -15,5 +15,5 @@ window.BZ_CONFIG = {
 /* חנות: Supabase (מוצרים, הזמנות, פאנל העריכה). המפתח הציבורי (publishable / anon) בלבד, לא המפתח הסודי. */
 window.BZ_SUPA = {
   url: 'https://oqmwublylgxlecmboyoa.supabase.co',
-  key: ''                     // Project Settings → API Keys → Publishable key
+  key: 'sb_publishable_EYswPrcaaBsjEspooAn4EQ_MaaBp4qG'                     // Project Settings → API Keys → Publishable key
 };
