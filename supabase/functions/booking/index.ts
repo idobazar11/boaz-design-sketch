@@ -25,10 +25,10 @@ const LEN = 120, GAP = 60, STEP = 30, SPREAD = 60, HOLD = 20;          // minute
 const NOTICE = Number(env("BOOKING_MIN_HOURS") || 24) * 60 * MIN;
 const HORIZON = Number(env("BOOKING_DAYS") || 45);
 const DEPOSIT = Number(env("BOOKING_DEPOSIT") || 300);
-// opening hours per weekday (0 = Sunday): first possible start … latest possible END of a workshop
+// studio hours per weekday (0 = Sunday), the same as on the site: first possible start … latest possible END of a workshop
 const HOURS: Record<string, [string, string]> = JSON.parse(env("BOOKING_HOURS") || JSON.stringify({
-  0: ["10:00", "21:00"], 1: ["10:00", "14:00"], 2: ["10:00", "21:00"], 3: ["10:00", "21:00"], 4: ["10:00", "21:00"],
-  5: ["10:00", "14:30"], 6: ["19:30", "22:30"],
+  0: ["10:00", "22:00"], 1: ["10:00", "14:00"], 2: ["10:00", "22:00"], 3: ["10:00", "22:00"], 4: ["10:00", "22:00"],
+  5: ["10:00", "15:00"], 6: ["19:00", "22:00"],
 }));
 const KINDS: Record<string, string> = { birthday: "יום הולדת / סדנת ילדים", team: "יום גיבוש", family: "משפחה מורחבת", home: "סדנה אצלכם בבית" };
 const STUDIO = "מתחם מתן, היצירה 1, קומה ב׳, ראש העין";
