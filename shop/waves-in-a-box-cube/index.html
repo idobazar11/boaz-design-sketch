@@ -836,6 +836,8 @@ html.a11y-still *,html.a11y-still *::before,html.a11y-still *::after{animation:n
 .rec-q{margin:14px 0 18px;font:700 clamp(26px,3.2vw,40px)/1.2 var(--f);letter-spacing:-.01em}
 .rec-by{color:var(--mute);margin:0 0 26px;line-height:1.6}.rec-by b{display:block;color:var(--text);font-size:18px}
 @media(max-width:900px){.rec-in{grid-template-columns:1fr}.rec-ph{transform:none}}
+
+.dl-row{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:26px}.dl-row span{color:var(--mute);font-size:15px}
 </style>
 </head>
 <body>
@@ -888,7 +890,7 @@ html.a11y-still *,html.a11y-still *::before,html.a11y-still *::after{animation:n
 
   <section class="tbl" id="tbl" aria-label="סביב שולחן אחד">
     <div class="tbl-in">
-      <img class="t0" src="/img/o-studio.webp" alt="חדר הסדנאות של בועז במתחם מתן: שולחן עץ ארוך מוכן לסדנה" width="1800" height="892" decoding="async" style="object-position:50% 50%">
+      <img class="t0" src="/img/studio-room.webp" alt="חדר הסדנאות של בועז במתחם מתן: שולחנות עץ מוכנים לסדנה, פאזלים על השולחנות ושרטוטים על הקירות" width="1672" height="941" decoding="async" style="object-position:50% 55%">
     </div>
   </section>
 
@@ -950,7 +952,7 @@ html.a11y-still *,html.a11y-still *::before,html.a11y-still *::after{animation:n
         <span class="kicker">המזוודות</span>
         <h2 class="h2">שלוש מזוודות.<br>קרוב למאה פאזלים.</h2>
         <p class="lead">מהקובייה שבראש העמוד ועד פאזלים בשמות של ילדים. לכל פאזל קוד, מספר חלקים ורמת אתגר משלו.</p>
-        <a class="btn b-main" href="/workshops" data-to="cases">לקטלוג המלא</a>
+        <div class="btns"><a class="btn b-main" href="/workshops" data-to="cases">לקטלוג המלא</a><a class="btn b-line" href="/files/boaz-solver-sheets.pdf" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg>דפי פותר להדפסה</a></div>
       </div>
       <div class="minis sheet rv" id="minis"></div>
     </div>
@@ -1033,6 +1035,7 @@ html.a11y-still *,html.a11y-still *::before,html.a11y-still *::after{animation:n
     <div class="photo case-wide rv"><img src="/img/o-case-open.webp" alt="מזוודת הסדנה הצהובה פתוחה ומלאה בפאזלים" loading="lazy"></div>
     <div class="case-bar rv"><div class="case-tabs" role="tablist" id="caseTabs"></div><div class="case-f" id="caseF"><button class="cf on" data-f="all">הכול</button><button class="cf" data-f="3D">3D</button><button class="cf" data-f="2D">2D</button></div></div>
     <div class="sheet rv" id="caseGrid"></div>
+    <div class="dl-row rv"><a class="btn b-main" href="/files/boaz-solver-sheets.pdf" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg>הורדת דפי הפותר (PDF)</a><span>שלוש המזוודות, דף לכל מזוודה. אפשר להדפיס ולהביא לסדנה.</span></div>
   </div></section>
   <section class="band paper"><div class="wrap">
     <div class="sec-head rv"><div><span class="kicker">מהסדנאות</span><h2 class="h2">ככה זה נראה.</h2></div><p>צילומים אמיתיים מסדנאות של בועז, בלי הדמיות.</p></div>
