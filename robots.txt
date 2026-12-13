@@ -3,4 +3,4 @@ Allow: /
 Disallow: /admin
 Disallow: /api/
 
-Sitemap: https://www.boaz-design.com/sitemap.xml
+Sitemap: https://boaz-design.com/sitemap.xml

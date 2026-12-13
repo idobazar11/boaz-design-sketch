@@ -774,7 +774,7 @@ const runPublish = () => modal(`<h3>מפרסם…</h3><div class="steps" id="st"
   }
 });
 
-/* ---------- Supabase backend (the Lovable site) ---------- */
+/* ---------- Supabase backend (live site) ---------- */
 let sb = null;
 const SUPA = window.BZ_SUPA && window.BZ_SUPA.url && window.BZ_SUPA.key ? window.BZ_SUPA : null;
 const siteFile = (name, body, type) => sb.storage.from('site').upload(name, new Blob([body], {type}), {upsert: true, cacheControl: '30', contentType: type});
