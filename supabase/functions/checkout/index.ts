@@ -1,5 +1,7 @@
 // BO AZ DESIGN · checkout: prices come from the database, never from the browser.
-// Secrets (Edge Functions → Secrets): GROW_USER_ID, GROW_PAGE_CODE, GROW_ENV ("sandbox" | "live"), SITE_URL
+// Secrets (Edge Functions → Secrets): SITE_URL, and either
+//   MAKE_PAY_URL (+ GROW_VAT_TYPE): payment page made by the Make scenario (Grow "Create payment link"), or
+//   GROW_USER_ID, GROW_PAGE_CODE, GROW_ENV ("sandbox" | "live"): direct Grow API
 // Deploy with "Verify JWT" turned OFF (the site calls it with the public key only).
 import { createClient } from "npm:@supabase/supabase-js@2";
 
@@ -7,6 +9,28 @@ const env = (k: string) => Deno.env.get(k) ?? "";
 const GROW = env("GROW_BASE") || (env("GROW_ENV") === "live" ? "https://secure.meshulam.co.il" : "https://sandbox.meshulam.co.il");
 const SITE = env("SITE_URL").replace(/\/+$/, "");
 const db = createClient(env("SUPABASE_URL"), env("SUPABASE_SERVICE_ROLE_KEY"), { auth: { persistSession: false } });
+
+// ---------- payment through Make (Grow "Create payment link"), no Grow API fee ----------
+// When MAKE_PAY_URL is set, the payment page is created by Boaz's Make scenario instead of a direct Grow API call.
+const MAKE_PAY = env("MAKE_PAY_URL"), MAKE_APPROVE = env("MAKE_APPROVE_URL");
+const VAT_TYPE = env("GROW_VAT_TYPE") || "1";          // 1 = business charges VAT, 3 = VAT-exempt
+const newToken = () => Array.from(crypto.getRandomValues(new Uint8Array(16)), (x) => x.toString(16).padStart(2, "0")).join("");
+const PAY_HOST = /^https:\/\/([a-z0-9-]+\.)*(grow\.link|grow\.business|meshulam\.co\.il|grow-il\.co\.il)\//i;
+async function makePayLink(p: Record<string, unknown>): Promise<string> {
+  const r = await fetch(MAKE_PAY, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(p) });
+  const t = await r.text();
+  if (!r.ok) throw new Error(`make ${r.status}: ${t.slice(0, 200)}`);
+  let url = "";
+  try { const j = JSON.parse(t); url = j.url ?? j.link ?? j.data?.url ?? ""; } catch (_) { /* plain text */ }
+  if (!url) url = (t.match(/https:\/\/[^\s"'<>]+/) ?? [""])[0];
+  if (!PAY_HOST.test(url)) throw new Error("make: no payment link in reply: " + t.slice(0, 200));
+  return url;
+}
+async function makeApprove(data: Record<string, string>) {
+  if (!MAKE_APPROVE) return "no MAKE_APPROVE_URL";
+  const r = await fetch(MAKE_APPROVE, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) });
+  return `make ${r.status}`;
+}
 
 const ORIGIN_OK = (o: string) =>
   o === SITE || /^https:\/\/(www\.)?boaz-design\.com$/.test(o) || /^https:\/\/[a-z0-9-]+\.lovable\.app$/.test(o) ||
@@ -29,7 +53,7 @@ type Product = { id: string; n: string; price: number; sale: number; oos: boolea
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: cors(req) });
   if (req.method !== "POST") return reply(req, 405, { message: "method" });
-  if (!env("GROW_USER_ID") || !env("GROW_PAGE_CODE") || !SITE) return reply(req, 503, { message: "התשלום עוד לא הוגדר" });
+  if (!SITE || !(MAKE_PAY || (env("GROW_USER_ID") && env("GROW_PAGE_CODE")))) return reply(req, 503, { message: "התשלום עוד לא הוגדר" });
 
   let b: Record<string, unknown>;
   try { b = await req.json(); } catch { return reply(req, 400, { message: "בקשה לא תקינה" }); }
@@ -57,6 +81,24 @@ Deno.serve(async (req) => {
 
   const { data: order, error: e2 } = await db.from("orders").insert({ name, phone, email, note: note || null, items, total }).select("id").single();
   if (e2 || !order) return reply(req, 500, { message: "שגיאה ביצירת ההזמנה" });
+
+  if (MAKE_PAY) {
+    const token = newToken(), count = items.reduce((a, i) => a + i.q, 0);
+    await db.from("orders").update({ grow_process_id: `O${order.id}`, grow_process_token: token }).eq("id", order.id);
+    try {
+      const url = await makePayLink({
+        kind: "order", ref: `O${order.id}`, token,
+        title: `הזמנה ${order.id} מהאתר`, productName: `הזמנה ${order.id}: ${count === 1 ? items[0].n.slice(0, 40) : count + " פריטים"}`,
+        sum: total, vatType: VAT_TYPE, fullName: name, phone, email,
+        successUrl: `${SITE}/shop?order=${order.id}&response=success`,
+        notifyUrl: `${env("SUPABASE_URL")}/functions/v1/grow-notify`,
+      });
+      return reply(req, 200, { url, order: order.id, total });
+    } catch (x) {
+      await db.from("orders").update({ status: "failed", grow: { error: String(x).slice(0, 500) } }).eq("id", order.id);
+      return reply(req, 502, { message: "לא הצלחנו לפתוח את דף התשלום. נסו שוב או כתבו לנו בוואטסאפ." });
+    }
+  }
 
   const f = new FormData();
   f.set("pageCode", env("GROW_PAGE_CODE"));

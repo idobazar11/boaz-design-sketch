@@ -6,7 +6,7 @@
 // Secrets (Edge Functions → Secrets):
 //   GOOGLE_SA_JSON       the service-account key file (the whole JSON)
 //   GOOGLE_CALENDAR_ID   Boaz's calendar (his Gmail address), shared with the service account: "Make changes to events"
-//   GROW_USER_ID, GROW_PAGE_CODE, GROW_ENV, SITE_URL   (same as checkout)
+//   SITE_URL, and MAKE_PAY_URL / MAKE_APPROVE_URL / GROW_VAT_TYPE (Make) or GROW_USER_ID, GROW_PAGE_CODE, GROW_ENV (direct)  — same as checkout
 //   optional: BOOKING_DEPOSIT (₪, default 300), BOOKING_MIN_HOURS (default 24), BOOKING_DAYS (default 45),
 //             BOOKING_HOURS (JSON, see HOURS below)
 // Deploy with "Verify JWT" turned OFF (the site calls it with the public key, Grow calls it directly).
@@ -18,6 +18,28 @@ const SITE = env("SITE_URL").replace(/\/+$/, "");
 const GAPI = env("GOOGLE_API_BASE") || "https://www.googleapis.com";
 const CAL = env("GOOGLE_CALENDAR_ID");
 const db = createClient(env("SUPABASE_URL"), env("SUPABASE_SERVICE_ROLE_KEY"), { auth: { persistSession: false } });
+
+// ---------- payment through Make (Grow "Create payment link"), no Grow API fee ----------
+// When MAKE_PAY_URL is set, the payment page is created by Boaz's Make scenario instead of a direct Grow API call.
+const MAKE_PAY = env("MAKE_PAY_URL"), MAKE_APPROVE = env("MAKE_APPROVE_URL");
+const VAT_TYPE = env("GROW_VAT_TYPE") || "1";          // 1 = business charges VAT, 3 = VAT-exempt
+const newToken = () => Array.from(crypto.getRandomValues(new Uint8Array(16)), (x) => x.toString(16).padStart(2, "0")).join("");
+const PAY_HOST = /^https:\/\/([a-z0-9-]+\.)*(grow\.link|grow\.business|meshulam\.co\.il|grow-il\.co\.il)\//i;
+async function makePayLink(p: Record<string, unknown>): Promise<string> {
+  const r = await fetch(MAKE_PAY, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(p) });
+  const t = await r.text();
+  if (!r.ok) throw new Error(`make ${r.status}: ${t.slice(0, 200)}`);
+  let url = "";
+  try { const j = JSON.parse(t); url = j.url ?? j.link ?? j.data?.url ?? ""; } catch (_) { /* plain text */ }
+  if (!url) url = (t.match(/https:\/\/[^\s"'<>]+/) ?? [""])[0];
+  if (!PAY_HOST.test(url)) throw new Error("make: no payment link in reply: " + t.slice(0, 200));
+  return url;
+}
+async function makeApprove(data: Record<string, string>) {
+  if (!MAKE_APPROVE) return "no MAKE_APPROVE_URL";
+  const r = await fetch(MAKE_APPROVE, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) });
+  return `make ${r.status}`;
+}
 
 const TZ = "Asia/Jerusalem";
 const MIN = 60_000;
@@ -177,7 +199,7 @@ function eventBody(b: Booking, paid: boolean) {
 
 // ---------- book ----------
 async function book(req: Request, b: Record<string, unknown>) {
-  if (!env("GROW_USER_ID") || !env("GROW_PAGE_CODE") || !SITE) return reply(req, 503, { message: "התשלום עוד לא הוגדר" });
+  if (!SITE || !(MAKE_PAY || (env("GROW_USER_ID") && env("GROW_PAGE_CODE")))) return reply(req, 503, { message: "התשלום עוד לא הוגדר" });
   const kind = String(b.kind ?? ""), n = Math.floor(Number(b.n));
   const name = clean(b.name, 60), phone = String(b.phone ?? "").replace(/\D/g, "").replace(/^972/, "0");
   const date = String(b.date ?? ""), time = String(b.time ?? "");
@@ -218,6 +240,21 @@ async function book(req: Request, b: Record<string, unknown>) {
     row.gcal_event_id = ev.id;
     await db.from("bookings").update({ gcal_event_id: ev.id }).eq("id", row.id);
   } catch (x) { return fail(x, "היומן לא זמין כרגע. נסו שוב בעוד רגע או כתבו לבועז בוואטסאפ."); }
+
+  if (MAKE_PAY) {
+    const token = newToken();
+    await db.from("bookings").update({ grow_process_id: `B${row.id}`, grow_process_token: token }).eq("id", row.id);
+    try {
+      const url = await makePayLink({
+        kind: "booking", ref: `B${row.id}`, token,
+        title: `מקדמה לסדנה ${row.id}`, productName: `מקדמה לסדנה · ${KINDS[kind]} · ${d}.${m} ${time}`,
+        sum: deposit, vatType: VAT_TYPE, fullName: name, phone, email: "",
+        successUrl: `${SITE}/book?booking=${row.ref}`,
+        notifyUrl: `${env("SUPABASE_URL")}/functions/v1/booking?notify=1`,
+      });
+      return reply(req, 200, { url, ref: row.ref, total, deposit, participants: n5 });
+    } catch (x) { return fail(x, "לא הצלחנו לפתוח את דף התשלום. נסו שוב או כתבו לבועז בוואטסאפ."); }
+  }
 
   const f = new FormData();
   f.set("pageCode", env("GROW_PAGE_CODE"));
@@ -272,7 +309,9 @@ async function notify(req: Request) {
   let msg: Awaited<ReturnType<typeof readGrow>>;
   try { msg = await readGrow(req); } catch { return ok("bad body"); }
   const d = { ...msg.top, ...msg.data };
-  const pid = String(d.processId ?? "").trim(), tok = String(d.processToken ?? "").trim();
+  // payment link (Make): cField1 = B<booking id>, cField2 = its secret token; direct API: processId + processToken
+  const ref = String(d.cField1 ?? "").trim(), viaLink = /^B\d+$/.test(ref);
+  const pid = viaLink ? ref : String(d.processId ?? "").trim(), tok = viaLink ? String(d.cField2 ?? "").trim() : String(d.processToken ?? "").trim();
   if (!pid || !tok) return ok("ignored");
   const { data: b } = await db.from("bookings").select("*").eq("grow_process_id", pid).maybeSingle();
   if (!b || b.grow_process_token !== tok) return ok("unknown");
@@ -305,10 +344,13 @@ async function notify(req: Request) {
   }
 
   try {
-    const f = new FormData();
-    f.set("pageCode", env("GROW_PAGE_CODE"));
-    for (const [k, v] of Object.entries(msg.data)) f.set(k, v);
-    await fetch(`${GROW}/api/light/server/1.0/approveTransaction`, { method: "POST", body: f });
+    if (MAKE_PAY) await makeApprove(msg.data);
+    else {
+      const f = new FormData();
+      f.set("pageCode", env("GROW_PAGE_CODE"));
+      for (const [k, v] of Object.entries(msg.data)) f.set(k, v);
+      await fetch(`${GROW}/api/light/server/1.0/approveTransaction`, { method: "POST", body: f });
+    }
   } catch (_) { /* Grow keeps the payment either way */ }
   return ok();
 }
