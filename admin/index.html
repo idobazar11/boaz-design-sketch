@@ -253,6 +253,34 @@ dialog::backdrop{background:rgba(4,7,6,.65)}
 }
 @media(min-width:821px){.mrow{display:contents}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* site content tab */
+.cs{margin:0 0 18px;padding:20px;border-radius:var(--r);background:var(--card);box-shadow:inset 0 0 0 1px var(--line)}
+.cs>h3{margin:0 0 4px;font-size:17px;font-weight:600}
+.cs>.hint{margin:0 0 16px}
+.cgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 16px}
+.cgrid .full{grid-column:1/-1}
+.ct{display:grid;gap:6px;font-size:13px;color:var(--mute)}
+.ct textarea.in{min-height:84px}
+.ct .in.changed{box-shadow:inset 0 0 0 1.5px rgba(242,196,110,.55)}
+.hrow{display:grid;grid-template-columns:96px minmax(0,1fr) minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.hrow:last-child{border:0}
+.hrow b{font-weight:500;font-size:14.5px}
+.hrow .sel{height:40px;width:100%}
+.prices{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.prices .fld input{height:42px}
+.faqi{display:grid;gap:8px;padding:14px;border-radius:12px;background:var(--bg-2);margin-bottom:10px}
+.faqi .top2{display:flex;gap:8px;align-items:center}
+.faqi .top2 .in{flex:1}
+.cimgs{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px}
+.cimg{display:grid;gap:8px;align-content:start}
+.cimg img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;background:var(--bg-2)}
+.cimg b{font-size:13.5px;font-weight:500}
+.cimg .acts{display:flex;gap:6px;flex-wrap:wrap}
+.cimg .b{min-height:36px;padding:0 12px;font-size:13.5px}
+.cimg.busy img{opacity:.4}
+.cbar{position:sticky;bottom:0;z-index:5;display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:0 -20px;padding:14px 20px max(14px,env(safe-area-inset-bottom));background:rgba(12,17,16,.92);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-top:1px solid var(--line)}
+@media(max-width:760px){.cgrid{grid-template-columns:1fr}.prices{grid-template-columns:repeat(2,minmax(0,1fr))}.hrow{grid-template-columns:70px minmax(0,1fr) minmax(0,1fr)}.hrow .sw{grid-column:2/-1}}
 </style>
 </head>
 <body>
@@ -283,6 +311,7 @@ dialog::backdrop{background:rgba(4,7,6,.65)}
     <button class="tab" role="tab" id="tb-p" aria-selected="true" aria-controls="t-p">מוצרים<small id="cntP"></small></button>
     <button class="tab" role="tab" id="tb-c" aria-selected="false" aria-controls="t-c">קטגוריות<small id="cntC"></small></button>
     <button class="tab" role="tab" id="tb-o" aria-selected="false" aria-controls="t-o" hidden>הזמנות<small id="cntO"></small></button>
+    <button class="tab" role="tab" id="tb-s" aria-selected="false" aria-controls="t-s" hidden>תוכן האתר</button>
   </div>
 </header>
 
@@ -309,6 +338,11 @@ dialog::backdrop{background:rgba(4,7,6,.65)}
   <section id="t-o" role="tabpanel" aria-labelledby="tb-o" hidden>
     <div class="bar"><div class="filters" id="oFilters" role="group" aria-label="סינון הזמנות" style="margin:0"></div><span style="flex:1"></span><button class="b ghost" id="oRefresh">רענון</button></div>
     <ul class="orders" id="orders"></ul>
+  </section>
+  <section id="t-s" role="tabpanel" aria-labelledby="tb-s" hidden>
+    <p class="hint" style="margin:0 0 16px">כאן משנים טקסטים, מחירים, שעות ותמונות באתר. העיצוב נשאר כמו שהוא. אחרי "פרסום התוכן לאתר" השינוי מופיע תוך חצי דקה בערך.</p>
+    <form id="cForm" novalidate autocomplete="off"></form>
+    <div class="cbar"><button class="b main" id="cPub" type="button" disabled>פרסום התוכן לאתר</button><button class="b ghost" id="cUndo" type="button" disabled>ביטול שינויים</button><span class="hint" id="cState" role="status"></span></div>
   </section>
 </main>
 <button class="b main fab" id="addM"><svg><use href="#i-plus"/></svg>מוצר חדש</button>
@@ -591,8 +625,8 @@ $('#cats').addEventListener('click', async e => {
 $('#catAdd').onsubmit = e => { e.preventDefault(); const v = $('#catNew').value.trim(); if (!v) return; if (D.cats.some(c => c.n === v)) { toast('כבר יש קטגוריה בשם הזה'); return; } D.cats.push({id: 'c' + Date.now().toString(36), n: v}); $('#catNew').value = ''; saveDraft(); toast('הקטגוריה נוספה'); };
 
 /* tabs */
-const tab = t => { view.tab = t; ['p', 'c', 'o'].forEach(k => { $('#tb-' + k).setAttribute('aria-selected', t === k); $('#t-' + k).hidden = t !== k; }); $('#addM').hidden = t !== 'p'; if (t === 'o') loadOrders(); };
-$('#tb-p').onclick = () => tab('p'); $('#tb-c').onclick = () => tab('c'); $('#tb-o').onclick = () => tab('o');
+const tab = t => { view.tab = t; ['p', 'c', 'o', 's'].forEach(k => { $('#tb-' + k).setAttribute('aria-selected', t === k); $('#t-' + k).hidden = t !== k; }); $('#addM').hidden = t !== 'p'; if (t === 'o') loadOrders(); if (t === 's') loadContent(); };
+$('#tb-p').onclick = () => tab('p'); $('#tb-c').onclick = () => tab('c'); $('#tb-o').onclick = () => tab('o'); $('#tb-s').onclick = () => tab('s');
 
 /* ---------- editor ---------- */
 let W = null, slugTouched = false, pendingImg = null, lastFocus = null;
@@ -870,6 +904,133 @@ $('#logout').onclick = async () => { if (sb) await sb.auth.signOut(); else try {
 
 const setMode = (m, label) => { mode = m; const c = $('#mode'); c.className = 'chip ' + m; c.querySelector('.l').textContent = label; c.title = label; };
 
+/* ---------- site content: texts, prices, hours, images (תוכן האתר) ---------- */
+const CDEF = {"text": {"hero_lead": "סדנאות פאזלים תלת־ממדיים המשלבות הרכבה אישית במסגרת קבוצתית, ומותאמות לאירועים רבי משתתפים: ימי הולדת, ימי גיבוש ומפגשים משפחתיים.", "acts_lead": "בכל סדנה מרכיבים דגמים תלת־ממדיים שתוכננו והודפסו בסטודיו. כל משתתף מקבל דף, פותר ומסמן עליו כל דגם שהצליח להרכיב. הסדנה מותאמת לסוג האירוע:", "card1_t": "סדנאות לילדים וימי הולדת", "card1_p": "החוגגים והחברים פותרים יחד, וההורים מצטרפים ללא תשלום.", "card2_t": "משפחה מורחבת", "card2_p": "שלושה דורות סביב שולחן אחד, ודגם שמתאים לכל גיל.", "card3_t": "ימי גיבוש", "card3_p": "משימות פתרון בקבוצות קטנות. כצוות, מגלים מי מוביל ומי מוצא את החתיכה החסרה.", "card4_t": "סדנה אצלכם בבית", "card4_p": "בועז מגיע עם כל הציוד, כולל הקרנה למסך שלכם. מ־5 משתתפים, במרכז, בשרון, בשפלה ובירושלים.", "book_lead": "בהזמנה המקוונת שולחים הודעה ומפרטים בה את מספר המשתתפים ואת סוג האירוע (יום הולדת, יום גיבוש וכו׳), ובתשובה מתקבלת רשימת מועדים פנויים. אחרי בחירת התאריך המועדף, הוא נשמר ביומן ונקבעת שיחת תיאום.", "rec_quote": "״תודה על שיתוף הפעולה, על הכיף, הלימוד והאירוח הנדיב.״", "rec_by": "נתיבי איילון", "rec_note": "מתוך תעודת ההוקרה · נובמבר 2026", "place_lead": "הסטודיו הוא הבית של הפאזלים. כאן עומדות מדפסות התלת־ממד, וכאן כל דגם משורטט, מודפס ונבדק עד שהוא מוכן. באותו מקום נמצא גם חלל הסדנאות: חדר נוח שתוכנן במיוחד לכך, עם שולחנות שסביבם הקבוצה יושבת יחד ופותרת.", "maker_p1": "הדרך שלי התחילה בעיצוב תעשייתי, בעבודה עם מתכת ועם תבניות לייצור. שם למדתי לחשוב במידות, בקווים ובצורות.", "maker_p2": "היום אני הופך עקרונות הנדסיים למשחק. כל דגם נבנה סביב סיפור או רגע מהחיים, ומתורגם לחלקים שצריך לגלות איך הם מתחברים זה לזה.", "maker_p3": "בסדנאות אני מלווה את המשתתפים בעצמי. בשבילי זו הזדמנות להעביר הלאה את מה שלמדתי לאורך השנים, ולראות את הסיפוק על פניהם כשהדגם נסגר.", "puz_lead": "כל פאזל מתוכנן ומודפס בתלת־ממד, ואין שניים זהים: לכל אחד צורה, נושא ורמת קושי משלו. האוסף כולל דגמים דו־ממדיים ותלת־ממדיים במגוון נושאים, כך שכל משתתף, בכל גיל, מרכיב את מה שמתאים לו.", "step1_t": "רעיון", "step1_p": "כל פאזל מתחיל בשרטוט", "step2_t": "הדפסה בתלת־ממד", "step2_p": "החלקים מודפסים בסטודיו", "step3_t": "בדיקה", "step3_p": "פירוק, הרכבה ובקרת איכות", "step4_t": "לשולחן", "step4_p": "הפאזל מצטרף לסדנה!", "directions": "קומה ב׳, מעל מאפיית המשפחה ומתחם VR-FUN. עלייה במדרגות, אין מעלית"}, "images": {"img_band": "img/studio-room.webp", "img_card1": "img/o-kids.webp", "img_card2": "img/o-hands.webp", "img_card3": "img/o-team.webp", "img_card4": "img/o-family.webp", "img_maker": "img/boaz-cube.webp", "img_portrait": "img/boaz-portrait.webp", "img_shop": "img/shop-hero.webp", "img_rec": "img/rec-ayalon.webp"}, "faq": [{"q": "צריך להזמין מראש?", "a": "כן. כל הפעילויות בהזמנה מראש. הכי מהיר דרך עוזר ההזמנות: רואים מיד מועדים פנויים מהיומן של בועז, מקבלים מחיר ושומרים את המועד. לשאלות אפשר תמיד לכתוב לבועז בוואטסאפ."}, {"q": "כמה זה עולה?", "a": "{מחיר עד 10} ₪ למשתתף בקבוצה של 5 עד 10, ו־{מחיר 11-20} ₪ למשתתף בקבוצה של 11 עד 20. כיבוד ממאפיית המשפחה בתוספת {כיבוד} ₪."}, {"q": "אפשר לשלם באתר?", "a": "כן. בסוף השיחה עם עוזר ההזמנות מקבלים מחיר מדויק ומשלמים מקדמה של {מקדמה} ₪ בתשלום מאובטח: אשראי, Bit, Apple Pay או Google Pay. המועד ננעל ביומן של בועז, ואת היתרה משלמים ביום הסדנה."}, {"q": "איפה הסטודיו נמצא?", "a": "במתחם מתן, רחוב היצירה 1 בראש העין, קומה ב׳, מעל מאפיית המשפחה ומתחם VR-FUN."}, {"q": "יש מעלית?", "a": "לא. הסדנה בקומה ב׳ והעלייה במדרגות בלבד. אם קשה לכם לעלות, בועז יכול להגיע אליכם עם המזוודות."}, {"q": "בועז מגיע גם אלינו הביתה או למשרד?", "a": "כן. בסדנה אצלכם בועז מגיע עם מזוודות הפאזלים, יושבים סביב שולחן ומקרינים את הפתרונות על המסך שלכם. מחיר הנסיעה נקבע לפי המיקום. הסטודיו עצמו בראש העין, דקות מפתח תקווה, אלעד, שוהם וכפר סבא."}, {"q": "מתאים לכל הגילאים?", "a": "כן. במזוודות יש פאזלים קלים לילדים לצד פאזלים שמאתגרים מבוגרים, ובועז מתאים את המזוודה לקבוצה."}, {"q": "אפשר להגיע בסוף השבוע?", "a": "כן. בשישי בין 10:00 ל־15:00 ובמוצאי שבת בין 19:00 ל־22:00. בימי שני הסטודיו פתוח רק עד 14:00."}], "prices": {"p10": 120, "p20": 100, "food": 20, "dep": 300}, "hours": [[10, 22], [10, 14], [10, 22], [10, 22], [10, 22], [10, 15], [19, 22]], "phone": "054-227-4480", "email": "boazmatan@gmail.com"};
+const CGROUPS = [
+  ['פרטי העסק', 'מופיעים בכל האתר, בכפתורי הוואטסאפ ובקישורי החיוג.', [['phone', 'טלפון', 0, 1], ['email', 'מייל', 0, 1], ['directions', 'איך מגיעים', 1]]],
+  ['עמוד הבית: פתיח וסדנאות', '', [['hero_lead', 'פתיח מתחת לכותרת הראשית', 1], ['acts_lead', 'סוגי הסדנאות: טקסט פתיחה', 1], ['card1_t', 'כרטיס 1: כותרת'], ['card1_p', 'כרטיס 1: טקסט', 1], ['card2_t', 'כרטיס 2: כותרת'], ['card2_p', 'כרטיס 2: טקסט', 1], ['card3_t', 'כרטיס 3: כותרת'], ['card3_p', 'כרטיס 3: טקסט', 1], ['card4_t', 'כרטיס 4: כותרת'], ['card4_p', 'כרטיס 4: טקסט', 1]]],
+  ['הזמנה והמלצה', '', [['book_lead', 'הזמנה: טקסט', 1], ['rec_quote', 'המלצה: ציטוט', 1], ['rec_by', 'המלצה: מאת'], ['rec_note', 'המלצה: שורה קטנה']]],
+  ['המקום ונעים להכיר', 'שלוש הפסקאות של "נעים להכיר" מופיעות גם בעמוד האודות.', [['place_lead', 'המקום: טקסט', 1], ['maker_p1', 'נעים להכיר: פסקה 1', 1], ['maker_p2', 'נעים להכיר: פסקה 2', 1], ['maker_p3', 'נעים להכיר: פסקה 3', 1]]],
+  ['הפאזלים ושלבי העבודה', 'השלבים מופיעים גם בעמוד האודות.', [['puz_lead', 'הפאזלים: טקסט', 1], ['step1_t', 'שלב 1: כותרת'], ['step1_p', 'שלב 1: טקסט'], ['step2_t', 'שלב 2: כותרת'], ['step2_p', 'שלב 2: טקסט'], ['step3_t', 'שלב 3: כותרת'], ['step3_p', 'שלב 3: טקסט'], ['step4_t', 'שלב 4: כותרת'], ['step4_p', 'שלב 4: טקסט']]]
+];
+const CIMGS = {img_band: 'תמונה רחבה מתחת לפתיח', img_card1: 'כרטיס 1 (ימי הולדת)', img_card2: 'כרטיס 2 (משפחה)', img_card3: 'כרטיס 3 (ימי גיבוש)', img_card4: 'כרטיס 4 (אצלכם)', img_maker: 'נעים להכיר', img_portrait: 'עמוד האודות', img_shop: 'ראש עמוד החנות', img_rec: 'תעודת ההמלצה'};
+const CDAYS = ['ראשון', 'שני', 'שלישי', 'רביעי', 'חמישי', 'שישי', 'מוצאי שבת'];
+const CPR = [['p10', 'למשתתף, 5 עד 10'], ['p20', 'למשתתף, 11 עד 20'], ['food', 'תוספת כיבוד'], ['dep', 'מקדמה']];
+let CW = null, CSAVED = null, cDirty = false, cLoading = null;
+
+const cURL = p => SUPA.url + '/storage/v1/object/public/site/' + p;
+const cImgSrc = u => /^https?:/.test(u) ? u : BASE + u;
+const cMerge = saved => {
+  const w = clone(CDEF);
+  if (saved.text) Object.keys(saved.text).forEach(k => { if (k in w.text && typeof saved.text[k] === 'string') w.text[k] = saved.text[k]; });
+  if (saved.images) Object.keys(saved.images).forEach(k => { if (k in w.images && typeof saved.images[k] === 'string') w.images[k] = saved.images[k]; });
+  if (saved.prices) Object.assign(w.prices, saved.prices);
+  if (Array.isArray(saved.hours) && saved.hours.length === 7) w.hours = saved.hours;
+  if (Array.isArray(saved.faq) && saved.faq.length) w.faq = saved.faq;
+  if (typeof saved.phone === 'string') w.phone = saved.phone;
+  if (typeof saved.email === 'string') w.email = saved.email;
+  return w;
+};
+async function loadContent(force) {
+  if (!sb) return;
+  if (CW && !force) return;
+  if (cLoading) return cLoading;
+  $('#cForm').innerHTML = '<p class="hint">טוען…</p>';
+  cLoading = (async () => {
+    let saved = {};
+    try { const r = await fetch(cURL('content.json?t=' + Date.now()), {cache: 'no-store'}); if (r.ok) saved = await r.json(); } catch (e) {}
+    CSAVED = saved; CW = cMerge(saved); cRender(); cSetDirty(false);
+  })();
+  try { await cLoading; } finally { cLoading = null; }
+}
+const hourOpts = v => Array.from({length: 25}, (_, h) => `<option value="${h}"${h === v ? ' selected' : ''}>${String(h).padStart(2, '0')}:00</option>`).join('');
+function cRender() {
+  const T = CW.text, val = k => k === 'phone' ? CW.phone : k === 'email' ? CW.email : T[k];
+  const field = ([k, label, multi, ltr]) => {
+    const v = esc(val(k)), changed = val(k) !== (k === 'phone' ? CDEF.phone : k === 'email' ? CDEF.email : CDEF.text[k]) ? ' changed' : '';
+    return `<label class="ct${multi ? ' full' : ''}">${esc(label)}${multi ? `<textarea class="in${changed}" data-k="${k}" rows="3" maxlength="900">${v}</textarea>` : `<input class="in${changed}" data-k="${k}" value="${v}" maxlength="160"${ltr ? ' dir="ltr" style="text-align:right"' : ''}${k === 'phone' ? ' inputmode="tel"' : k === 'email' ? ' type="email"' : ''}>`}</label>`;
+  };
+  let h = CGROUPS.map(([t, hint, fs], gi) => `<section class="cs"><h3>${esc(t)}</h3>${hint ? `<p class="hint">${esc(hint)}</p>` : ''}<div class="cgrid">${fs.map(field).join('')}</div></section>` + (gi === 0 ? cHoursPrices() : '')).join('');
+  h += `<section class="cs"><h3>שאלות נפוצות</h3><p class="hint">בעמוד הסדנאות. בתוך תשובה אפשר לכתוב {מחיר עד 10}, {מחיר 11-20}, {כיבוד} או {מקדמה}, והמחיר העדכני ייכנס לבד.</p><div id="faqL">${CW.faq.map(cFaqItem).join('')}</div><button class="b ghost" type="button" id="faqAdd"><svg><use href="#i-plus"/></svg>שאלה חדשה</button></section>`;
+  h += `<section class="cs"><h3>תמונות</h3><p class="hint">מומלץ תמונה לרוחב, ברורה ומוארת. התמונה מוקטנת לבד לפני ההעלאה.</p><div class="cimgs">${Object.keys(CIMGS).map(k => `<div class="cimg" data-img="${k}"><img src="${esc(cImgSrc(CW.images[k]))}" alt=""><b>${esc(CIMGS[k])}</b><div class="acts"><label class="b ghost">החלפה<input type="file" accept="image/*" hidden data-up="${k}"></label>${CW.images[k] !== CDEF.images[k] ? `<button class="b ghost" type="button" data-reset="${k}">למקורית</button>` : ''}</div></div>`).join('')}</div></section>`;
+  $('#cForm').innerHTML = h;
+}
+function cHoursPrices() {
+  const rows = CDAYS.map((d, i) => { const x = CW.hours[i]; const closed = x === null; const [o, c] = closed ? [10, 22] : x;
+    return `<div class="hrow" data-day="${i}"><b>${d}</b><select class="sel" data-h="o" aria-label="${d}: פתיחה"${closed ? ' disabled' : ''}>${hourOpts(o)}</select><select class="sel" data-h="c" aria-label="${d}: סגירה"${closed ? ' disabled' : ''}>${hourOpts(c)}</select><label class="sw"><input type="checkbox" data-h="x"${closed ? ' checked' : ''}>סגור</label></div>`; }).join('');
+  const pr = CPR.map(([k, l]) => `<label class="fld"><span>${l}</span><input data-p="${k}" inputmode="numeric" value="${esc(CW.prices[k])}"></label>`).join('');
+  return `<section class="cs"><h3>שעות פתיחה</h3><p class="hint">משפיעות גם על המועדים שעוזר ההזמנות מציע. שבת עצמה תמיד סגורה.</p>${rows}</section>
+  <section class="cs"><h3>מחירים</h3><p class="hint">מתעדכנים במחירון, בכרטיסי הסדנאות, בעוזר ההזמנות ובתשלום. בכל מקום אחר שבו כתבתם מחיר בטקסט חופשי, צריך לעדכן אותו ידנית.</p><div class="prices">${pr}</div></section>`;
+}
+const cFaqItem = f => `<div class="faqi"><div class="top2"><input class="in" data-fq value="${esc(f.q)}" placeholder="השאלה" maxlength="140"><button class="ib" type="button" data-fdel aria-label="מחיקת השאלה"><svg><use href="#i-trash"/></svg></button></div><textarea class="in" data-fa rows="3" placeholder="התשובה" maxlength="900">${esc(f.a)}</textarea></div>`;
+function cCollect() {
+  const w = clone(CW);
+  $$('#cForm [data-k]').forEach(el => { const k = el.dataset.k, v = el.value.replace(/\r/g, '').trim(); if (k === 'phone') w.phone = v; else if (k === 'email') w.email = v; else w.text[k] = v; });
+  $$('#cForm [data-p]').forEach(el => { w.prices[el.dataset.p] = el.value.trim(); });
+  w.hours = $$('#cForm .hrow').map(r => r.querySelector('[data-h=x]').checked ? null : [+r.querySelector('[data-h=o]').value, +r.querySelector('[data-h=c]').value]);
+  w.faq = $$('#cForm .faqi').map(f => ({q: f.querySelector('[data-fq]').value.trim(), a: f.querySelector('[data-fa]').value.replace(/\r/g, '').trim()})).filter(f => f.q);
+  return w;
+}
+function cCheck(w) {
+  for (const [k, l] of CPR) { const n = Number(w.prices[k]); if (!/^\d{1,5}$/.test(String(w.prices[k])) ) return `"${l}" צריך להיות מספר שלם`; w.prices[k] = n; }
+  if (w.prices.dep > w.prices.p10 * 5) return 'המקדמה גבוהה ממחיר הסדנה הקטנה ביותר';
+  for (let i = 0; i < 7; i++) { const x = w.hours[i]; if (x && !(x[0] < x[1])) return `ביום ${CDAYS[i]} שעת הסגירה צריכה להיות אחרי שעת הפתיחה`; if (x && x[1] - x[0] < 3) return `ביום ${CDAYS[i]} צריך לפחות 3 שעות פתיחה, כדי שתיכנס סדנה של שעתיים`; }
+  if (!/^0\d{8,9}$/.test(w.phone.replace(/\D/g, ''))) return 'מספר הטלפון לא תקין';
+  if (!/^[^\s@<>"']+@[^\s@<>"']+\.[^\s@<>"']+$/.test(w.email)) return 'כתובת המייל לא תקינה';
+  for (const k of Object.keys(CDEF.text)) if (!w.text[k]) return 'יש שדה טקסט ריק. אפשר להחזיר אותו לנוסח המקורי עם "ביטול שינויים"';
+  return '';
+}
+const cSparse = w => {
+  const o = {v: 1, saved: new Date().toISOString()};
+  const t = {}; Object.keys(CDEF.text).forEach(k => { if (w.text[k] !== CDEF.text[k]) t[k] = w.text[k]; }); if (Object.keys(t).length) o.text = t;
+  const im = {}; Object.keys(CDEF.images).forEach(k => { if (w.images[k] !== CDEF.images[k]) im[k] = w.images[k]; }); if (Object.keys(im).length) o.images = im;
+  if (JSON.stringify(w.prices) !== JSON.stringify(CDEF.prices)) o.prices = w.prices;
+  if (JSON.stringify(w.hours) !== JSON.stringify(CDEF.hours)) o.hours = w.hours;
+  if (JSON.stringify(w.faq) !== JSON.stringify(CDEF.faq)) o.faq = w.faq;
+  if (w.phone !== CDEF.phone) o.phone = w.phone;
+  if (w.email !== CDEF.email) o.email = w.email;
+  return o;
+};
+function cSetDirty(d) { cDirty = d; $('#cPub').disabled = !d; $('#cUndo').disabled = !d; $('#cState').textContent = d ? 'יש שינויים שעוד לא פורסמו' : (CSAVED && CSAVED.saved ? 'פורסם לאחרונה ' + new Date(CSAVED.saved).toLocaleString('he-IL', {dateStyle: 'short', timeStyle: 'short'}) : ''); }
+$('#cForm').addEventListener('input', e => {
+  cSetDirty(true);
+  if (e.target.dataset.h === 'x') { const r = e.target.closest('.hrow'); r.querySelectorAll('select').forEach(s => s.disabled = e.target.checked); }
+});
+$('#cForm').addEventListener('click', e => {
+  if (e.target.closest('#faqAdd')) { $('#faqL').insertAdjacentHTML('beforeend', cFaqItem({q: '', a: ''})); $('#faqL .faqi:last-child [data-fq]').focus(); cSetDirty(true); }
+  const del = e.target.closest('[data-fdel]'); if (del) { del.closest('.faqi').remove(); cSetDirty(true); }
+  const rs = e.target.closest('[data-reset]'); if (rs) { CW = cCollect(); CW.images[rs.dataset.reset] = CDEF.images[rs.dataset.reset]; cRender(); cSetDirty(true); }
+});
+const cShrink = async file => {
+  const bmp = await createImageBitmap(file), k = Math.min(1, 2000 / Math.max(bmp.width, bmp.height));
+  const c = document.createElement('canvas'); c.width = Math.round(bmp.width * k); c.height = Math.round(bmp.height * k);
+  c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
+  return await new Promise(r => c.toBlob(r, 'image/webp', .86)) || await new Promise(r => c.toBlob(r, 'image/jpeg', .88));
+};
+$('#cForm').addEventListener('change', async e => {
+  const k = e.target.dataset.up; if (!k || !e.target.files[0]) return;
+  const box = e.target.closest('.cimg'); box.classList.add('busy');
+  try {
+    const blob = await cShrink(e.target.files[0]), ext = blob.type === 'image/webp' ? 'webp' : 'jpg', path = `content/${k}-${Date.now()}.${ext}`;
+    const up = await sb.storage.from('site').upload(path, blob, {cacheControl: '31536000', contentType: blob.type});
+    if (up.error) throw up.error;
+    CW = cCollect(); CW.images[k] = cURL(path); cRender(); cSetDirty(true); toast('התמונה עלתה. עכשיו לוחצים "פרסום התוכן לאתר"');
+  } catch (err) { console.error(err); box.classList.remove('busy'); toast('ההעלאה לא הצליחה. נסו תמונה אחרת'); }
+});
+$('#cUndo').onclick = () => { CW = cMerge(CSAVED || {}); cRender(); cSetDirty(false); };
+$('#cPub').onclick = async () => {
+  const w = cCollect(), err = cCheck(w);
+  if (err) { toast(err); return; }
+  const b = $('#cPub'); b.disabled = true; $('#cState').textContent = 'מפרסם…';
+  const sp = cSparse(w), js = JSON.stringify(sp);
+  try {
+    const a = await siteFile('content.json', js, 'application/json'); if (a.error) throw a.error;
+    const c = await siteFile('content.js', 'window.BZ_CONTENT=' + js.replace(/</g, '\\u003c') + ';', 'text/javascript'); if (c.error) throw c.error;
+    CSAVED = sp; CW = cMerge(sp); cRender(); cSetDirty(false); toast('פורסם. האתר יתעדכן תוך חצי דקה');
+  } catch (e) { console.error(e); b.disabled = false; $('#cState').textContent = 'הפרסום לא הצליח. נסו שוב'; }
+};
+addEventListener('beforeunload', e => { if (cDirty) { e.preventDefault(); e.returnValue = ''; } });
+
 /* ---------- boot ---------- */
 (async () => {
   let session = null;
@@ -881,7 +1042,7 @@ const setMode = (m, label) => { mode = m; const c = $('#mode'); c.className = 'c
       if (error) throw error;
       pub = {...row.data, rev: row.rev};
     } catch (e) { console.error(e); document.body.innerHTML = '<p style="padding:40px;text-align:center">אין חיבור לשרת החנות כרגע. נסו לרענן בעוד רגע.</p>'; return; }
-    setMode('live', 'מחובר לאתר'); $('#logout').hidden = false; $('#em').hidden = false; $('#em').required = true; $('#tb-o').hidden = false;
+    setMode('live', 'מחובר לאתר'); $('#logout').hidden = false; $('#em').hidden = false; $('#em').required = true; $('#tb-o').hidden = false; $('#tb-s').hidden = false;
     const {data: s} = await sb.auth.getSession();
     const isA = s.session ? (await sb.rpc('is_admin')).data : false;
     if (!isA) showLogin(); else loadOrders();
