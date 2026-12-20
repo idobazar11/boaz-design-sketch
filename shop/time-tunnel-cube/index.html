@@ -842,6 +842,26 @@ html.a11y-still *,html.a11y-still *::before,html.a11y-still *::after{animation:n
 
 .dl-row{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:26px}.dl-row span{color:var(--mute);font-size:15px}
 
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:4px 0 8px}
+.nums div{border-top:1px solid var(--ink);padding-top:12px;display:grid;gap:2px}
+.nums b{font-size:clamp(20px,1.9vw,28px);white-space:nowrap;font-weight:800;line-height:1.1;letter-spacing:-.02em;unicode-bidi:isolate;text-align:right}
+.nums span{font-size:14px;color:var(--mute)}
+.steps4{list-style:none;padding:0;margin:clamp(44px,5vw,72px) 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.steps4 li{border:1px solid var(--ink);border-radius:var(--r);padding:24px;background:#fff;transition:transform .5s var(--ease)}
+.steps4 li:hover{transform:translateY(-4px)}
+.steps4 small{font-size:14px;color:var(--blue);font-weight:600}
+.steps4 h3{font-size:24px;margin:8px 0 6px;letter-spacing:-.02em}
+.steps4 p{margin:0;color:var(--mute);font-size:16px}
+.intro{display:grid;gap:12px}
+.maker-ph{margin:0;aspect-ratio:4/5;width:100%;max-width:520px;justify-self:center;box-shadow:0 40px 80px -46px rgba(17,17,17,.45)}
+.maker-ph img{object-position:50% 20%}
+.stack figure.me{aspect-ratio:3/4;width:54%}
+.stack figure.me img{object-position:50% 15%}
+@media(max-width:860px){.maker .copy{order:2}.maker-ph{max-width:420px}}
+.intro .lead{font-size:clamp(16.5px,1.25vw,19px)}
+@media(max-width:1000px){.steps4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.steps4{gap:10px}.steps4 li{padding:18px}.steps4 h3{font-size:19px}.nums{gap:10px}.nums b{font-size:20px}}
+
 /* ===== light theme (Boaz's reference) ===== */
 .band{background:#fff}
 .band.tone-b{background:var(--bg-2)}
@@ -869,21 +889,6 @@ html.a11y-still *,html.a11y-still *::before,html.a11y-still *::after{animation:n
 .pz.hl small,.faq p a,.doc a,.doc .lnk,.a11y a,.pd .tag{color:var(--blue)}
 .step::before{color:var(--blue)}
 .hours tr.today td:first-child::after{color:#c2412d}
-
-.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:4px 0 8px}
-.nums div{border-top:1px solid var(--ink);padding-top:12px;display:grid;gap:2px}
-.nums b{font-size:clamp(20px,1.9vw,28px);white-space:nowrap;font-weight:800;line-height:1.1;letter-spacing:-.02em;unicode-bidi:isolate;text-align:right}
-.nums span{font-size:14px;color:var(--mute)}
-.steps4{list-style:none;padding:0;margin:clamp(44px,5vw,72px) 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
-.steps4 li{border:1px solid var(--ink);border-radius:var(--r);padding:24px;background:#fff;transition:transform .5s var(--ease)}
-.steps4 li:hover{transform:translateY(-4px)}
-.steps4 small{font-size:14px;color:var(--blue);font-weight:600}
-.steps4 h3{font-size:24px;margin:8px 0 6px;letter-spacing:-.02em}
-.steps4 p{margin:0;color:var(--mute);font-size:16px}
-.intro{display:grid;gap:12px}
-.intro .lead{font-size:clamp(16.5px,1.25vw,19px)}
-@media(max-width:1000px){.steps4{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:520px){.steps4{gap:10px}.steps4 li{padding:18px}.steps4 h3{font-size:19px}.nums{gap:10px}.nums b{font-size:20px}}
 </style>
 </head>
 <body>
@@ -985,12 +990,24 @@ html.a11y-still *,html.a11y-still *::before,html.a11y-still *::after{animation:n
         <span class="kicker">המקום</span>
         <h2 class="h2">סטודיו לתכנון,<br>חדר לסדנה.</h2>
         <p class="lead">הסטודיו הוא הבית של הפאזלים. כאן עומדות מדפסות התלת־ממד, וכאן כל דגם משורטט, מודפס ונבדק עד שהוא מוכן. באותו מקום נמצא גם חלל הסדנאות: חדר נוח שתוכנן במיוחד לכך, עם שולחנות שסביבם הקבוצה יושבת יחד ופותרת.</p>
-        <div class="btns"><a class="btn b-line" href="/contact">איך מגיעים</a><a class="btn b-line" href="/about">להכיר את בועז</a></div>
+        <a class="btn b-line" href="/contact">איך מגיעים</a>
       </div>
     </div>
   </section>
 
-  <section class="band tone-a">
+  <section class="band tone-a" id="maker">
+    <div class="wrap split maker">
+      <div class="copy rv">
+        <span class="kicker">המעצב</span>
+        <h2 class="h2">נעים להכיר,<br>בועז מתן.</h2>
+        <div class="intro"><p class="lead">הדרך שלי התחילה בעיצוב תעשייתי, בעבודה עם מתכת ועם תבניות לייצור. שם למדתי לחשוב במידות, בקווים ובצורות.</p><p class="lead">היום אני הופך עקרונות הנדסיים למשחק. כל דגם נבנה סביב סיפור או רגע מהחיים, ומתורגם לחלקים שצריך לגלות איך הם מתחברים זה לזה.</p><p class="lead">בסדנאות אני מלווה את המשתתפים בעצמי. בשבילי זו הזדמנות להעביר הלאה את מה שלמדתי לאורך השנים, ולראות את הסיפוק על פניהם כשהדגם נסגר.</p></div>
+        <div class="btns"><a class="btn b-main" href="/book">להזמנת סדנה</a><a class="btn b-line" href="/about">עוד עליי</a></div>
+      </div>
+      <figure class="photo maker-ph rv"><img src="/img/boaz-cube.webp" alt="בועז מתן בחולצת BO AZ DESIGN, מחזיק פאזל קובייה שתכנן והדפיס" loading="lazy" width="960" height="1200"></figure>
+    </div>
+  </section>
+
+  <section class="band tone-b">
     <div class="atmo" aria-hidden="true"><i></i><i></i></div>
     <div class="wrap cases-t">
       <div class="copy rv">
@@ -1011,7 +1028,7 @@ html.a11y-still *,html.a11y-still *::before,html.a11y-still *::after{animation:n
     </ol></div>
   </section>
 
-  <section class="band b2 tone-b">
+  <section class="band b2 tone-a">
     <div class="wrap">
       <div class="sec-head rv"><div><span class="kicker">החנות</span><h2 class="h2">מהסטודיו הביתה.</h2></div><a class="btn b-line" href="/shop">לכל המוצרים</a></div>
       <div class="rail rv" id="rail" tabindex="0" aria-label="מוצרים נבחרים"></div>
@@ -1019,7 +1036,7 @@ html.a11y-still *,html.a11y-still *::before,html.a11y-still *::after{animation:n
   </section>
 
 
-  <section class="band cream tone-a">
+  <section class="band cream tone-b">
     <div class="wrap visit">
       <div class="copy rv">
         <span class="kicker">הסטודיו</span>
@@ -1134,7 +1151,7 @@ html.a11y-still *,html.a11y-still *::before,html.a11y-still *::after{animation:n
     <img class="bg" src="/img/o-hands.webp" alt="">
     <div class="wrap">
       <div class="txt"><div class="crumbs"><a href="/">בית</a> / אודות</div><h1 class="h1">נעים להכיר,<br><span class="grad">בועז מתן</span>.</h1><div class="intro"><p class="lead">הדרך שלי התחילה בעיצוב תעשייתי, בעבודה עם מתכת ועם תבניות לייצור. שם למדתי לחשוב במידות, בקווים ובצורות.</p><p class="lead">היום אני הופך עקרונות הנדסיים למשחק. כל דגם נבנה סביב סיפור או רגע מהחיים, ומתורגם לחלקים שצריך לגלות איך הם מתחברים זה לזה.</p><p class="lead">בסדנאות אני מלווה את המשתתפים בעצמי. בשבילי זו הזדמנות להעביר הלאה את מה שלמדתי לאורך השנים, ולראות את הסיפוק על פניהם כשהדגם נסגר.</p></div><div class="btns"><a class="btn b-main" href="/workshops">לסדנאות</a><a class="btn b-line" href="/shop">לחנות</a></div></div>
-      <div class="stack" aria-hidden="true"><figure><img src="/img/o-family.webp" alt="" loading="lazy"></figure><figure><img src="/img/o-boy.webp" alt="" loading="lazy"></figure></div>
+      <div class="stack" aria-hidden="true"><figure class="me"><img src="/img/boaz-portrait.webp" alt=""></figure><figure><img src="/img/o-boy.webp" alt="" loading="lazy"></figure></div>
     </div>
   </div>
   <section class="band cream tone-a"><div class="wrap">
