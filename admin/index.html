@@ -244,6 +244,11 @@ dialog::backdrop{background:rgba(4,7,6,.65)}
 .st.paid{background:var(--mustard);color:#1a1408}
 .st.ready{background:rgba(159,208,224,.16);color:var(--sky)}
 .st.collected{background:rgba(127,207,154,.14);color:var(--ok)}
+.bk-when{display:flex;gap:6px 10px;flex-wrap:wrap;align-items:baseline;font-size:15px}
+.bk-when b{font-size:17px;color:var(--text)}
+.bk-money{display:flex;gap:6px 18px;flex-wrap:wrap;font-size:14px;color:var(--mute)}
+.bk-money b{color:var(--mustard);font-family:var(--mono)}
+.ord.past{opacity:.72}
 .st.review,.st.failed,.st.cancelled{background:rgba(226,115,93,.16);color:#f0a291}
 .toast{position:fixed;z-index:70;left:50%;bottom:max(22px,env(safe-area-inset-bottom));transform:translate(-50%,20px);opacity:0;padding:11px 18px;border-radius:999px;background:var(--text);color:var(--bg);font-weight:500;font-size:14.5px;transition:.3s var(--ease);pointer-events:none;max-width:calc(100% - 32px);text-align:center}
 .toast.on{transform:translate(-50%,0);opacity:1}
@@ -329,6 +334,7 @@ dialog::backdrop{background:rgba(4,7,6,.65)}
     <button class="tab" role="tab" id="tb-p" aria-selected="true" aria-controls="t-p">מוצרים<small id="cntP"></small></button>
     <button class="tab" role="tab" id="tb-c" aria-selected="false" aria-controls="t-c">קטגוריות<small id="cntC"></small></button>
     <button class="tab" role="tab" id="tb-o" aria-selected="false" aria-controls="t-o" hidden>הזמנות<small id="cntO"></small></button>
+    <button class="tab" role="tab" id="tb-b" aria-selected="false" aria-controls="t-b" hidden>סדנאות<small id="cntB"></small></button>
     <button class="tab" role="tab" id="tb-s" aria-selected="false" aria-controls="t-s" hidden>תוכן האתר</button>
   </div>
 </header>
@@ -356,6 +362,11 @@ dialog::backdrop{background:rgba(4,7,6,.65)}
   <section id="t-o" role="tabpanel" aria-labelledby="tb-o" hidden>
     <div class="bar"><div class="filters" id="oFilters" role="group" aria-label="סינון הזמנות" style="margin:0"></div><span style="flex:1"></span><button class="b ghost" id="oRefresh">רענון</button></div>
     <ul class="orders" id="orders"></ul>
+  </section>
+  <section id="t-b" role="tabpanel" aria-labelledby="tb-b" hidden>
+    <div class="bar"><div class="filters" id="bFilters" role="group" aria-label="סינון סדנאות" style="margin:0"></div><span style="flex:1"></span><button class="b ghost" id="bRefresh">רענון</button></div>
+    <p class="hint" style="margin:-4px 0 14px">כל סדנה שנסגרה בבוט באתר עם מקדמה. היא נכנסת גם ליומן של בועז, ונשלח עליה מייל.</p>
+    <ul class="orders" id="bookings"></ul>
   </section>
   <section id="t-s" role="tabpanel" aria-labelledby="tb-s" hidden>
     <p class="hint" style="margin:0 0 16px">כאן משנים טקסטים, מחירים, שעות ותמונות באתר. העיצוב נשאר כמו שהוא. אחרי "פרסום התוכן לאתר" השינוי מופיע תוך חצי דקה בערך.</p>
@@ -663,8 +674,8 @@ $('#cats').addEventListener('click', async e => {
 $('#catAdd').onsubmit = e => { e.preventDefault(); const v = $('#catNew').value.trim(); if (!v) return; if (D.cats.some(c => c.n === v)) { toast('כבר יש קטגוריה בשם הזה'); return; } D.cats.push({id: 'c' + Date.now().toString(36), n: v}); $('#catNew').value = ''; saveDraft(); toast('הקטגוריה נוספה'); };
 
 /* tabs */
-const tab = t => { view.tab = t; ['p', 'c', 'o', 's'].forEach(k => { $('#tb-' + k).setAttribute('aria-selected', t === k); $('#t-' + k).hidden = t !== k; }); $('#addM').hidden = t !== 'p'; if (t === 'o') loadOrders(); if (t === 's') loadContent(); };
-$('#tb-p').onclick = () => tab('p'); $('#tb-c').onclick = () => tab('c'); $('#tb-o').onclick = () => tab('o'); $('#tb-s').onclick = () => tab('s');
+const tab = t => { view.tab = t; ['p', 'c', 'o', 's', 'b'].forEach(k => { $('#tb-' + k).setAttribute('aria-selected', t === k); $('#t-' + k).hidden = t !== k; }); $('#addM').hidden = t !== 'p'; if (t === 'o') loadOrders(); if (t === 'b') loadBookings(); if (t === 's') loadContent(); };
+$('#tb-p').onclick = () => tab('p'); $('#tb-c').onclick = () => tab('c'); $('#tb-o').onclick = () => tab('o'); $('#tb-b').onclick = () => tab('b'); $('#tb-s').onclick = () => tab('s');
 
 /* ---------- editor ---------- */
 let W = null, slugTouched = false, G = [], lastFocus = null;
@@ -957,6 +968,58 @@ $('#orders').onclick = async e => {
   orders.find(o => o.id === id).status = st; renderOrders(); toast('עודכן');
 };
 
+/* workshops booked through the site */
+const B_ST = {hold: 'ממתינה למקדמה', paid: 'מקדמה שולמה', review: 'לבדוק', done: 'התקיימה', expired: 'לא שולמה', cancelled: 'בוטלה', failed: 'לא הושלמה'};
+const B_CLS = {hold: '', paid: 'paid', review: 'review', done: 'collected', expired: 'cancelled', cancelled: 'cancelled', failed: 'failed'};
+const todayMs = () => { const d = new Date(); d.setHours(0, 0, 0, 0); return d.getTime(); };
+const CLOSED = ['paid', 'review', 'done'];
+const B_F = [
+  ['up', 'קרובות', b => ['paid', 'review', 'hold'].includes(b.status) && Date.parse(b.start_at) >= todayMs()],
+  ['past', 'עברו', b => CLOSED.includes(b.status) && (b.status === 'done' || Date.parse(b.start_at) < todayMs())],
+  ['all', 'כל הסגורות', b => CLOSED.includes(b.status)],
+  ['un', 'לא שולמו', b => ['expired', 'cancelled', 'failed'].includes(b.status)]];
+let bookings = [], bView = 'up', bPurged = false;
+const ilWhen = (iso, o) => new Date(iso).toLocaleString('he-IL', Object.assign({timeZone: 'Asia/Jerusalem'}, o));
+const renderBookings = () => {
+  $('#bFilters').innerHTML = B_F.map(([k, l, f]) => `<button class="fc" data-bf="${k}" aria-pressed="${bView === k}">${l}<small>${bookings.filter(f).length}</small></button>`).join('');
+  const f = B_F.find(x => x[0] === bView)[2];
+  const list = bookings.filter(f).sort((a, b) => bView === 'up' ? Date.parse(a.start_at) - Date.parse(b.start_at) : Date.parse(b.start_at) - Date.parse(a.start_at));
+  const n = bookings.filter(b => ['paid', 'review'].includes(b.status) && Date.parse(b.start_at) >= todayMs()).length; $('#cntB').textContent = n || '';
+  $('#bookings').innerHTML = list.length ? list.map(b => {
+    const det = b.details || {}, first = String(b.name).split(' ')[0], past = Date.parse(b.start_at) < Date.now();
+    const date = ilWhen(b.start_at, {weekday: 'long', day: 'numeric', month: 'numeric', year: 'numeric'}), time = ilWhen(b.start_at, {hour: '2-digit', minute: '2-digit'});
+    const paid = CLOSED.includes(b.status), dep = Number(b.deposit), tot = Number(b.total);
+    const msg = encodeURIComponent(`היי ${first}, כאן בועז מ־BO AZ DESIGN. רציתי לאשר את סדנת הפאזלים ב${date.replace(/^יום /, 'יום ')} בשעה ${time}. מחכה לכם!`);
+    const place = b.kind === 'home' ? `אצלכם בבית${det.area ? ' · ' + det.area : ''}` : 'בסטודיו';
+    return `<li class="ord${b.status === 'review' ? ' new' : ''}${past && bView !== 'up' ? ' past' : ''}" data-b="${b.id}">
+      <div class="ord-h"><b>${esc(b.name)}</b><small>#${b.id} · נסגרה ${ilWhen(b.paid_at || b.created_at, {day: 'numeric', month: 'numeric'})}</small><span class="st ${B_CLS[b.status] || ''}">${B_ST[b.status] || b.status}</span><span class="tot"><bdi>${tot} ₪</bdi></span></div>
+      <div class="bk-when"><b>${esc(date)}</b><span>בשעה <bdi dir="ltr">${esc(time)}</bdi></span><span>· ${esc(b.label)}</span></div>
+      <div class="ord-c"><span>${b.participants} משתתפים${b.food ? ' · עם כיבוד' : ''}</span><span>${esc(place)}</span>${det.age ? `<span>גיל: ${esc(det.age)}</span>` : ''}${det.kind ? `<span>אירוע: ${esc(det.kind)}</span>` : ''}${det.area && b.kind !== 'home' ? `<span>מגיעים מ: ${esc(det.area)}</span>` : ''}</div>
+      <div class="bk-money">${paid ? `<span>מקדמה ששולמה <b><bdi>${dep} ₪</bdi></b></span><span>נשאר לגבות <b><bdi>${tot - dep} ₪</bdi></b></span>` : `<span>מקדמה <bdi>${dep} ₪</bdi> לא שולמה</span>`}${b.asmachta ? `<span>אסמכתא <bdi>${esc(b.asmachta)}</bdi></span>` : ''}</div>
+      <div class="ord-c"><a href="tel:${esc(b.phone)}" dir="ltr">${esc(b.phone)}</a><a href="https://wa.me/${waNum(b.phone)}${paid && !past ? '?text=' + msg : ''}" target="_blank" rel="noopener">וואטסאפ</a></div>
+      ${b.status === 'review' ? '<div class="hint" style="color:#f0a291">המקדמה הגיעה אחרי שהמועד השמור פג. כדאי לבדוק ביומן שהשעה עדיין פנויה ולדבר עם הלקוח.</div>' : ''}
+      <div class="ord-a">${['paid', 'review'].includes(b.status) && past ? '<button class="b main" data-bs="done">התקיימה</button>' : ''}${b.status === 'review' ? '<button class="b" data-bs="paid">המועד בסדר</button>' : ''}${b.status === 'done' ? '<button class="b ghost" data-bs="paid">החזרה לפעילות</button>' : ''}</div>
+    </li>`;
+  }).join('') : `<li class="empty">${bView === 'up' ? 'אין כרגע סדנאות קרובות.' : 'אין כאן סדנאות.'}</li>`;
+};
+async function loadBookings() {
+  if (!sb) return;
+  // unpaid holds that ran out are cleared from the calendar by the booking function: wake it once
+  if (!bPurged && SUPA) { bPurged = true; fetch(SUPA.url + '/functions/v1/booking?days=1', {headers: {apikey: SUPA.key, Authorization: 'Bearer ' + SUPA.key}}).then(() => setTimeout(loadBookings, 800)).catch(() => {}); }
+  const {data, error} = await sb.from('bookings').select('id,created_at,status,kind,label,participants,food,details,start_at,name,phone,total,deposit,asmachta,paid_at').order('start_at', {ascending: true}).limit(500);
+  if (error) { toast('לא הצלחתי לטעון את הסדנאות'); return; }
+  bookings = data; renderBookings();
+}
+$('#bFilters').onclick = e => { const b = e.target.closest('[data-bf]'); if (b) { bView = b.dataset.bf; renderBookings(); } };
+$('#bRefresh').onclick = loadBookings;
+$('#bookings').onclick = async e => {
+  const b = e.target.closest('[data-bs]'); if (!b) return;
+  const id = +b.closest('[data-b]').dataset.b, st = b.dataset.bs;
+  const {error} = await sb.from('bookings').update({status: st}).eq('id', id);
+  if (error) { toast('לא נשמר, נסו שוב'); return; }
+  bookings.find(x => x.id === id).status = st; renderBookings(); toast('עודכן');
+};
+
 /* ---------- login / session ---------- */
 const showLogin = () => { $('#login').hidden = false; setTimeout(() => (sb && !$('#em').value ? $('#em') : $('#pw')).focus(), 50); };
 $('#loginF').onsubmit = async e => {
@@ -965,7 +1028,7 @@ $('#loginF').onsubmit = async e => {
   if (sb) {
     const {error} = await sb.auth.signInWithPassword({email: $('#em').value.trim(), password: $('#pw').value});
     if (error) $('#eLogin').textContent = /invalid/i.test(error.message) ? 'המייל או הסיסמה לא נכונים' : 'אין חיבור לשרת כרגע';
-    else { const {data: isA} = await sb.rpc('is_admin'); if (!isA) { $('#eLogin').textContent = 'המשתמש הזה לא מוגדר כמנהל החנות'; await sb.auth.signOut(); } else { $('#login').hidden = true; $('#pw').value = ''; toast('ברוך הבא'); loadOrders(); } }
+    else { const {data: isA} = await sb.rpc('is_admin'); if (!isA) { $('#eLogin').textContent = 'המשתמש הזה לא מוגדר כמנהל החנות'; await sb.auth.signOut(); } else { $('#login').hidden = true; $('#pw').value = ''; toast('ברוך הבא'); loadOrders(); loadBookings(); } }
     b.disabled = false; return;
   }
   try { await api('login', {password: $('#pw').value}); $('#login').hidden = true; $('#pw').value = ''; toast('ברוך הבא'); }
@@ -1114,10 +1177,10 @@ addEventListener('beforeunload', e => { if (cDirty) { e.preventDefault(); e.retu
       if (error) throw error;
       pub = norm({...row.data, rev: row.rev});
     } catch (e) { console.error(e); document.body.innerHTML = '<p style="padding:40px;text-align:center">אין חיבור לשרת החנות כרגע. נסו לרענן בעוד רגע.</p>'; return; }
-    setMode('live', 'מחובר לאתר'); $('#logout').hidden = false; $('#em').hidden = false; $('#em').required = true; $('#tb-o').hidden = false; $('#tb-s').hidden = false;
+    setMode('live', 'מחובר לאתר'); $('#logout').hidden = false; $('#em').hidden = false; $('#em').required = true; $('#tb-o').hidden = false; $('#tb-s').hidden = false; $('#tb-b').hidden = false;
     const {data: s} = await sb.auth.getSession();
     const isA = s.session ? (await sb.rpc('is_admin')).data : false;
-    if (!isA) showLogin(); else loadOrders();
+    if (!isA) showLogin(); else { loadOrders(); loadBookings(); }
   } else {
   try { session = await api('session'); } catch (e) {}
   try { pub = norm(await loadPub()); } catch (e) { document.body.innerHTML = '<p style="padding:40px;text-align:center">לא הצלחתי לטעון את המוצרים. נסו לרענן.</p>'; return; }
