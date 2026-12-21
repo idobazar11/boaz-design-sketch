@@ -998,7 +998,7 @@ const renderBookings = () => {
       <div class="bk-money">${paid ? `<span>מקדמה ששולמה <b><bdi>${dep} ₪</bdi></b></span><span>נשאר לגבות <b><bdi>${tot - dep} ₪</bdi></b></span>` : `<span>מקדמה <bdi>${dep} ₪</bdi> לא שולמה</span>`}${b.asmachta ? `<span>אסמכתא <bdi>${esc(b.asmachta)}</bdi></span>` : ''}</div>
       <div class="ord-c"><a href="tel:${esc(b.phone)}" dir="ltr">${esc(b.phone)}</a><a href="https://wa.me/${waNum(b.phone)}${paid && !past ? '?text=' + msg : ''}" target="_blank" rel="noopener">וואטסאפ</a></div>
       ${b.status === 'review' ? '<div class="hint" style="color:#f0a291">המקדמה הגיעה אחרי שהמועד השמור פג. כדאי לבדוק ביומן שהשעה עדיין פנויה ולדבר עם הלקוח.</div>' : ''}
-      <div class="ord-a">${['paid', 'review'].includes(b.status) && past ? '<button class="b main" data-bs="done">התקיימה</button>' : ''}${b.status === 'review' ? '<button class="b" data-bs="paid">המועד בסדר</button>' : ''}${b.status === 'done' ? '<button class="b ghost" data-bs="paid">החזרה לפעילות</button>' : ''}</div>
+      <div class="ord-a">${['paid', 'review'].includes(b.status) && past ? '<button class="b main" data-bs="done">התקיימה</button>' : ''}${b.status === 'review' ? '<button class="b" data-bs="paid">המועד בסדר</button>' : ''}${b.status === 'done' ? '<button class="b ghost" data-bs="paid">החזרה לפעילות</button>' : ''}${paid ? '<button class="b ghost" data-bmail>שליחת המייל שוב</button>' : ''}</div>
     </li>`;
   }).join('') : `<li class="empty">${bView === 'up' ? 'אין כרגע סדנאות קרובות.' : 'אין כאן סדנאות.'}</li>`;
 };
@@ -1013,6 +1013,17 @@ async function loadBookings() {
 $('#bFilters').onclick = e => { const b = e.target.closest('[data-bf]'); if (b) { bView = b.dataset.bf; renderBookings(); } };
 $('#bRefresh').onclick = loadBookings;
 $('#bookings').onclick = async e => {
+  const m = e.target.closest('[data-bmail]');
+  if (m) {
+    const id = +m.closest('[data-b]').dataset.b; m.disabled = true; m.textContent = 'שולח…';
+    try {
+      const {data: s} = await sb.auth.getSession();
+      const r = await fetch(SUPA.url + '/functions/v1/booking', {method: 'POST', headers: {apikey: SUPA.key, Authorization: 'Bearer ' + (s.session ? s.session.access_token : ''), 'Content-Type': 'application/json'}, body: JSON.stringify({action: 'resend', id})});
+      const j = await r.json().catch(() => ({}));
+      toast(r.ok ? 'המייל נשלח. יגיע תוך דקה בערך' : (j.message || 'לא הצלחתי לשלוח'));
+    } catch (err) { toast('אין חיבור כרגע, נסו שוב'); }
+    m.disabled = false; m.textContent = 'שליחת המייל שוב'; return;
+  }
   const b = e.target.closest('[data-bs]'); if (!b) return;
   const id = +b.closest('[data-b]').dataset.b, st = b.dataset.bs;
   const {error} = await sb.from('bookings').update({status: st}).eq('id', id);
