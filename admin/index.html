@@ -168,6 +168,10 @@ main{max-width:1180px;margin:0 auto;padding:22px 20px 120px}
 .sku{font:500 12px var(--mono);color:var(--mute);direction:ltr;unicode-bidi:isolate}
 .f .in.ltr{direction:ltr;text-align:left;font-family:var(--mono)}
 .skubulk{border:0;background:none;padding:0;color:var(--mustard);font-size:13px;text-decoration:underline;text-underline-offset:3px}
+.vbox{display:flex;gap:14px;align-items:center;flex-wrap:wrap;padding:14px;border-radius:var(--r);box-shadow:inset 0 0 0 1.5px var(--line-2)}
+.vbox video{width:200px;max-width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;background:#000}
+.vbox .vb{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.vbox p{margin:0;color:var(--mute);font-size:13px;max-width:40ch}
 .drop.over{box-shadow:inset 0 0 0 2px var(--mustard);background:rgba(242,196,110,.06)}
 .drop p{margin:0;color:var(--mute);font-size:13.5px}
 .sw{display:flex;align-items:center;gap:10px;font-size:14px;cursor:pointer}
@@ -392,6 +396,9 @@ dialog::backdrop{background:rgba(4,7,6,.65)}
       </div>
     </div>
 
+    <div class="f"><span>סרטון של המוצר <em>לא חובה · מופיע בגלריה בעמוד המוצר</em></span>
+      <input type="file" id="vfile" accept="video/mp4,video/webm,video/quicktime,.mp4,.mov,.m4v,.webm" hidden>
+      <div class="vbox" id="vbox"></div><span class="err" id="eVid"></span></div>
     <label class="f"><span>שם המוצר</span><input class="in" id="fN" maxlength="80" required><span class="err" id="eN"></span></label>
     <label class="f"><span>מק״ט <em>לא חובה · מופיע בעמוד המוצר ובהזמנות</em></span><input class="in ltr" id="fSku" maxlength="32" spellcheck="false" autocapitalize="characters" autocomplete="off" placeholder="BZ-001"><div class="sugg" id="skuS"></div><span class="err" id="eSku"></span></label>
     <div class="f"><span>קטגוריה</span><div class="cchips" id="fCats"></div><span class="err" id="eC"></span></div>
@@ -446,9 +453,10 @@ const BASE = new URL('../', location.href.replace(/[?#].*$/, '')).href;
 const API = BASE + 'api/admin/';
 const FILE_MODE = /index\.html$/.test(location.pathname);
 const DKEY = 'bz-admin-draft';
-const FIELDS = ['n', 'sku', 'slug', 'cats', 'price', 'sale', 'img', 'imgs', 'cut', 'oos', 'dim', 'rib', 'desc', 'hidden'];
+const FIELDS = ['n', 'sku', 'slug', 'cats', 'price', 'sale', 'img', 'imgs', 'vid', 'vposter', 'cut', 'oos', 'dim', 'rib', 'desc', 'hidden'];
+const MAXVID = 50 * 1024 * 1024;
 const MAXIMG = 10;
-const LABEL = {n: 'שם', slug: 'כתובת', cats: 'קטגוריה', price: 'מחיר', sale: 'מבצע', img: 'תמונה ראשית', imgs: 'תמונות', sku: 'מק״ט', cut: 'רקע', oos: 'מלאי', dim: 'מידות', rib: 'תגית', desc: 'תיאור', hidden: 'הצגה'};
+const LABEL = {n: 'שם', slug: 'כתובת', cats: 'קטגוריה', price: 'מחיר', sale: 'מבצע', img: 'תמונה ראשית', vid: 'סרטון', vposter: 'סרטון', imgs: 'תמונות', sku: 'מק״ט', cut: 'רקע', oos: 'מלאי', dim: 'מידות', rib: 'תגית', desc: 'תיאור', hidden: 'הצגה'};
 const RIBS = ['מבצע חג', 'חדש', 'רב מכר', 'מהדורה מוגבלת', 'מתנה מושלמת'];
 
 let mode = 'demo', pub = null, D = null;
@@ -525,11 +533,12 @@ const saveDraft = () => {
 };
 const clearDraft = async () => { try { localStorage.removeItem(DKEY); } catch (e) {} await idb.clear(); };
 const norm = d => { (d.products || []).forEach(p => {
-  if (!Array.isArray(p.imgs)) p.imgs = []; if (typeof p.sku !== 'string') p.sku = '';
+  if (!Array.isArray(p.imgs)) p.imgs = []; if (typeof p.sku !== 'string') p.sku = ''; if (typeof p.vid !== 'string') p.vid = ''; if (typeof p.vposter !== 'string') p.vposter = '';
   if (p._thumb) { p._th = Object.assign(p._th || {}, {[p.img]: p._thumb}); delete p._thumb; }
 }); return d; };
 const allPaths = p => [p.img, ...(p.imgs || [])].filter(Boolean);
-const localPaths = (web) => [...new Set(D.products.flatMap(p => allPaths(p).filter(x => p._th && p._th[x] && (!web || !/^https?:/.test(x)))))];
+const mediaPaths = p => [...allPaths(p), p.vposter, p.vid].filter(Boolean);
+const localPaths = (web) => [...new Set(D.products.flatMap(p => mediaPaths(p).filter(x => p._th && p._th[x] && (!web || !/^https?:/.test(x)))))];
 const skuKey = v => String(v || '').trim().toLowerCase();
 const nextSku = () => { const n = Math.max(0, ...[...D.products, ...pub.products].map(p => (/^bz-?(\d+)$/i.exec(p.sku || '') || [0, 0])[1] * 1)); return 'BZ-' + String(n + 1).padStart(3, '0'); };
 const byId = id => D.products.find(p => p.id === id);
@@ -546,7 +555,7 @@ const changes = () => {
   return out;
 };
 const catName = id => (D.cats.find(c => c.id === id) || {}).n || '—';
-const thumbOf = (p, x) => (p && p._th && p._th[x]) || (x ? (/^(https?:|data:)/.test(x) ? x : BASE + x) : '');
+const thumbOf = (p, x) => (p && p._th && /^data:/.test(p._th[x] || '') && p._th[x]) || (x ? (/^(https?:|data:)/.test(x) ? x : BASE + x) : '');
 const imgSrc = p => thumbOf(p, p.img);
 
 /* ---------- product list ---------- */
@@ -562,7 +571,7 @@ const rowHTML = p => {
     <button class="grip" aria-label="שינוי מיקום: ${esc(p.n)}. חיצים למעלה ולמטה" title="גררו לשינוי הסדר"><svg><use href="#i-grip"/></svg></button>
     <button class="thumb${p.cut ? ' cut' : ''}${src ? '' : ' none'}" data-edit tabindex="-1" aria-hidden="true">${src ? `<img src="${esc(src)}" alt="" loading="lazy">` : '<svg><use href="#i-img"/></svg>'}</button>
     <div class="info"><button class="nm" data-edit>${esc(p.n || 'ללא שם')}</button>
-      <div class="meta">${isNew ? '<span class="tag new">חדש</span>' : ''}${p.sku ? `<span class="sku">${esc(p.sku)}</span>` : ''}${(p.imgs || []).length ? `<span title="תמונות">${p.imgs.length + 1} תמונות</span>` : ''}<span>${esc(p.cats.map(catName).join(' · '))}</span>${p.oos ? '<span class="tag oos">אזל</span>' : ''}${p.hidden ? '<span class="tag hid">מוסתר</span>' : ''}${p.rib ? `<span class="tag rib">${esc(p.rib)}</span>` : ''}${dirty && !isNew ? '<span class="tag rib" title="השינוי עוד לא באתר">לא פורסם</span>' : ''}</div></div>
+      <div class="meta">${isNew ? '<span class="tag new">חדש</span>' : ''}${p.sku ? `<span class="sku">${esc(p.sku)}</span>` : ''}${(p.imgs || []).length ? `<span title="תמונות">${p.imgs.length + 1} תמונות</span>` : ''}${p.vid ? '<span>· סרטון</span>' : ''}<span>${esc(p.cats.map(catName).join(' · '))}</span>${p.oos ? '<span class="tag oos">אזל</span>' : ''}${p.hidden ? '<span class="tag hid">מוסתר</span>' : ''}${p.rib ? `<span class="tag rib">${esc(p.rib)}</span>` : ''}${dirty && !isNew ? '<span class="tag rib" title="השינוי עוד לא באתר">לא פורסם</span>' : ''}</div></div>
     <div class="mrow">
       <label class="fld pr"><span>מחיר</span><input data-k="price" inputmode="decimal" value="${p.price}" aria-label="מחיר ${esc(p.n)}"></label>
       <label class="fld sl"><span>מבצע</span><input data-k="sale" inputmode="decimal" value="${p.sale || ''}" placeholder="—" aria-label="מחיר מבצע ${esc(p.n)}"></label>
@@ -678,7 +687,7 @@ const tab = t => { view.tab = t; ['p', 'c', 'o', 's', 'b'].forEach(k => { $('#tb
 $('#tb-p').onclick = () => tab('p'); $('#tb-c').onclick = () => tab('c'); $('#tb-o').onclick = () => tab('o'); $('#tb-b').onclick = () => tab('b'); $('#tb-s').onclick = () => tab('s');
 
 /* ---------- editor ---------- */
-let W = null, slugTouched = false, G = [], lastFocus = null;
+let W = null, slugTouched = false, G = [], V = null, lastFocus = null;
 const gSame = () => same(G.map(g => g.path || 'new'), W ? allPaths(W) : []);
 const HE = {'א': 'a', 'ב': 'b', 'ג': 'g', 'ד': 'd', 'ה': 'h', 'ו': 'v', 'ז': 'z', 'ח': 'ch', 'ט': 't', 'י': 'y', 'כ': 'k', 'ך': 'k', 'ל': 'l', 'מ': 'm', 'ם': 'm', 'נ': 'n', 'ן': 'n', 'ס': 's', 'ע': 'a', 'פ': 'p', 'ף': 'f', 'צ': 'tz', 'ץ': 'tz', 'ק': 'k', 'ר': 'r', 'ש': 'sh', 'ת': 't'};
 const slugify = s => s.toLowerCase().replace(/[֐-׿]/g, c => HE[c] || '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 50) || 'product';
@@ -689,7 +698,7 @@ const ed = $('#ed');
 const fillPv = () => {
   const box = $('#pvImg'), src = G[0] ? G[0].thumb : '';
   box.className = 'pv-img' + ($('#fCut').checked ? ' cut' : '');
-  renderGal();
+  renderGal(); renderVid();
   const badge = $('#sOut').getAttribute('aria-pressed') === 'true' ? '<span class="bd oos">אזל זמנית</span>' : $('#fR').value.trim() ? `<span class="bd">${esc($('#fR').value.trim())}</span>` : toNum($('#fS').value) ? '<span class="bd">מבצע</span>' : '';
   box.innerHTML = badge + (src ? `<img src="${esc(src)}" alt="">` : '<span>אין תמונה</span>') + (G.length > 1 ? `<span class="cnt">1/${G.length}</span>` : '');
   $('#pvN').textContent = $('#fN').value.trim() || 'שם המוצר';
@@ -708,6 +717,47 @@ const renderGal = () => {
     <button type="button" data-ga="next" title="לאחר" aria-label="לאחר"${i < G.length - 1 ? '' : ' disabled'}><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     <button type="button" data-ga="del" title="להסיר" aria-label="להסיר את התמונה"><svg><use href="#i-x"/></svg></button></div></div>`).join('');
 };
+const renderVid = () => {
+  const box = $('#vbox'); if (!box) return;
+  box.innerHTML = V ? `<video src="${esc(V.src || '')}" poster="${esc(V.pthumb || '')}" controls muted playsinline preload="metadata"></video><div class="vb"><button type="button" class="b" data-v="pick">החלפת סרטון</button><button type="button" class="b ghost" data-v="del">הסרת הסרטון</button></div>`
+    : `<div class="vb"><button type="button" class="b" data-v="pick"><svg><use href="#i-img"/></svg>העלאת סרטון</button><p>סרטון קצר של המוצר מכל הכיוונים. עד 50MB, עדיף MP4. באייפון: הגדרות ← מצלמה ← פורמטים ← "הכי תואם".</p></div>`;
+};
+const grabPoster = url => new Promise((res, rej) => {
+  const v = document.createElement('video'); v.muted = true; v.playsInline = true; v.preload = 'auto'; v.src = url;
+  const to = setTimeout(() => rej(new Error('timeout')), 15000);
+  v.onerror = () => { clearTimeout(to); rej(new Error('codec')); };
+  v.onloadedmetadata = () => { v.currentTime = Math.min(1, (v.duration || 2) / 3); };
+  v.onseeked = () => {
+    clearTimeout(to);
+    if (!v.videoWidth) return rej(new Error('codec'));
+    const k = Math.min(1, 1000 / Math.max(v.videoWidth, v.videoHeight)), c = document.createElement('canvas');
+    c.width = Math.round(v.videoWidth * k); c.height = Math.round(v.videoHeight * k); c.getContext('2d').drawImage(v, 0, 0, c.width, c.height);
+    const t = document.createElement('canvas'), tk = Math.min(1, 420 / Math.max(c.width, c.height)); t.width = Math.round(c.width * tk); t.height = Math.round(c.height * tk); t.getContext('2d').drawImage(c, 0, 0, t.width, t.height);
+    c.toBlob(b => b ? res({blob: b, thumb: t.toDataURL('image/jpeg', .7), dur: v.duration}) : rej(new Error('poster')), 'image/webp', .82);
+  };
+});
+$('#vbox').addEventListener('click', e => {
+  const b = e.target.closest('[data-v]'); if (!b) return;
+  if (b.dataset.v === 'pick') $('#vfile').click();
+  else { V = null; $('#eVid').textContent = ''; renderVid(); toast('הסרטון יוסר בשמירה'); }
+});
+$('#vfile').onchange = async e => {
+  const f = e.target.files[0]; e.target.value = ''; if (!f || !W) return;
+  const er = $('#eVid'); er.textContent = '';
+  if (!/^video\//.test(f.type) && !/\.(mp4|m4v|mov|webm)$/i.test(f.name)) { er.textContent = 'זה לא קובץ וידאו'; return; }
+  if (f.size > MAXVID) { er.textContent = `הקובץ גדול מדי (${Math.round(f.size / 1048576)}MB). עד 50MB: אפשר לקצר אותו או לייצא באיכות נמוכה יותר.`; return; }
+  const url = URL.createObjectURL(f);
+  $('#vbox').innerHTML = '<p>בודק את הסרטון…</p>';
+  try {
+    const p = await grabPoster(url);
+    const ext = (/\.(mp4|m4v|mov|webm)$/i.exec(f.name) || [, f.type === 'video/webm' ? 'webm' : f.type === 'video/quicktime' ? 'mov' : 'mp4'])[1].toLowerCase();
+    V = {path: null, src: url, blob: f, ext, posterBlob: p.blob, pthumb: p.thumb};
+    renderVid(); toast(p.dur > 90 ? 'הסרטון נטען. הוא ארוך, עדיף עד דקה וחצי' : 'הסרטון נטען');
+  } catch (x) {
+    URL.revokeObjectURL(url); renderVid();
+    er.textContent = 'הדפדפן לא מצליח להציג את הסרטון הזה, כנראה גם לקוחות לא יוכלו. עדיף קובץ MP4 (באייפון: הגדרות ← מצלמה ← פורמטים ← "הכי תואם").';
+  }
+};
 const setStock = oos => { $('#sIn').setAttribute('aria-pressed', !oos); $('#sOut').setAttribute('aria-pressed', !!oos); fillPv(); };
 const openEd = (id, seed) => {
   lastFocus = document.activeElement;
@@ -716,6 +766,8 @@ const openEd = (id, seed) => {
   W._new = isNew;
   norm({products: [W]});
   G = allPaths(W).map(x => ({path: x, thumb: thumbOf(W, x)})); slugTouched = !isNew;
+  V = W.vid ? {path: W.vid, poster: W.vposter, pthumb: thumbOf(W, W.vposter), src: /^https?:/.test(W.vid) ? W.vid : ''} : null; $('#eVid').textContent = '';
+  if (V && !V.src) idb.get(V.path).then(b => { if (b && V && V.path === W.vid) { V.src = URL.createObjectURL(b); renderVid(); } });
   $('#edT').textContent = isNew ? 'מוצר חדש' : 'עריכת מוצר';
   $('#fN').value = W.n; $('#fP').value = W.price || ''; $('#fS').value = W.sale || ''; $('#fR').value = W.rib; $('#fD').value = W.dim; $('#fDesc').value = W.desc || ''; $('#fSlug').value = W.slug; $('#fSku').value = W.sku || ''; $('#fCut').checked = W.cut; $('#fVis').checked = !W.hidden;
   $('#fCats').innerHTML = D.cats.map(c => `<button type="button" class="cc" data-c="${c.id}" aria-pressed="${W.cats.includes(c.id)}">${esc(c.n)}</button>`).join('');
@@ -728,8 +780,8 @@ const openEd = (id, seed) => {
   $('.ed-b').scrollTop = 0;
   setTimeout(() => (isNew ? $('#fN') : $('#edX')).focus(), 80);
 };
-const closeEd = () => { ed.classList.remove('on'); ed.setAttribute('aria-hidden', 'true'); $('#scrim').classList.remove('on'); document.body.style.overflow = ''; W = null; G = []; if (lastFocus && lastFocus.isConnected) lastFocus.focus(); };
-const edDirty = () => W && (!gSame() || $('#fSku').value.trim() !== (W.sku || '') || $('#fN').value.trim() !== W.n || String(toNum($('#fP').value) || 0) !== String(W.price || 0) || String(toNum($('#fS').value) || 0) !== String(W.sale || 0) || $('#fR').value.trim() !== W.rib || $('#fD').value.trim() !== W.dim || $('#fDesc').value.trim() !== (W.desc || '') || $('#fCut').checked !== W.cut || $('#fVis').checked === W.hidden || ($('#sOut').getAttribute('aria-pressed') === 'true') !== W.oos || !same($$('#fCats [aria-pressed=true]').map(b => b.dataset.c), W.cats.filter(c => D.cats.some(x => x.id === c))) || $('#fSlug').value.trim() !== W.slug);
+const closeEd = () => { ed.classList.remove('on'); ed.setAttribute('aria-hidden', 'true'); $('#scrim').classList.remove('on'); document.body.style.overflow = ''; W = null; G = []; V = null; if (lastFocus && lastFocus.isConnected) lastFocus.focus(); };
+const edDirty = () => W && (!gSame() || (V ? V.path || 'new' : '') !== (W.vid || '') || $('#fSku').value.trim() !== (W.sku || '') || $('#fN').value.trim() !== W.n || String(toNum($('#fP').value) || 0) !== String(W.price || 0) || String(toNum($('#fS').value) || 0) !== String(W.sale || 0) || $('#fR').value.trim() !== W.rib || $('#fD').value.trim() !== W.dim || $('#fDesc').value.trim() !== (W.desc || '') || $('#fCut').checked !== W.cut || $('#fVis').checked === W.hidden || ($('#sOut').getAttribute('aria-pressed') === 'true') !== W.oos || !same($$('#fCats [aria-pressed=true]').map(b => b.dataset.c), W.cats.filter(c => D.cats.some(x => x.id === c))) || $('#fSlug').value.trim() !== W.slug);
 const tryClose = async () => { if (!edDirty() || await ask('לסגור בלי לשמור?', 'השינויים במוצר הזה לא יישמרו.', 'לסגור', 'להמשיך לערוך')) closeEd(); };
 
 $('#edForm').addEventListener('input', e => {
@@ -810,8 +862,18 @@ $('#edSave').onclick = async () => {
     else if ((p._th || {})[g.path]) th[g.path] = p._th[g.path];
   }
   p.img = G[0] ? G[0].path : ''; p.imgs = G.slice(1).map(g => g.path);
+  if (V && !V.path) {
+    const base = `img/u/${p.slug}-${rid()}`;
+    V.path = `${base}.${V.ext}`; V.poster = `${base}-poster.webp`;
+    await idb.set(V.path, V.blob); await idb.set(V.poster, V.posterBlob);
+  }
+  if (V) {
+    if (!/^https?:/.test(V.path)) th[V.path] = 'video';
+    if (V.poster && !/^https?:/.test(V.poster)) th[V.poster] = /^data:/.test(V.pthumb || '') ? V.pthumb : ((p._th || {})[V.poster] || 'poster');
+  }
+  p.vid = V ? V.path : ''; p.vposter = V ? (V.poster || '') : '';
   if (Object.keys(th).length) p._th = th; else delete p._th;
-  oldLocal.filter(x => !th[x] && !D.products.some(o => o !== p && allPaths(o).includes(x))).forEach(x => idb.del(x));
+  oldLocal.filter(x => !th[x] && !D.products.some(o => o !== p && mediaPaths(o).includes(x))).forEach(x => idb.del(x));
   delete p._new;
   if (isNew) D.products.unshift(p);
   closeEd(); saveDraft(); toast('נשמר. כדי שיעלה לאתר לוחצים „פרסום לאתר"');
@@ -822,7 +884,7 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape' && W && !dlg.
 $('#edDel').onclick = async () => {
   const p = byId(W.id);
   if (await ask('למחוק את המוצר?', `„${esc(p.n)}" יימחק מהחנות אחרי הפרסום. אם רוצים רק להוריד אותו זמנית, עדיף להסתיר.`, 'מחיקה', 'ביטול', true)) {
-    D.products = D.products.filter(x => x.id !== p.id); Object.keys(p._th || {}).filter(x => !D.products.some(o => allPaths(o).includes(x))).forEach(x => idb.del(x)); closeEd(); saveDraft(); toast('המוצר נמחק מהטיוטה');
+    D.products = D.products.filter(x => x.id !== p.id); Object.keys(p._th || {}).filter(x => !D.products.some(o => mediaPaths(o).includes(x))).forEach(x => idb.del(x)); closeEd(); saveDraft(); toast('המוצר נמחק מהטיוטה');
   }
 };
 $('#edDup').onclick = () => {
@@ -868,7 +930,7 @@ const runPublish = () => modal(`<h3>מפרסם…</h3><div class="steps" id="st"
   try {
     const imgs = localPaths(), files = [];
     for (let i = 0; i < imgs.length; i++) {
-      const l = line(`מעלה תמונה ${i + 1} מתוך ${imgs.length}…`);
+      const l = line(/\.(mp4|m4v|mov|webm)$/i.test(imgs[i]) ? `מעלה סרטון (${i + 1} מתוך ${imgs.length}), זה יכול לקחת דקה…` : `מעלה תמונה ${i + 1} מתוך ${imgs.length}…`);
       const blob = await idb.get(imgs[i]); if (!blob) throw new Error('missing_image');
       const r = await api('blob', {b64: await b64(blob)}); files.push({path: imgs[i], sha: r.sha});
       l.textContent = `תמונה ${i + 1} עלתה`; l.className = 'done';
@@ -902,14 +964,14 @@ async function supaPublish(line) {
     if (!s.session) { fail('פג תוקף הכניסה. נכנסים שוב ומפרסמים, הטיוטה שמורה.'); $('#stOk').onclick = () => { dlg.close(); showLogin(); }; return; }
     const imgs = localPaths(true);
     for (let i = 0; i < imgs.length; i++) {
-      const l = line(`מעלה תמונה ${i + 1} מתוך ${imgs.length}…`);
+      const l = line(/\.(mp4|m4v|mov|webm)$/i.test(imgs[i]) ? `מעלה סרטון (${i + 1} מתוך ${imgs.length}), זה יכול לקחת דקה…` : `מעלה תמונה ${i + 1} מתוך ${imgs.length}…`);
       const blob = await idb.get(imgs[i]);
       if (!blob) return fail('תמונה אחת לא נמצאה בדפדפן. פותחים את המוצר ומעלים אותה שוב.');
       const path = imgs[i].replace(/^img\//, '');
       const up = await sb.storage.from('products').upload(path, blob, {upsert: true, cacheControl: '31536000', contentType: blob.type});
       if (up.error) throw up.error;
       const url = sb.storage.from('products').getPublicUrl(path).data.publicUrl;
-      D.products.forEach(p => { if (p.img === imgs[i]) p.img = url; p.imgs = (p.imgs || []).map(x => x === imgs[i] ? url : x); if (p._th) { delete p._th[imgs[i]]; if (!Object.keys(p._th).length) delete p._th; } });
+      D.products.forEach(p => { if (p.img === imgs[i]) p.img = url; if (p.vid === imgs[i]) p.vid = url; if (p.vposter === imgs[i]) p.vposter = url; p.imgs = (p.imgs || []).map(x => x === imgs[i] ? url : x); if (p._th) { delete p._th[imgs[i]]; if (!Object.keys(p._th).length) delete p._th; } });
       await idb.del(imgs[i]); saveDraft();
       l.textContent = `תמונה ${i + 1} עלתה`; l.className = 'done';
     }

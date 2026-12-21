@@ -926,6 +926,13 @@ html.a11y-still *,html.a11y-still *::before,html.a11y-still *::after{animation:n
 .pd-th img{width:100%;height:100%;object-fit:cover;display:block}
 .pd-th.cut img{object-fit:contain;padding:9%}
 .sku{font-family:var(--mono);direction:ltr;unicode-bidi:isolate;letter-spacing:.02em}
+/* product video */
+.pd-img.pd-v{background:#111}
+.pd-img.pd-v video{width:100%;height:100%;object-fit:contain;display:block;background:#111}
+.pd-th button.v{position:relative;background:#111}
+.pd-th button.v::after{content:"";position:absolute;inset:0;margin:auto;width:24px;height:24px;border-radius:50%;background:rgba(255,255,255,.92) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 7l9 5-9 5z' fill='%23111'/%3E%3C/svg%3E") center/14px no-repeat;box-shadow:0 2px 8px rgba(0,0,0,.3)}
+.card .vbadge{position:absolute;z-index:2;bottom:12px;inset-inline-start:12px;display:inline-flex;align-items:center;gap:5px;padding:5px 10px 5px 9px;border-radius:999px;background:rgba(255,255,255,.92);box-shadow:inset 0 0 0 1px var(--line);font-size:12px;font-weight:600;color:var(--text);pointer-events:none}
+.card .vbadge svg{width:11px;height:11px}
 /* a second photo on hover */
 .card .im img.alt{position:absolute;inset:0;opacity:0;transition:opacity .45s var(--ease),transform .8s var(--ease)}
 @media(hover:hover){.card:hover .im img.alt{opacity:1}}
@@ -1597,13 +1604,13 @@ $$('[data-logo]').forEach(el => el.innerHTML = '<svg viewBox="0 0 24 24" width="
 /* ---------- data ---------- */
 /* products and categories live in data/products.js, edited from /admin */
 const BZD = (() => {
-  if (/[?&]preview=draft/.test(location.search)) try { const d = JSON.parse(localStorage.getItem('bz-admin-draft')); if (d && d.data) { document.documentElement.classList.add('bz-preview'); d.data.products.forEach(p => { const th = Object.assign({}, p._th, p._thumb ? {[p.img]: p._thumb} : {}); if (th[p.img]) p.img = th[p.img]; p.imgs = (p.imgs || []).map(x => th[x] || x); }); return d.data; } } catch (e) {}
+  if (/[?&]preview=draft/.test(location.search)) try { const d = JSON.parse(localStorage.getItem('bz-admin-draft')); if (d && d.data) { document.documentElement.classList.add('bz-preview'); d.data.products.forEach(p => { const th = Object.assign({}, p._th, p._thumb ? {[p.img]: p._thumb} : {}); if (th[p.img]) p.img = th[p.img]; p.imgs = (p.imgs || []).map(x => th[x] || x); if (!/^https?:/.test(p.vid || '')) { p.vid = ''; p.vposter = ''; } }); return d.data; } } catch (e) {}
   return window.BZ_DATA || {cats: [], products: []};
 })();
 if (document.documentElement.classList.contains('bz-preview')) document.body.insertAdjacentHTML('beforeend', '<div class="pv-bar" role="status">תצוגה מקדימה של טיוטה מחדר העריכה · עוד לא פורסם</div>');
 const CATS = Object.fromEntries(BZD.cats.map(c => [c.id, c.n]));
 const imgURL = s => !s || /^(https?:|data:|[/])/.test(s) ? s : (PM ? '/' : '') + s;
-const P = BZD.products.filter(p => !p.hidden).map(p => ({...p, img: imgURL(p.img), imgs: (Array.isArray(p.imgs) ? p.imgs : []).filter(Boolean).map(imgURL), sku: String(p.sku || ''), cats: p.cats.filter(c => CATS[c]).length ? p.cats.filter(c => CATS[c]) : [BZD.cats[0].id], now: p.sale || p.price}));
+const P = BZD.products.filter(p => !p.hidden).map(p => ({...p, img: imgURL(p.img), imgs: (Array.isArray(p.imgs) ? p.imgs : []).filter(Boolean).map(imgURL), sku: String(p.sku || ''), vid: p.vid ? imgURL(p.vid) : '', vposter: p.vposter ? imgURL(p.vposter) : '', cats: p.cats.filter(c => CATS[c]).length ? p.cats.filter(c => CATS[c]) : [BZD.cats[0].id], now: p.sale || p.price}));
 const byId = id => P.find(p => p.id === id);
 const fmt = n => (n % 1 ? n.toFixed(2) : n) + ' ₪';
 
@@ -1651,7 +1658,7 @@ if (TBL && !RM) {
 
 /* ---------- product cards ---------- */
 const card = p => `<article class="card${p.oos ? ' dim' : ''}" data-pid="${p.id}" tabindex="0" role="button" aria-label="${esc(p.n)}">
-  <div class="im${p.cut ? ' cut' : ''}"><img src="${p.img}" alt="${esc(p.n)}" loading="lazy">${p.imgs[0] ? `<img class="alt" src="${p.imgs[0]}" alt="" loading="lazy" aria-hidden="true">` : ''}
+  <div class="im${p.cut ? ' cut' : ''}"><img src="${p.img}" alt="${esc(p.n)}" loading="lazy">${p.imgs[0] ? `<img class="alt" src="${p.imgs[0]}" alt="" loading="lazy" aria-hidden="true">` : ''}${p.vid ? '<span class="vbadge"><svg viewBox="0 0 24 24"><path d="M7 5l12 7-12 7z" fill="currentColor"/></svg>סרטון</span>' : ''}
     ${p.oos ? '<span class="badge oos">אזל זמנית</span>' : p.rib ? `<span class="badge sale">${esc(p.rib)}</span>` : p.sale ? '<span class="badge sale">מבצע</span>' : ''}
     ${p.oos ? '' : `<button class="add" data-add="${p.id}" aria-label="הוספה לסל"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>`}</div>
   <h3>${esc(p.n)}</h3>
@@ -1707,24 +1714,29 @@ renderCats(); renderGrid();
 /* ---------- drawers ---------- */
 const scrim = $('#scrim');
 const openDr = el => { closeDr(); el.classList.add('open'); el.setAttribute('aria-hidden', 'false'); scrim.classList.add('open'); setTimeout(() => el.querySelector('.x').focus(), 60); };
-const closeDr = silent => { const wasP = $('#pDrawer').classList.contains('open'); $$('.drawer.open').forEach(d => { d.classList.remove('open'); d.setAttribute('aria-hidden', 'true'); }); scrim.classList.remove('open');
+const closeDr = silent => { $$('#pdBody video').forEach(v => v.pause()); const wasP = $('#pDrawer').classList.contains('open'); $$('.drawer.open').forEach(d => { d.classList.remove('open'); d.setAttribute('aria-hidden', 'true'); }); scrim.classList.remove('open');
   if (silent !== 1 && wasP) { if (PM && pPrev !== null) history.replaceState(null, '', pPrev); pPrev = null; setMeta(curPage); } };
 scrim.onclick = closeDr; $$('[data-close]').forEach(b => b.onclick = closeDr);
 
 let pdQty = 1;
 const CHEV = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>`;
 const pdGal = p => {
-  const all = [p.img, ...p.imgs], c = p.cut ? ' cut' : '';
+  const c = p.cut ? ' cut' : '';
+  const all = [{t: 'i', src: p.img}, ...(p.vid ? [{t: 'v', src: p.vid, poster: p.vposter}] : []), ...p.imgs.map(x => ({t: 'i', src: x}))];
   if (all.length < 2) return `<div class="pd-img${c}"><img src="${p.img}" alt="${esc(p.n)}"></div>`;
-  return `<div class="pd-gal"><div class="pd-track" tabindex="0" role="group" aria-roledescription="גלריה" aria-label="${all.length} תמונות של ${esc(p.n)}. חיצים ימינה ושמאלה">${all.map((x, i) => `<div class="pd-img${c}"><img src="${x}" alt="${esc(p.n)}${i ? ` · תמונה ${i + 1}` : ''}"${i ? ' loading="lazy"' : ''} draggable="false"></div>`).join('')}</div>
-    <button type="button" class="pd-arr prev" aria-label="התמונה הקודמת" disabled>${CHEV('M9 6l6 6-6 6')}</button><button type="button" class="pd-arr next" aria-label="התמונה הבאה">${CHEV('M15 6l-6 6 6 6')}</button><span class="pd-cnt">1 / ${all.length}</span></div>
-    <div class="pd-th${c}">${all.map((x, i) => `<button type="button" data-gi="${i}" aria-label="תמונה ${i + 1}" aria-current="${!i}"><img src="${x}" alt="" loading="lazy"></button>`).join('')}</div>`;
+  const nm = (x, i) => x.t === 'v' ? 'סרטון' : `תמונה ${i + 1}`;
+  return `<div class="pd-gal"><div class="pd-track" tabindex="0" role="group" aria-roledescription="גלריה" aria-label="${all.length} תמונות${p.vid ? ' וסרטון' : ''} של ${esc(p.n)}. חיצים ימינה ושמאלה">${all.map((x, i) => x.t === 'v'
+      ? `<div class="pd-img pd-v"><video src="${x.src}"${x.poster ? ` poster="${x.poster}"` : ''} preload="none" playsinline muted loop controls controlslist="nodownload" aria-label="סרטון של ${esc(p.n)}"></video></div>`
+      : `<div class="pd-img${c}"><img src="${x.src}" alt="${esc(p.n)}${i ? ` · תמונה ${i + 1}` : ''}"${i ? ' loading="lazy"' : ''} draggable="false"></div>`).join('')}</div>
+    <button type="button" class="pd-arr prev" aria-label="הקודם" disabled>${CHEV('M9 6l6 6-6 6')}</button><button type="button" class="pd-arr next" aria-label="הבא">${CHEV('M15 6l-6 6 6 6')}</button><span class="pd-cnt">1 / ${all.length}</span></div>
+    <div class="pd-th${c}">${all.map((x, i) => `<button type="button" data-gi="${i}" class="${x.t === 'v' ? 'v' : ''}" aria-label="${nm(x, i)}" aria-current="${!i}">${x.t === 'v' ? (x.poster ? `<img src="${x.poster}" alt="" loading="lazy">` : '') : `<img src="${x.src}" alt="" loading="lazy">`}</button>`).join('')}</div>`;
 };
 const wireGal = () => {
   const tr = $('#pdBody .pd-track'); if (!tr) return;
   const sl = [...tr.children], th = $$('#pdBody .pd-th button'), cnt = $('#pdBody .pd-cnt'), pv = $('#pdBody .pd-arr.prev'), nx = $('#pdBody .pd-arr.next');
   let cur = 0;
-  const mark = i => { if (i === cur && cnt.textContent.startsWith(i + 1 + ' ')) return; cur = i; th.forEach((b, k) => b.setAttribute('aria-current', k === i)); cnt.textContent = `${i + 1} / ${sl.length}`; pv.disabled = i === 0; nx.disabled = i === sl.length - 1; const b = th[i]; b && b.scrollIntoView({block: 'nearest', inline: 'nearest'}); };
+  const vids = () => sl.forEach((x, k) => { const v = x.querySelector('video'); if (!v) return; if (k === cur && !RM) { const pr = v.play(); pr && pr.catch(() => {}); } else v.pause(); });
+  const mark = i => { if (i === cur && cnt.textContent.startsWith(i + 1 + ' ')) return; cur = i; vids(); th.forEach((b, k) => b.setAttribute('aria-current', k === i)); cnt.textContent = `${i + 1} / ${sl.length}`; pv.disabled = i === 0; nx.disabled = i === sl.length - 1; const b = th[i]; b && b.scrollIntoView({block: 'nearest', inline: 'nearest'}); };
   const go = i => { i = Math.max(0, Math.min(sl.length - 1, i)); tr.scrollTo({left: sl[i].offsetLeft - sl[0].offsetLeft, behavior: RM ? 'auto' : 'smooth'}); mark(i); };
   tr.addEventListener('scroll', () => mark(Math.round(Math.abs(tr.scrollLeft) / tr.clientWidth)), {passive: true});
   pv.onclick = () => go(cur - 1); nx.onclick = () => go(cur + 1);
