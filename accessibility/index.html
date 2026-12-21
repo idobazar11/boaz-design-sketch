@@ -905,6 +905,72 @@ html.a11y-still *,html.a11y-still *::before,html.a11y-still *::after{animation:n
 .pz.hl small,.faq p a,.doc a,.doc .lnk,.a11y a,.pd .tag{color:var(--blue)}
 .step::before{color:var(--blue)}
 .hours tr.today td:first-child::after{color:#b65a44}
+/* product gallery */
+.pd-gal{position:relative;margin-bottom:10px}
+.pd-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;border-radius:var(--r);scrollbar-width:none;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
+.pd-track::-webkit-scrollbar{display:none}
+.pd-track .pd-img{flex:0 0 100%;margin:0;border-radius:0;scroll-snap-align:center;scroll-snap-stop:always}
+.pd-track:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+.pd-arr{position:absolute;top:50%;z-index:2;width:42px;height:42px;margin-top:-21px;border:0;border-radius:50%;background:rgba(255,255,255,.92);color:var(--text);box-shadow:0 8px 24px -10px rgba(17,17,17,.35),inset 0 0 0 1px var(--line);display:grid;place-items:center;transition:opacity .25s,transform .25s var(--ease)}
+.pd-arr svg{width:18px;height:18px}
+.pd-arr.prev{inset-inline-start:12px}.pd-arr.next{inset-inline-end:12px}
+.pd-arr:hover{transform:scale(1.06)}
+.pd-arr:disabled{opacity:0;pointer-events:none}
+@media(hover:none){.pd-arr{display:none}}
+.pd-cnt{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);z-index:2;padding:4px 10px;border-radius:999px;background:rgba(17,17,17,.62);color:#fff;font:500 12px/1.3 var(--mono);direction:ltr;pointer-events:none}
+.pd-th{display:flex;gap:8px;margin:0 0 22px;padding:3px;overflow-x:auto;scrollbar-width:none}
+.pd-th::-webkit-scrollbar{display:none}
+.pd-th button{flex:none;width:64px;height:64px;padding:0;border:0;border-radius:12px;overflow:hidden;background:radial-gradient(70% 60% at 50% 42%,#ffffff,#f7f1e7 62%,#ede3d2);box-shadow:inset 0 0 0 1px var(--line);opacity:.62;transition:opacity .25s,box-shadow .25s}
+.pd-th button:hover{opacity:1}
+.pd-th button[aria-current=true]{opacity:1;box-shadow:0 0 0 2px var(--text)}
+.pd-th img{width:100%;height:100%;object-fit:cover;display:block}
+.pd-th.cut img{object-fit:contain;padding:9%}
+.sku{font-family:var(--mono);direction:ltr;unicode-bidi:isolate;letter-spacing:.02em}
+/* a second photo on hover */
+.card .im img.alt{position:absolute;inset:0;opacity:0;transition:opacity .45s var(--ease),transform .8s var(--ease)}
+@media(hover:hover){.card:hover .im img.alt{opacity:1}}
+/* search */
+html.s-open{overflow:hidden}
+.srch{position:fixed;inset:0;z-index:95;background:rgba(17,17,17,.3);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);padding:max(12px,env(safe-area-inset-top)) 12px 12px;overflow:auto;animation:sFade .25s ease}
+.srch-in{max-width:720px;margin:clamp(6px,9vh,96px) auto 0;background:var(--bg);border-radius:26px;box-shadow:0 40px 100px -30px rgba(17,17,17,.5),inset 0 0 0 1px var(--line);padding:10px;animation:sIn .34s var(--ease)}
+@keyframes sFade{from{opacity:0}}
+@keyframes sIn{from{opacity:0;transform:translateY(-12px) scale(.985)}}
+@media(prefers-reduced-motion:reduce){.srch,.srch-in{animation:none}}
+.srch-bar{display:flex;align-items:center;gap:8px;padding:5px;border-radius:18px;background:var(--bg-2)}
+.srch-bar>svg{width:22px;height:22px;margin-inline-start:12px;color:var(--mute);flex:none}
+.srch-bar input{flex:1;min-width:0;height:54px;border:0;background:none;font:inherit;font-size:19px;font-weight:500;color:var(--text);outline:none}
+.srch-bar input::placeholder{color:var(--mute);font-weight:400}
+.srch-bar input::-webkit-search-cancel-button{display:none}
+.srch-x{flex:none;min-height:42px;padding:0 15px;border:0;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 1px var(--line);font-size:14px;color:var(--mute)}
+.srch-x:hover{color:var(--text)}
+.srch-res{max-height:min(62vh,560px);overflow:auto;overscroll-behavior:contain}
+.s-h{margin:16px 12px 6px;font:500 12px/1 var(--mono);color:var(--mute);letter-spacing:.05em}
+.s-h small{margin-inline-start:6px;opacity:.7}
+.s-list{list-style:none;margin:0;padding:0}
+.s-it{width:100%;display:grid;grid-template-columns:58px minmax(0,1fr) auto;gap:14px;align-items:center;padding:8px 10px;border:0;background:none;border-radius:16px;text-align:start;color:inherit;font:inherit;transition:background .2s}
+.s-it:hover,.s-it[aria-selected=true]{background:var(--bg-2)}
+.s-im{width:58px;height:58px;border-radius:13px;overflow:hidden;background:radial-gradient(70% 60% at 50% 42%,#ffffff,#f7f1e7 62%,#ede3d2);box-shadow:inset 0 0 0 1px var(--line)}
+.s-im img{width:100%;height:100%;object-fit:cover;display:block}
+.s-im.cut img{object-fit:contain;padding:9%}
+.s-tx{min-width:0}
+.s-tx b{display:block;font-weight:600;font-size:16px;line-height:1.35;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.s-tx small{display:block;color:var(--mute);font-size:13.5px;line-height:1.4;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.s-it .price{font-size:15.5px;white-space:nowrap}
+.s-chips{display:flex;flex-wrap:wrap;gap:8px;padding:0 10px 8px}
+.s-chips .fchip{display:inline-flex;align-items:center;text-decoration:none;color:inherit;background:#fff}
+.s-chips .fchip:hover{background:var(--bg-2)}
+.s-all{display:flex;margin:10px;justify-content:center}
+.s-none{display:grid;gap:8px;justify-items:start;padding:18px 14px 12px}
+.s-none span{color:var(--mute);font-size:15px}
+.s-key{padding:8px 14px 4px;color:var(--mute);font-size:12.5px}
+.s-key kbd{font:500 11px var(--mono);padding:2px 6px;border-radius:6px;background:var(--bg-2);box-shadow:inset 0 0 0 1px var(--line)}
+@media(hover:none){.s-key{display:none}}
+.s-field{position:relative;display:flex;align-items:center}
+.s-field svg{position:absolute;z-index:1;inset-inline-start:14px;width:18px;height:18px;color:var(--mute);pointer-events:none}
+.s-field input{width:230px;min-height:42px;padding:0 14px;padding-inline-start:40px;border:0;border-radius:999px;background:rgba(255,255,255,.7);box-shadow:inset 0 0 0 1px var(--line);font:inherit;font-size:15px;color:var(--text)}
+.s-field input:focus{outline:none;box-shadow:inset 0 0 0 1.5px var(--text);background:#fff}
+@media(max-width:700px){.toolbar{position:relative;top:auto}.tb-end{flex-wrap:wrap;width:100%;gap:10px 14px}.s-field{flex:1 1 100%}.s-field input{width:100%}}
+@media(max-width:520px){.srch-in{margin-top:4px;border-radius:22px}.srch-bar input{font-size:17px;height:50px}.srch-res{max-height:none}}
 html.c-wait [data-c],html.c-wait [data-ci],html.c-wait [data-pr],html.c-wait [data-faq]{visibility:hidden}
 </style>
 </head>
@@ -920,11 +986,18 @@ html.c-wait [data-c],html.c-wait [data-ci],html.c-wait [data-pr],html.c-wait [da
       <li><a href="/about">אודות</a></li>
       <li><a href="/contact">צור קשר</a></li>
     </ul>
+    <button class="icon-btn" id="srchBtn" aria-label="חיפוש באתר" aria-haspopup="dialog" aria-controls="srch" title="חיפוש באתר"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg></button>
     <button class="icon-btn" id="cartBtn" aria-label="סל הקניות"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/></svg><span class="count" id="cartCount">0</span></button>
     <a class="btn b-main" href="/book">הזמנת סדנה</a>
     <button class="icon-btn burger" id="burger" aria-label="תפריט" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path class="l1" d="M4 8h16"/><path class="l2" d="M4 16h16"/></svg></button>
   </div>
 </header>
+<div class="srch" id="srch" role="dialog" aria-modal="true" aria-label="חיפוש באתר" hidden>
+  <div class="srch-in">
+    <div class="srch-bar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg><label class="sr" for="sq">חיפוש באתר</label><input id="sq" type="search" placeholder="שם מוצר, קטגוריה או מק״ט" autocomplete="off" enterkeyhint="search" role="combobox" aria-expanded="true" aria-controls="sres" aria-autocomplete="list"><button type="button" class="srch-x" id="srchX">סגירה</button></div>
+    <div class="srch-res" id="sres" role="listbox" aria-label="תוצאות"></div>
+  </div>
+</div>
 <nav class="menu" id="menu" aria-label="תפריט נייד">
   <a href="/">בית</a><a href="/workshops">סדנאות ומחירים</a><a href="/shop">חנות</a><a href="/about">אודות</a><a href="/contact">צור קשר</a>
   <a class="btn b-main" href="/book">הזמנת סדנה</a>
@@ -1155,6 +1228,7 @@ html.c-wait [data-c],html.c-wait [data-ci],html.c-wait [data-pr],html.c-wait [da
   <div class="toolbar"><div class="wrap">
     <div class="chips" id="cats" role="tablist" aria-label="קטגוריות"></div>
     <div class="tb-end">
+      <label class="s-field"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg><span class="sr">חיפוש בחנות</span><input id="shopQ" type="search" placeholder="חיפוש בחנות" autocomplete="off" enterkeyhint="search"></label>
       <label class="switch"><input type="checkbox" id="inStock" checked>רק מה שבמלאי</label>
       <select class="sel" id="sort" aria-label="מיון"><option value="rec">מומלצים</option><option value="low">מחיר: מהנמוך</option><option value="high">מחיר: מהגבוה</option><option value="sale">במבצע</option></select>
     </div>
@@ -1523,13 +1597,13 @@ $$('[data-logo]').forEach(el => el.innerHTML = '<svg viewBox="0 0 24 24" width="
 /* ---------- data ---------- */
 /* products and categories live in data/products.js, edited from /admin */
 const BZD = (() => {
-  if (/[?&]preview=draft/.test(location.search)) try { const d = JSON.parse(localStorage.getItem('bz-admin-draft')); if (d && d.data) { document.documentElement.classList.add('bz-preview'); d.data.products.forEach(p => { if (p._thumb) p.img = p._thumb; }); return d.data; } } catch (e) {}
+  if (/[?&]preview=draft/.test(location.search)) try { const d = JSON.parse(localStorage.getItem('bz-admin-draft')); if (d && d.data) { document.documentElement.classList.add('bz-preview'); d.data.products.forEach(p => { const th = Object.assign({}, p._th, p._thumb ? {[p.img]: p._thumb} : {}); if (th[p.img]) p.img = th[p.img]; p.imgs = (p.imgs || []).map(x => th[x] || x); }); return d.data; } } catch (e) {}
   return window.BZ_DATA || {cats: [], products: []};
 })();
 if (document.documentElement.classList.contains('bz-preview')) document.body.insertAdjacentHTML('beforeend', '<div class="pv-bar" role="status">תצוגה מקדימה של טיוטה מחדר העריכה · עוד לא פורסם</div>');
 const CATS = Object.fromEntries(BZD.cats.map(c => [c.id, c.n]));
 const imgURL = s => !s || /^(https?:|data:|[/])/.test(s) ? s : (PM ? '/' : '') + s;
-const P = BZD.products.filter(p => !p.hidden).map(p => ({...p, img: imgURL(p.img), cats: p.cats.filter(c => CATS[c]).length ? p.cats.filter(c => CATS[c]) : [BZD.cats[0].id], now: p.sale || p.price}));
+const P = BZD.products.filter(p => !p.hidden).map(p => ({...p, img: imgURL(p.img), imgs: (Array.isArray(p.imgs) ? p.imgs : []).filter(Boolean).map(imgURL), sku: String(p.sku || ''), cats: p.cats.filter(c => CATS[c]).length ? p.cats.filter(c => CATS[c]) : [BZD.cats[0].id], now: p.sale || p.price}));
 const byId = id => P.find(p => p.id === id);
 const fmt = n => (n % 1 ? n.toFixed(2) : n) + ' ₪';
 
@@ -1577,7 +1651,7 @@ if (TBL && !RM) {
 
 /* ---------- product cards ---------- */
 const card = p => `<article class="card${p.oos ? ' dim' : ''}" data-pid="${p.id}" tabindex="0" role="button" aria-label="${esc(p.n)}">
-  <div class="im${p.cut ? ' cut' : ''}"><img src="${p.img}" alt="${esc(p.n)}" loading="lazy">
+  <div class="im${p.cut ? ' cut' : ''}"><img src="${p.img}" alt="${esc(p.n)}" loading="lazy">${p.imgs[0] ? `<img class="alt" src="${p.imgs[0]}" alt="" loading="lazy" aria-hidden="true">` : ''}
     ${p.oos ? '<span class="badge oos">אזל זמנית</span>' : p.rib ? `<span class="badge sale">${esc(p.rib)}</span>` : p.sale ? '<span class="badge sale">מבצע</span>' : ''}
     ${p.oos ? '' : `<button class="add" data-add="${p.id}" aria-label="הוספה לסל"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>`}</div>
   <h3>${esc(p.n)}</h3>
@@ -1588,23 +1662,44 @@ const rail = $('#rail'), step = d => rail.scrollBy({left: -d * (rail.firstElemen
 rail.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') step(1); if (e.key === 'ArrowRight') step(-1); });
 $('#mosaic').innerHTML = P.slice(0, 18).map(p => `<button class="${p.cut ? 'cut' : ''}" data-pid="${p.id}" aria-label="${esc(p.n)}"><img src="${p.img}" alt="" loading="lazy"></button>`).join('');
 
+/* ---------- search ---------- */
+const FIN = {'ך': 'כ', 'ם': 'מ', 'ן': 'נ', 'ף': 'פ', 'ץ': 'צ'};
+const nrm = s => String(s || '').toLowerCase().replace(/[\u0591-\u05C7]/g, '').replace(/[ךםןףץ]/g, c => FIN[c]).replace(/יי/g, 'י').replace(/וו/g, 'ו').replace(/["'׳״`´’]/g, '').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+const IDX = P.map(p => ({p, n: nrm(p.n), k: nrm(p.sku).replace(/ /g, ''), h: nrm([p.n, p.sku, p.cats.map(c => CATS[c]).join(' '), p.rib, p.dim, p.desc].join(' '))}));
+const hasW = (h, v) => h.includes(v) || (v.length > 3 && /^[הובלשמכ]/.test(v) && h.includes(v.slice(1)));
+const findP = q => {
+  const t = nrm(q); if (!t) return [];
+  const w = t.split(' '), tc = t.replace(/ /g, '');
+  return IDX.map(x => {
+    const sc = x.k && x.k === tc ? 100 : x.n.startsWith(t) ? 80 : x.n.includes(t) ? 60 : w.every(v => hasW(x.n, v)) ? 50 : x.k && tc.length > 1 && x.k.includes(tc) ? 45 : w.every(v => hasW(x.h, v)) ? 20 : 0;
+    return [sc ? sc - (x.p.oos ? 5 : 0) : 0, x.p];
+  }).filter(a => a[0] > 0).sort((a, b) => b[0] - a[0]).map(a => a[1]);
+};
+
 /* ---------- shop ---------- */
-const S = {cat: 'all', inStock: true, sort: 'rec'};
+const S = {cat: 'all', inStock: true, sort: 'rec', q: ''};
+{ const q0 = new URLSearchParams(location.search).get('q'); if (q0) { S.q = q0.slice(0, 60); S.inStock = false; } }
 const renderCats = () => {
   const counts = {all: P.length}; P.forEach(p => p.cats.forEach(c => counts[c] = (counts[c] || 0) + 1));
   $('#cats').innerHTML = [['all', 'הכול'], ...Object.entries(CATS)].map(([k, v]) => `<button class="fchip${S.cat === k ? ' on' : ''}" data-cat="${k}" role="tab" aria-selected="${S.cat === k}">${v}<small>${counts[k] || 0}</small></button>`).join('');
 };
 const renderGrid = () => {
   let list = P.filter(p => (S.cat === 'all' || p.cats.includes(S.cat)) && (!S.inStock || !p.oos));
+  if (nrm(S.q)) { const r = findP(S.q); list = r.filter(p => list.includes(p)); }
   if (S.sort === 'low') list.sort((a, b) => a.now - b.now);
   if (S.sort === 'high') list.sort((a, b) => b.now - a.now);
   if (S.sort === 'sale') list = list.filter(p => p.sale);
   if (S.sort === 'rec') list.sort((a, b) => a.oos - b.oos);
   $('#grid').innerHTML = list.map(card).join('');
   $('#empty').hidden = list.length > 0;
+  $('#empty').innerHTML = nrm(S.q) ? `לא מצאנו בחנות את „${esc(S.q.trim())}"${S.cat !== 'all' || S.inStock ? '<br><button type="button" class="btn b-line" data-sclear style="margin-top:16px">לחפש בכל החנות</button>' : ''}` : 'אין מוצרים שמתאימים לסינון.';
 };
 $('#cats').addEventListener('click', e => { const b = e.target.closest('[data-cat]'); if (!b) return; S.cat = b.dataset.cat; renderCats(); renderGrid(); });
 $('#inStock').onchange = e => { S.inStock = e.target.checked; renderGrid(); };
+$('#inStock').checked = S.inStock; $('#shopQ').value = S.q;
+$('#shopQ').addEventListener('input', e => { S.q = e.target.value; renderGrid(); });
+$('#shopQ').addEventListener('keydown', e => { if (e.key === 'Enter') e.target.blur(); });
+$('#empty').addEventListener('click', e => { if (!e.target.closest('[data-sclear]')) return; S.cat = 'all'; S.inStock = false; $('#inStock').checked = false; renderCats(); renderGrid(); });
 $('#sort').onchange = e => { S.sort = e.target.value; renderGrid(); };
 $$('[data-cat-link]').forEach(a => a.addEventListener('click', () => { S.cat = a.dataset.catLink; renderCats(); renderGrid(); }));
 renderCats(); renderGrid();
@@ -1617,24 +1712,90 @@ const closeDr = silent => { const wasP = $('#pDrawer').classList.contains('open'
 scrim.onclick = closeDr; $$('[data-close]').forEach(b => b.onclick = closeDr);
 
 let pdQty = 1;
+const CHEV = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>`;
+const pdGal = p => {
+  const all = [p.img, ...p.imgs], c = p.cut ? ' cut' : '';
+  if (all.length < 2) return `<div class="pd-img${c}"><img src="${p.img}" alt="${esc(p.n)}"></div>`;
+  return `<div class="pd-gal"><div class="pd-track" tabindex="0" role="group" aria-roledescription="גלריה" aria-label="${all.length} תמונות של ${esc(p.n)}. חיצים ימינה ושמאלה">${all.map((x, i) => `<div class="pd-img${c}"><img src="${x}" alt="${esc(p.n)}${i ? ` · תמונה ${i + 1}` : ''}"${i ? ' loading="lazy"' : ''} draggable="false"></div>`).join('')}</div>
+    <button type="button" class="pd-arr prev" aria-label="התמונה הקודמת" disabled>${CHEV('M9 6l6 6-6 6')}</button><button type="button" class="pd-arr next" aria-label="התמונה הבאה">${CHEV('M15 6l-6 6 6 6')}</button><span class="pd-cnt">1 / ${all.length}</span></div>
+    <div class="pd-th${c}">${all.map((x, i) => `<button type="button" data-gi="${i}" aria-label="תמונה ${i + 1}" aria-current="${!i}"><img src="${x}" alt="" loading="lazy"></button>`).join('')}</div>`;
+};
+const wireGal = () => {
+  const tr = $('#pdBody .pd-track'); if (!tr) return;
+  const sl = [...tr.children], th = $$('#pdBody .pd-th button'), cnt = $('#pdBody .pd-cnt'), pv = $('#pdBody .pd-arr.prev'), nx = $('#pdBody .pd-arr.next');
+  let cur = 0;
+  const mark = i => { if (i === cur && cnt.textContent.startsWith(i + 1 + ' ')) return; cur = i; th.forEach((b, k) => b.setAttribute('aria-current', k === i)); cnt.textContent = `${i + 1} / ${sl.length}`; pv.disabled = i === 0; nx.disabled = i === sl.length - 1; const b = th[i]; b && b.scrollIntoView({block: 'nearest', inline: 'nearest'}); };
+  const go = i => { i = Math.max(0, Math.min(sl.length - 1, i)); tr.scrollTo({left: sl[i].offsetLeft - sl[0].offsetLeft, behavior: RM ? 'auto' : 'smooth'}); mark(i); };
+  tr.addEventListener('scroll', () => mark(Math.round(Math.abs(tr.scrollLeft) / tr.clientWidth)), {passive: true});
+  pv.onclick = () => go(cur - 1); nx.onclick = () => go(cur + 1);
+  th.forEach((b, k) => b.onclick = () => go(k));
+  tr.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') { e.preventDefault(); go(cur + 1); } if (e.key === 'ArrowRight') { e.preventDefault(); go(cur - 1); } });
+};
 const openProduct = (id, fromRoute) => {
   const p = byId(id); if (!p) return; pdQty = 1;
   if (PM && !fromRoute) { pPrev = location.pathname; history.pushState(null, '', '/shop/' + p.slug); }
   setMeta('shop', p);
   track('view_item', {currency: 'ILS', value: p.now, items: [{item_id: p.id, item_name: p.n, item_category: CATS[p.cats[0]], price: p.now}]});
-  $('#pdBody').innerHTML = `<div class="pd-img${p.cut ? ' cut' : ''}"><img src="${p.img}" alt="${esc(p.n)}"></div>
+  $('#pdBody').innerHTML = `${pdGal(p)}
     <span class="tag">${esc(p.cats.map(c => CATS[c]).join(' · '))}</span>
     <h2>${esc(p.n)}</h2>
     <div class="price"><bdi>${fmt(p.now)}</bdi>${p.sale ? `<s><bdi>${fmt(p.price)}</bdi></s>` : ''}</div>
     ${p.desc ? `<p class="pd-desc">${esc(p.desc).replace(/\n/g, '<br>')}</p>` : ''}
-    <div class="specs">${p.dim ? `<div><span>מידות / פרטים</span><span>${esc(p.dim)}</span></div>` : ''}<div><span>ייצור</span><span>הדפסת תלת־ממד</span></div><div><span>זמינות</span><span>${p.oos ? 'אזל זמנית מהמלאי' : 'במלאי'}</span></div><div><span>קבלה</span><span>איסוף עצמי מהסטודיו, היצירה 1 ראש העין</span></div></div>
+    <div class="specs">${p.sku ? `<div><span>מק״ט</span><span class="sku">${esc(p.sku)}</span></div>` : ''}${p.dim ? `<div><span>מידות / פרטים</span><span>${esc(p.dim)}</span></div>` : ''}<div><span>ייצור</span><span>הדפסת תלת־ממד</span></div><div><span>זמינות</span><span>${p.oos ? 'אזל זמנית מהמלאי' : 'במלאי'}</span></div><div><span>קבלה</span><span>איסוף עצמי מהסטודיו, היצירה 1 ראש העין</span></div></div>
     ${p.oos ? `<div class="pd-actions"><a class="btn b-wa" href="https://wa.me/${PHONE}?text=${encodeURIComponent('היי בועז, אשמח לדעת מתי ״' + p.n + '״ יחזור למלאי')}"><svg viewBox="0 0 24 24" fill="currentColor"><use href="#wa"/></svg>עדכנו אותי כשיחזור</a></div>`
       : `<div class="pd-actions"><div class="qty"><button data-q="1" aria-label="הוספה">+</button><output id="pdQ">1</output><button data-q="-1" aria-label="הפחתה">−</button></div><button class="btn b-dk" data-add="${p.id}" data-from-pd>הוספה לסל</button></div>`}
     `;
   const upd = () => {};
   $$('#pdBody [data-q]').forEach(b => b.onclick = () => { pdQty = Math.max(1, Math.min(20, pdQty + +b.dataset.q)); $('#pdQ').textContent = pdQty; upd(); });
   openDr($('#pDrawer'));
+  wireGal();
 };
+
+/* ---------- search window (nav button, "/" or Ctrl+K) ---------- */
+const SRCH = $('#srch'), sq = $('#sq'), sres = $('#sres');
+const PG = [['workshops', 'סדנאות ומחירים', 'סדנה סדנאות יום הולדת ימי הולדת גיבוש צוות חברה משפחה ילדים מחיר מחירים'], ['book', 'הזמנת סדנה', 'הזמנה להזמין סדנה תאריך פנוי מקדמה'], ['about', 'נעים להכיר, בועז', 'בועז מתן מעצב אודות מי אנחנו'], ['contact', 'צור קשר ושעות פתיחה', 'טלפון וואטסאפ מייל כתובת שעות פתיחה מתחם מתן ראש העין הגעה ניווט וויז'], ['terms', 'תקנון', 'תקנון ביטול החזר משלוח איסוף'], ['access', 'הצהרת נגישות', 'נגישות']].map(([k, n, w]) => ({k, n, h: nrm(n + ' ' + w)}));
+let sSel = -1, sLast = null;
+const sItems = () => $$('#sres .s-it');
+const sMark = i => { const it = sItems(); sSel = it.length ? (i + it.length) % it.length : -1; it.forEach((b, k) => b.setAttribute('aria-selected', k === sSel)); sq.setAttribute('aria-activedescendant', sSel >= 0 ? it[sSel].id : ''); if (sSel >= 0) it[sSel].scrollIntoView({block: 'nearest'}); };
+const renderS = () => {
+  const q = sq.value, t = nrm(q), r = findP(q);
+  sSel = -1; sq.removeAttribute('aria-activedescendant');
+  if (!t) { sres.innerHTML = `<p class="s-h">לפי קטגוריה</p><div class="s-chips">${Object.entries(CATS).map(([k, v]) => `<a class="fchip" href="/shop" data-scat="${k}">${esc(v)}</a>`).join('')}</div><p class="s-key"><kbd>↑</kbd> <kbd>↓</kbd> לבחירה · <kbd>Enter</kbd> לפתיחה · <kbd>Esc</kbd> לסגירה</p>`; return; }
+  const w = t.split(' '), pages = PG.filter(x => w.every(v => hasW(x.h, v))).slice(0, 3);
+  const pgHTML = pages.length ? `<p class="s-h">עמודים</p><div class="s-chips">${pages.map(x => `<a class="fchip" href="${PM ? PATHS[x.k] : '#' + x.k}" data-spg>${esc(x.n)}</a>`).join('')}</div>` : '';
+  sres.innerHTML = (!r.length && pages.length ? pgHTML : '') + (r.length ? `<p class="s-h">מוצרים<small>${r.length}</small></p><ul class="s-list">${r.slice(0, 8).map((p, i) => `<li><button type="button" class="s-it" role="option" id="so${i}" aria-selected="false" data-spid="${p.id}"><span class="s-im${p.cut ? ' cut' : ''}"><img src="${p.img}" alt="" loading="lazy"></span><span class="s-tx"><b>${esc(p.n)}</b><small>${esc(CATS[p.cats[0]] || '')}${p.sku ? ` · מק״ט <span class="sku">${esc(p.sku)}</span>` : ''}${p.oos ? ' · אזל זמנית' : ''}</small></span><span class="price"><bdi>${fmt(p.now)}</bdi></span></button></li>`).join('')}</ul>${r.length > 1 ? `<a class="btn b-line s-all" href="/shop" data-sall>${r.length > 8 ? `לכל ${r.length} התוצאות בחנות` : 'להציג את התוצאות בחנות'}</a>` : ''}`
+    : `<div class="s-none">${pages.length ? '<p class="s-h" style="margin:0 0 4px">מוצרים</p>' : ''}<b>לא מצאנו מוצר בשם „${esc(q.trim())}".</b><span>נסו מילה אחרת או קטגוריה, או שאלו את בועז ישירות.</span><a class="btn b-wa" href="https://wa.me/${PHONE}?text=${encodeURIComponent('היי בועז, אני מחפש/ת באתר: ' + q.trim())}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><use href="#wa"/></svg>לשאול בוואטסאפ</a></div>`)
+    + (r.length ? pgHTML : '');
+  clearTimeout(sLast); sLast = setTimeout(() => track('search', {search_term: q.trim()}), 1200);
+};
+const openS = (q = '') => {
+  if (!SRCH.hidden) return sq.focus();
+  closeDr(1); closeMenu && closeMenu();
+  SRCH.hidden = false; document.documentElement.classList.add('s-open'); $('#srchBtn').setAttribute('aria-expanded', 'true');
+  sq.value = q; renderS(); setTimeout(() => sq.focus(), 20);
+};
+const closeS = (back = true) => { if (SRCH.hidden) return; SRCH.hidden = true; document.documentElement.classList.remove('s-open'); $('#srchBtn').setAttribute('aria-expanded', 'false'); if (back) $('#srchBtn').focus({preventScroll: true}); };
+$('#srchBtn').onclick = () => openS(); $('#srchX').onclick = () => closeS();
+SRCH.addEventListener('mousedown', e => { if (e.target === SRCH) closeS(); });
+sq.addEventListener('input', renderS);
+sq.addEventListener('keydown', e => {
+  if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); sMark(sSel + (e.key === 'ArrowDown' ? 1 : -1)); }
+  else if (e.key === 'Enter') { e.preventDefault(); const it = sItems(); if (it.length) it[Math.max(0, sSel)].click(); }
+  else if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); closeS(); }
+  else if (e.key === 'Tab') { const f = $$('#srch button,#srch a,#srch input').filter(x => x.offsetParent !== null); if (!e.shiftKey && f[f.length - 1] === sq) { e.preventDefault(); f[0].focus(); } }
+});
+SRCH.addEventListener('keydown', e => { if (e.key === 'Escape') { e.stopPropagation(); closeS(); } });
+sres.addEventListener('click', e => {
+  const it = e.target.closest('[data-spid]');
+  if (it) { closeS(false); openProduct(it.dataset.spid); return; }
+  const a = e.target.closest('[data-sall],[data-scat]');
+  if (a) { S.cat = a.dataset.scat || 'all'; S.q = a.hasAttribute('data-sall') ? sq.value : ''; if (S.q) { S.inStock = false; $('#inStock').checked = false; } $('#shopQ').value = S.q; renderCats(); renderGrid(); }
+  if (e.target.closest('a')) closeS(false);
+});
+document.addEventListener('keydown', e => {
+  const typing = e.target.closest && e.target.closest('input,textarea,select,[contenteditable]');
+  if ((e.key === 'k' && (e.metaKey || e.ctrlKey)) || (e.key === '/' && !typing && !e.metaKey && !e.ctrlKey && !e.altKey)) { e.preventDefault(); openS(); }
+});
 
 /* ---------- cart ---------- */
 let cart = store.get('boaz-cart', []).filter(c => byId(c.id));
