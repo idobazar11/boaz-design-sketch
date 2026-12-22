@@ -531,7 +531,7 @@ const loadPub = async () => {
   return clone(window.BZ_DATA);
 };
 const saveDraft = () => {
-  try { localStorage.setItem(DKEY, JSON.stringify({base: pub.rev, at: Date.now(), data: D})); }
+  try { localStorage.setItem(DKEY, JSON.stringify({base: pub.rev, pid: pub.pubId || '', bq: qtyMap(pub), at: Date.now(), data: D})); }
   catch (e) { toast('הדפדפן מלא. כדאי לפרסם כדי לא לאבד שינויים'); }
   refresh();
 };
@@ -916,7 +916,9 @@ const api = async (path, body, method = body ? 'POST' : 'GET') => {
   return j;
 };
 const b64 = blob => new Promise((res, rej) => { const fr = new FileReader(); fr.onload = () => res(String(fr.result).split(',')[1]); fr.onerror = rej; fr.readAsDataURL(blob); });
-const cleanData = () => ({rev: pub.rev, updated: new Date().toISOString().slice(0, 19), cats: clone(D.cats), products: D.products.map(p => { const o = {}; ['id', ...FIELDS].forEach(k => o[k] = p[k]); return o; })});
+const qtyMap = d => Object.fromEntries((d.products || []).map(p => [p.id, Number.isInteger(p.qty) ? p.qty : null]));
+const rebaseStock = (base, now) => { const bq = base.products ? qtyMap(base) : base, np = new Map(now.products.map(p => [p.id, p])); let n = 0; D.products.forEach(p => { const x = np.get(p.id); if (x && p.id in bq && (p.qty ?? null) === bq[p.id] && (x.qty ?? null) !== bq[p.id]) { p.qty = x.qty; p.oos = x.oos; n++; } }); return n; };
+const cleanData = () => ({rev: pub.rev, updated: new Date().toISOString().slice(0, 19), pubId: Math.random().toString(36).slice(2, 10), cats: clone(D.cats), products: D.products.map(p => { const o = {}; ['id', ...FIELDS].forEach(k => o[k] = p[k]); return o; })});
 const backup = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(cleanData(), null, 1)], {type: 'application/json'})); a.download = `boaz-products-${new Date().toISOString().slice(0, 10)}.json`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); };
 const changeList = () => `<ul>${changes().slice(0, 40).map(c => `<li><b>${esc(c.n)}</b><em>${esc(c.t)}</em></li>`).join('')}</ul>`;
 
@@ -986,6 +988,8 @@ async function supaPublish(line) {
     }
     const l = line('שומר את המוצרים…');
     const data = cleanData();
+    { const {data: cur} = await sb.from('store').select('rev,data').eq('id', 1).single();
+      if (cur && cur.rev !== pub.rev && cur.data && cur.data.pubId && cur.data.pubId === pub.pubId) { rebaseStock(pub, cur.data); pub = norm({...cur.data, rev: cur.rev}); Object.assign(data, cleanData(), {pubId: data.pubId}); } }
     const {data: rev, error} = await sb.rpc('publish_store', {base_rev: pub.rev, new_data: data});
     if (error) return fail(/conflict/.test(error.message) ? 'מישהו עדכן את החנות ממקום אחר בינתיים. מרעננים את הדף ומנסים שוב (הטיוטה שמורה).' : /not_admin/.test(error.message) ? 'המשתמש הזה לא מוגדר כמנהל החנות.' : 'משהו השתבש בשמירה. הטיוטה שמורה, אפשר לנסות שוב.');
     const out = {...data, rev, updated: new Date().toISOString().slice(0, 19)};
@@ -1279,7 +1283,8 @@ addEventListener('beforeunload', e => { if (cDirty) { e.preventDefault(); e.retu
   D = clone(pub);
   if (draft && draft.data) {
     D = norm(draft.data);
-    if (draft.base !== pub.rev) { $('#draftBanner').hidden = false; }
+    if (draft.base !== pub.rev && draft.pid && draft.pid === pub.pubId && draft.bq) { rebaseStock(draft.bq, pub); saveDraft(); if (changes().length) toast('הטיוטה שלך שוחזרה, עם המלאי העדכני'); }
+    else if (draft.base !== pub.rev) { $('#draftBanner').hidden = false; }
     else if (changes().length) toast('הטיוטה שלך שוחזרה');
   }
   $('#keepDraft').onclick = () => { $('#draftBanner').hidden = true; };
