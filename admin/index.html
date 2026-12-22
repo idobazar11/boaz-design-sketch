@@ -166,6 +166,7 @@ main{max-width:1180px;margin:0 auto;padding:22px 20px 120px}
 .gi .ga svg{width:14px;height:14px}
 .pv-img .cnt{position:absolute;bottom:10px;inset-inline-end:10px;z-index:1;padding:3px 9px;border-radius:999px;font:600 11.5px var(--mono);background:rgba(8,12,11,.7);color:var(--text)}
 .sku{font:500 12px var(--mono);color:var(--mute);direction:ltr;unicode-bidi:isolate}
+.qlow{color:var(--mustard)}.qout{color:#f0a291}
 .f .in.ltr{direction:ltr;text-align:left;font-family:var(--mono)}
 .skubulk{border:0;background:none;padding:0;color:var(--mustard);font-size:13px;text-decoration:underline;text-underline-offset:3px}
 .vbox{display:flex;gap:14px;align-items:center;flex-wrap:wrap;padding:14px;border-radius:var(--r);box-shadow:inset 0 0 0 1.5px var(--line-2)}
@@ -400,7 +401,10 @@ dialog::backdrop{background:rgba(4,7,6,.65)}
       <input type="file" id="vfile" accept="video/mp4,video/webm,video/quicktime,.mp4,.mov,.m4v,.webm" hidden>
       <div class="vbox" id="vbox"></div><span class="err" id="eVid"></span></div>
     <label class="f"><span>שם המוצר</span><input class="in" id="fN" maxlength="80" required><span class="err" id="eN"></span></label>
-    <label class="f"><span>מק״ט <em>לא חובה · מופיע בעמוד המוצר ובהזמנות</em></span><input class="in ltr" id="fSku" maxlength="32" spellcheck="false" autocapitalize="characters" autocomplete="off" placeholder="BZ-001"><div class="sugg" id="skuS"></div><span class="err" id="eSku"></span></label>
+    <div class="two">
+      <label class="f"><span>מק״ט <em>לא חובה</em></span><input class="in ltr" id="fSku" maxlength="32" spellcheck="false" autocapitalize="characters" autocomplete="off" placeholder="BZ-001"><div class="sugg" id="skuS"></div><span class="err" id="eSku"></span></label>
+      <label class="f"><span>כמות במלאי <em>לא חובה</em></span><input class="in ltr" id="fQty" type="number" inputmode="numeric" min="0" max="99999" step="1" autocomplete="off" placeholder="לא עוקבים"><span class="hint" id="qtyH" style="font-size:12px"></span><span class="err" id="eQty"></span></label>
+    </div>
     <div class="f"><span>קטגוריה</span><div class="cchips" id="fCats"></div><span class="err" id="eC"></span></div>
     <div class="two">
       <label class="f"><span>מחיר</span><span class="money"><input class="in" id="fP" inputmode="decimal" autocomplete="off"></span><span class="err" id="eP"></span></label>
@@ -453,10 +457,10 @@ const BASE = new URL('../', location.href.replace(/[?#].*$/, '')).href;
 const API = BASE + 'api/admin/';
 const FILE_MODE = /index\.html$/.test(location.pathname);
 const DKEY = 'bz-admin-draft';
-const FIELDS = ['n', 'sku', 'slug', 'cats', 'price', 'sale', 'img', 'imgs', 'vid', 'vposter', 'cut', 'oos', 'dim', 'rib', 'desc', 'hidden'];
+const FIELDS = ['n', 'sku', 'qty', 'slug', 'cats', 'price', 'sale', 'img', 'imgs', 'vid', 'vposter', 'cut', 'oos', 'dim', 'rib', 'desc', 'hidden'];
 const MAXVID = 50 * 1024 * 1024;
 const MAXIMG = 10;
-const LABEL = {n: 'שם', slug: 'כתובת', cats: 'קטגוריה', price: 'מחיר', sale: 'מבצע', img: 'תמונה ראשית', vid: 'סרטון', vposter: 'סרטון', imgs: 'תמונות', sku: 'מק״ט', cut: 'רקע', oos: 'מלאי', dim: 'מידות', rib: 'תגית', desc: 'תיאור', hidden: 'הצגה'};
+const LABEL = {n: 'שם', slug: 'כתובת', cats: 'קטגוריה', price: 'מחיר', sale: 'מבצע', img: 'תמונה ראשית', qty: 'כמות במלאי', vid: 'סרטון', vposter: 'סרטון', imgs: 'תמונות', sku: 'מק״ט', cut: 'רקע', oos: 'מלאי', dim: 'מידות', rib: 'תגית', desc: 'תיאור', hidden: 'הצגה'};
 const RIBS = ['מבצע חג', 'חדש', 'רב מכר', 'מהדורה מוגבלת', 'מתנה מושלמת'];
 
 let mode = 'demo', pub = null, D = null;
@@ -533,7 +537,7 @@ const saveDraft = () => {
 };
 const clearDraft = async () => { try { localStorage.removeItem(DKEY); } catch (e) {} await idb.clear(); };
 const norm = d => { (d.products || []).forEach(p => {
-  if (!Array.isArray(p.imgs)) p.imgs = []; if (typeof p.sku !== 'string') p.sku = ''; if (typeof p.vid !== 'string') p.vid = ''; if (typeof p.vposter !== 'string') p.vposter = '';
+  if (!Array.isArray(p.imgs)) p.imgs = []; if (typeof p.sku !== 'string') p.sku = ''; if (typeof p.vid !== 'string') p.vid = ''; if (!Number.isInteger(p.qty) || p.qty < 0) p.qty = null; if (typeof p.vposter !== 'string') p.vposter = '';
   if (p._thumb) { p._th = Object.assign(p._th || {}, {[p.img]: p._thumb}); delete p._thumb; }
 }); return d; };
 const allPaths = p => [p.img, ...(p.imgs || [])].filter(Boolean);
@@ -571,7 +575,7 @@ const rowHTML = p => {
     <button class="grip" aria-label="שינוי מיקום: ${esc(p.n)}. חיצים למעלה ולמטה" title="גררו לשינוי הסדר"><svg><use href="#i-grip"/></svg></button>
     <button class="thumb${p.cut ? ' cut' : ''}${src ? '' : ' none'}" data-edit tabindex="-1" aria-hidden="true">${src ? `<img src="${esc(src)}" alt="" loading="lazy">` : '<svg><use href="#i-img"/></svg>'}</button>
     <div class="info"><button class="nm" data-edit>${esc(p.n || 'ללא שם')}</button>
-      <div class="meta">${isNew ? '<span class="tag new">חדש</span>' : ''}${p.sku ? `<span class="sku">${esc(p.sku)}</span>` : ''}${(p.imgs || []).length ? `<span title="תמונות">${p.imgs.length + 1} תמונות</span>` : ''}${p.vid ? '<span>· סרטון</span>' : ''}<span>${esc(p.cats.map(catName).join(' · '))}</span>${p.oos ? '<span class="tag oos">אזל</span>' : ''}${p.hidden ? '<span class="tag hid">מוסתר</span>' : ''}${p.rib ? `<span class="tag rib">${esc(p.rib)}</span>` : ''}${dirty && !isNew ? '<span class="tag rib" title="השינוי עוד לא באתר">לא פורסם</span>' : ''}</div></div>
+      <div class="meta">${isNew ? '<span class="tag new">חדש</span>' : ''}${p.sku ? `<span class="sku">${esc(p.sku)}</span>` : ''}${p.qty !== null && p.qty !== undefined ? `<span class="${p.qty === 0 ? 'qout' : p.qty <= 3 ? 'qlow' : ''}">${p.qty === 0 ? 'מלאי 0' : 'במלאי ' + p.qty}</span>` : ''}${(p.imgs || []).length ? `<span title="תמונות">${p.imgs.length + 1} תמונות</span>` : ''}${p.vid ? '<span>· סרטון</span>' : ''}<span>${esc(p.cats.map(catName).join(' · '))}</span>${p.oos ? '<span class="tag oos">אזל</span>' : ''}${p.hidden ? '<span class="tag hid">מוסתר</span>' : ''}${p.rib ? `<span class="tag rib">${esc(p.rib)}</span>` : ''}${dirty && !isNew ? '<span class="tag rib" title="השינוי עוד לא באתר">לא פורסם</span>' : ''}</div></div>
     <div class="mrow">
       <label class="fld pr"><span>מחיר</span><input data-k="price" inputmode="decimal" value="${p.price}" aria-label="מחיר ${esc(p.n)}"></label>
       <label class="fld sl"><span>מבצע</span><input data-k="sale" inputmode="decimal" value="${p.sale || ''}" placeholder="—" aria-label="מחיר מבצע ${esc(p.n)}"></label>
@@ -698,7 +702,7 @@ const ed = $('#ed');
 const fillPv = () => {
   const box = $('#pvImg'), src = G[0] ? G[0].thumb : '';
   box.className = 'pv-img' + ($('#fCut').checked ? ' cut' : '');
-  renderGal(); renderVid();
+  renderGal(); renderVid(); qtyHint();
   const badge = $('#sOut').getAttribute('aria-pressed') === 'true' ? '<span class="bd oos">אזל זמנית</span>' : $('#fR').value.trim() ? `<span class="bd">${esc($('#fR').value.trim())}</span>` : toNum($('#fS').value) ? '<span class="bd">מבצע</span>' : '';
   box.innerHTML = badge + (src ? `<img src="${esc(src)}" alt="">` : '<span>אין תמונה</span>') + (G.length > 1 ? `<span class="cnt">1/${G.length}</span>` : '');
   $('#pvN').textContent = $('#fN').value.trim() || 'שם המוצר';
@@ -769,7 +773,7 @@ const openEd = (id, seed) => {
   V = W.vid ? {path: W.vid, poster: W.vposter, pthumb: thumbOf(W, W.vposter), src: /^https?:/.test(W.vid) ? W.vid : ''} : null; $('#eVid').textContent = '';
   if (V && !V.src) idb.get(V.path).then(b => { if (b && V && V.path === W.vid) { V.src = URL.createObjectURL(b); renderVid(); } });
   $('#edT').textContent = isNew ? 'מוצר חדש' : 'עריכת מוצר';
-  $('#fN').value = W.n; $('#fP').value = W.price || ''; $('#fS').value = W.sale || ''; $('#fR').value = W.rib; $('#fD').value = W.dim; $('#fDesc').value = W.desc || ''; $('#fSlug').value = W.slug; $('#fSku').value = W.sku || ''; $('#fCut').checked = W.cut; $('#fVis').checked = !W.hidden;
+  $('#fN').value = W.n; $('#fP').value = W.price || ''; $('#fS').value = W.sale || ''; $('#fR').value = W.rib; $('#fD').value = W.dim; $('#fDesc').value = W.desc || ''; $('#fSlug').value = W.slug; $('#fSku').value = W.sku || ''; $('#fQty').value = W.qty ?? ''; $('#fCut').checked = W.cut; $('#fVis').checked = !W.hidden;
   $('#fCats').innerHTML = D.cats.map(c => `<button type="button" class="cc" data-c="${c.id}" aria-pressed="${W.cats.includes(c.id)}">${esc(c.n)}</button>`).join('');
   $('#ribS').innerHTML = RIBS.map(r => `<button type="button">${r}</button>`).join('');
   $('#slugNote').textContent = isNew || !pubBy(W.id) ? 'נוצרת לבד מהשם. עדיף באנגלית, למשל fox-puzzle.' : 'זו כתובת שכבר באתר. אם משנים אותה, קישורים ישנים למוצר יפסיקו לעבוד.';
@@ -781,7 +785,7 @@ const openEd = (id, seed) => {
   setTimeout(() => (isNew ? $('#fN') : $('#edX')).focus(), 80);
 };
 const closeEd = () => { ed.classList.remove('on'); ed.setAttribute('aria-hidden', 'true'); $('#scrim').classList.remove('on'); document.body.style.overflow = ''; W = null; G = []; V = null; if (lastFocus && lastFocus.isConnected) lastFocus.focus(); };
-const edDirty = () => W && (!gSame() || (V ? V.path || 'new' : '') !== (W.vid || '') || $('#fSku').value.trim() !== (W.sku || '') || $('#fN').value.trim() !== W.n || String(toNum($('#fP').value) || 0) !== String(W.price || 0) || String(toNum($('#fS').value) || 0) !== String(W.sale || 0) || $('#fR').value.trim() !== W.rib || $('#fD').value.trim() !== W.dim || $('#fDesc').value.trim() !== (W.desc || '') || $('#fCut').checked !== W.cut || $('#fVis').checked === W.hidden || ($('#sOut').getAttribute('aria-pressed') === 'true') !== W.oos || !same($$('#fCats [aria-pressed=true]').map(b => b.dataset.c), W.cats.filter(c => D.cats.some(x => x.id === c))) || $('#fSlug').value.trim() !== W.slug);
+const edDirty = () => W && (!gSame() || (V ? V.path || 'new' : '') !== (W.vid || '') || $('#fSku').value.trim() !== (W.sku || '') || ($('#fQty').value.trim() === '' ? null : Number($('#fQty').value)) !== (W.qty ?? null) || $('#fN').value.trim() !== W.n || String(toNum($('#fP').value) || 0) !== String(W.price || 0) || String(toNum($('#fS').value) || 0) !== String(W.sale || 0) || $('#fR').value.trim() !== W.rib || $('#fD').value.trim() !== W.dim || $('#fDesc').value.trim() !== (W.desc || '') || $('#fCut').checked !== W.cut || $('#fVis').checked === W.hidden || ($('#sOut').getAttribute('aria-pressed') === 'true') !== W.oos || !same($$('#fCats [aria-pressed=true]').map(b => b.dataset.c), W.cats.filter(c => D.cats.some(x => x.id === c))) || $('#fSlug').value.trim() !== W.slug);
 const tryClose = async () => { if (!edDirty() || await ask('לסגור בלי לשמור?', 'השינויים במוצר הזה לא יישמרו.', 'לסגור', 'להמשיך לערוך')) closeEd(); };
 
 $('#edForm').addEventListener('input', e => {
@@ -794,6 +798,8 @@ $('#edForm').addEventListener('change', fillPv);
 $('#edForm').onsubmit = e => e.preventDefault();
 $('#fCats').onclick = e => { const b = e.target.closest('[data-c]'); if (b) { b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true'); $('#eC').textContent = ''; } };
 $('#ribS').onclick = e => { const b = e.target.closest('button'); if (b) { $('#fR').value = b.textContent; fillPv(); } };
+const qtyHint = () => { const v = $('#fQty').value.trim(); $('#qtyH').textContent = v === '' ? '' : v === '0' ? 'מופיע באתר כ"אזל"' : +v <= 3 ? 'באתר יופיע "נשארו ' + v + '"' : ''; };
+$('#fQty').addEventListener('input', () => { const v = $('#fQty').value.trim(); if (v !== '' && Number.isInteger(+v) && +v >= 0) setStock(+v === 0); qtyHint(); });
 $('#skuS').onclick = e => { if (e.target.closest('[data-sku]')) { $('#fSku').value = nextSku(); $('#eSku').textContent = ''; fillPv(); } };
 $('#gal').onclick = e => {
   const b = e.target.closest('[data-ga]'); if (!b) return;
@@ -842,18 +848,21 @@ const validate = () => {
   if (sl !== null && (!(sl > 0) || !(sl < pr))) bad('#fS', '#eS', 'נמוך מהמחיר הרגיל, או ריק');
   if (!cats.length) bad(null, '#eC', 'בוחרים לפחות קטגוריה אחת');
   if (!G.length && $('#fVis').checked) bad(null, '#eImg', 'מוצר שמוצג באתר צריך תמונה');
+  const qs = $('#fQty').value.trim(), qty = qs === '' ? null : Number(qs);
+  if (qs !== '' && !(Number.isInteger(qty) && qty >= 0 && qty <= 99999)) bad('#fQty', '#eQty', 'מספר שלם, 0 ומעלה');
   const sku = $('#fSku').value.trim().replace(/\s+/g, ' ');
   if (sku && !/^[\p{L}\p{N}][\p{L}\p{N} ._\/-]*$/u.test(sku)) bad('#fSku', '#eSku', 'אותיות, מספרים, מקף, נקודה או לוכסן');
   else if (sku && D.products.some(p => p.id !== W.id && skuKey(p.sku) === skuKey(sku))) bad('#fSku', '#eSku', 'המק״ט הזה כבר שייך למוצר אחר');
   if (!SLUG_RE.test(slug)) { bad('#fSlug', '#eSlug', 'רק אותיות באנגלית, מספרים ומקפים'); $('details.adv').open = true; }
   else if (D.products.some(p => p.slug === slug && p.id !== W.id)) { bad('#fSlug', '#eSlug', 'הכתובת הזו כבר תפוסה'); $('details.adv').open = true; }
   if (!ok) { const f = $('#edForm .bad') || $('.err:not(:empty)'); f && f.scrollIntoView({block: 'center', behavior: 'smooth'}); }
-  return ok && {n, sku, price: pr, sale: sl || 0, cats, slug};
+  return ok && {n, sku, qty, price: pr, sale: sl || 0, cats, slug};
 };
 $('#edSave').onclick = async () => {
   const v = validate(); if (!v) return;
   const isNew = !!W._new, p = isNew ? W : byId(W.id);
   if (!isNew && !p) { closeEd(); return; }
+  if (v.qty !== null) $('#sOut').setAttribute('aria-pressed', String(v.qty === 0));
   Object.assign(p, v, {rib: $('#fR').value.trim(), dim: $('#fD').value.trim(), desc: $('#fDesc').value.trim(), cut: $('#fCut').checked, hidden: !$('#fVis').checked, oos: $('#sOut').getAttribute('aria-pressed') === 'true'});
   const oldLocal = Object.keys(p._th || {}), th = {};
   for (const g of G) {
@@ -1113,7 +1122,7 @@ $('#logout').onclick = async () => { if (sb) await sb.auth.signOut(); else try {
 const setMode = (m, label) => { mode = m; const c = $('#mode'); c.className = 'chip ' + m; c.querySelector('.l').textContent = label; c.title = label; };
 
 /* ---------- site content: texts, prices, hours, images (תוכן האתר) ---------- */
-const CDEF = {"text": {"hero_lead": "סדנאות פאזלים תלת־ממדיים המשלבות הרכבה אישית במסגרת קבוצתית, ומותאמות לאירועים רבי משתתפים: ימי הולדת, ימי גיבוש ומפגשים משפחתיים.", "acts_lead": "בכל סדנה מרכיבים דגמים תלת־ממדיים שתוכננו והודפסו בסטודיו. כל משתתף מקבל דף, פותר ומסמן עליו כל דגם שהצליח להרכיב. הסדנה מותאמת לסוג האירוע:", "card1_t": "סדנאות לילדים וימי הולדת", "card1_p": "החוגגים והחברים פותרים יחד, וההורים מצטרפים ללא תשלום.", "card2_t": "משפחה מורחבת", "card2_p": "שלושה דורות סביב שולחן אחד, ודגם שמתאים לכל גיל.", "card3_t": "ימי גיבוש", "card3_p": "משימות פתרון בקבוצות קטנות. כצוות, מגלים מי מוביל ומי מוצא את החתיכה החסרה.", "card4_t": "סדנה אצלכם בבית", "card4_p": "בועז מגיע עם כל הציוד, כולל הקרנה למסך שלכם. מ־5 משתתפים, במרכז, בשרון, בשפלה ובירושלים.", "book_lead": "בהזמנה המקוונת שולחים הודעה ומפרטים בה את מספר המשתתפים ואת סוג האירוע (יום הולדת, יום גיבוש וכו׳), ובתשובה מתקבלת רשימת מועדים פנויים. אחרי בחירת התאריך המועדף, הוא נשמר ביומן ונקבעת שיחת תיאום.", "rec_quote": "״תודה על שיתוף הפעולה, על הכיף, הלימוד והאירוח הנדיב.״", "rec_by": "נתיבי איילון", "rec_note": "מתוך תעודת ההוקרה · נובמבר 2026", "place_lead": "הסטודיו הוא הבית של הפאזלים. כאן עומדות מדפסות התלת־ממד, וכאן כל דגם משורטט, מודפס ונבדק עד שהוא מוכן. באותו מקום נמצא גם חלל הסדנאות: חדר נוח שתוכנן במיוחד לכך, עם שולחנות שסביבם הקבוצה יושבת יחד ופותרת.", "maker_p1": "הדרך שלי התחילה בעיצוב תעשייתי, בעבודה עם מתכת ועם תבניות לייצור. שם למדתי לחשוב במידות, בקווים ובצורות.", "maker_p2": "היום אני הופך עקרונות הנדסיים למשחק. כל דגם נבנה סביב סיפור או רגע מהחיים, ומתורגם לחלקים שצריך לגלות איך הם מתחברים זה לזה.", "maker_p3": "בסדנאות אני מלווה את המשתתפים בעצמי. בשבילי זו הזדמנות להעביר הלאה את מה שלמדתי לאורך השנים, ולראות את הסיפוק על פניהם כשהדגם נסגר.", "puz_lead": "כל פאזל מתוכנן ומודפס בתלת־ממד, ואין שניים זהים: לכל אחד צורה, נושא ורמת קושי משלו. האוסף כולל דגמים דו־ממדיים ותלת־ממדיים במגוון נושאים, כך שכל משתתף, בכל גיל, מרכיב את מה שמתאים לו.", "step1_t": "רעיון", "step1_p": "כל פאזל מתחיל בשרטוט", "step2_t": "הדפסה בתלת־ממד", "step2_p": "החלקים מודפסים בסטודיו", "step3_t": "בדיקה", "step3_p": "פירוק, הרכבה ובקרת איכות", "step4_t": "לשולחן", "step4_p": "הפאזל מצטרף לסדנה!", "directions": "קומה ב׳, מעל מאפיית המשפחה ומתחם VR-FUN. עלייה במדרגות, אין מעלית"}, "images": {"img_band": "img/studio-room.webp", "img_card1": "img/o-kids.webp", "img_card2": "img/o-hands.webp", "img_card3": "img/o-team.webp", "img_card4": "img/o-family.webp", "img_maker": "img/boaz-cube.webp", "img_portrait": "img/boaz-portrait.webp", "img_shop": "img/shop-hero.webp", "img_rec": "img/rec-ayalon.webp"}, "faq": [{"q": "צריך להזמין מראש?", "a": "כן. כל הפעילויות בהזמנה מראש. הכי מהיר דרך עוזר ההזמנות: רואים מיד מועדים פנויים מהיומן של בועז, מקבלים מחיר ושומרים את המועד. לשאלות אפשר תמיד לכתוב לבועז בוואטסאפ."}, {"q": "כמה זה עולה?", "a": "{מחיר עד 10} ₪ למשתתף בקבוצה של 5 עד 10, ו־{מחיר 11-20} ₪ למשתתף בקבוצה של 11 עד 20. כיבוד ממאפיית המשפחה בתוספת {כיבוד} ₪."}, {"q": "אפשר לשלם באתר?", "a": "כן. בסוף השיחה עם עוזר ההזמנות מקבלים מחיר מדויק ומשלמים מקדמה של {מקדמה} ₪ בתשלום מאובטח: אשראי, Bit, Apple Pay או Google Pay. המועד ננעל ביומן של בועז, ואת היתרה משלמים ביום הסדנה."}, {"q": "איפה הסטודיו נמצא?", "a": "במתחם מתן, רחוב היצירה 1 בראש העין, קומה ב׳, מעל מאפיית המשפחה ומתחם VR-FUN."}, {"q": "יש מעלית?", "a": "לא. הסדנה בקומה ב׳ והעלייה במדרגות בלבד. אם קשה לכם לעלות, בועז יכול להגיע אליכם עם המזוודות."}, {"q": "בועז מגיע גם אלינו הביתה או למשרד?", "a": "כן. בסדנה אצלכם בועז מגיע עם מזוודות הפאזלים, יושבים סביב שולחן ומקרינים את הפתרונות על המסך שלכם. מחיר הנסיעה נקבע לפי המיקום. הסטודיו עצמו בראש העין, דקות מפתח תקווה, אלעד, שוהם וכפר סבא."}, {"q": "מתאים לכל הגילאים?", "a": "כן. במזוודות יש פאזלים קלים לילדים לצד פאזלים שמאתגרים מבוגרים, ובועז מתאים את המזוודה לקבוצה."}, {"q": "אפשר להגיע בסוף השבוע?", "a": "כן. בשישי בין 10:00 ל־15:00 ובמוצאי שבת בין 19:00 ל־22:00. בימי שני הסטודיו פתוח רק עד 14:00."}], "prices": {"p10": 120, "p20": 100, "food": 20, "dep": 300}, "hours": [[10, 22], [10, 14], [10, 22], [10, 22], [10, 22], [10, 15], [19, 22]], "phone": "054-227-4480", "email": "boazmatan@gmail.com"};
+const CDEF = {"text": {"hero_lead": "סדנאות פאזלים תלת־ממדיים המשלבות הרכבה אישית במסגרת קבוצתית, ומותאמות לאירועים רבי משתתפים: ימי הולדת, ימי גיבוש ומפגשים משפחתיים.", "acts_lead": "בכל סדנה מרכיבים דגמים תלת־ממדיים שתוכננו והודפסו בסטודיו. כל משתתף מקבל דף, פותר ומסמן עליו כל דגם שהצליח להרכיב. הסדנה מותאמת לסוג האירוע:", "card1_t": "סדנאות לילדים וימי הולדת", "card1_p": "החוגגים והחברים פותרים יחד, וההורים מצטרפים ללא תשלום.", "card2_t": "משפחה מורחבת", "card2_p": "שלושה דורות סביב שולחן אחד, ודגם שמתאים לכל גיל.", "card3_t": "ימי גיבוש", "card3_p": "משימות פתרון בקבוצות קטנות. כצוות, מגלים מי מוביל ומי מוצא את החתיכה החסרה.", "card4_t": "סדנה אצלכם בבית", "card4_p": "בועז מגיע עם כל הציוד, כולל הקרנה למסך שלכם. מ־5 משתתפים, במרכז, בשרון, בשפלה ובירושלים.", "book_lead": "בהזמנה המקוונת שולחים הודעה ומפרטים בה את מספר המשתתפים ואת סוג האירוע (יום הולדת, יום גיבוש וכו׳), ובתשובה מתקבלת רשימת מועדים פנויים. אחרי בחירת התאריך המועדף, הוא נשמר ביומן ונקבעת שיחת תיאום.", "rec_quote": "״תודה על שיתוף הפעולה, על הכיף, הלימוד והאירוח הנדיב.״", "rec_by": "נתיבי איילון", "rec_note": "מתוך תעודת ההוקרה · נובמבר 2026", "place_lead": "הסטודיו הוא הבית של הפאזלים. כאן עומדות מדפסות התלת־ממד, וכאן כל דגם משורטט, מודפס ונבדק עד שהוא מוכן. באותו מקום נמצא גם חלל הסדנאות: חדר נוח שתוכנן במיוחד לכך, עם שולחנות שסביבם הקבוצה יושבת יחד ופותרת.", "maker_p1": "הדרך שלי התחילה בעיצוב תעשייתי, בעבודה עם מתכת ועם תבניות לייצור. שם למדתי לחשוב במידות, בקווים ובצורות.", "maker_p2": "היום אני הופך עקרונות הנדסיים למשחק. כל דגם נבנה סביב סיפור או רגע מהחיים, ומתורגם לחלקים שצריך לגלות איך הם מתחברים זה לזה.", "maker_p3": "בסדנאות אני מלווה את המשתתפים בעצמי. בשבילי זו הזדמנות להעביר הלאה את מה שלמדתי לאורך השנים, ולראות את הסיפוק על פניהם כשהדגם נסגר.", "puz_lead": "כל פאזל מתוכנן ומודפס בתלת־ממד, ואין שניים זהים: לכל אחד צורה, נושא ורמת קושי משלו. האוסף כולל דגמים דו־ממדיים ותלת־ממדיים במגוון נושאים, כך שכל משתתף, בכל גיל, מרכיב את מה שמתאים לו.", "step1_t": "רעיון", "step1_p": "כל פאזל מתחיל בשרטוט", "step2_t": "הדפסה בתלת־ממד", "step2_p": "החלקים מודפסים בסטודיו", "step3_t": "בדיקה", "step3_p": "פירוק, הרכבה ובקרת איכות", "step4_t": "לשולחן", "step4_p": "הפאזל מצטרף לסדנה!", "directions": "קומה ב׳, מעל מאפיית המשפחה ומתחם VR-FUN. עלייה במדרגות, אין מעלית"}, "images": {"img_band": "img/studio-room.webp", "img_card1": "img/o-kids.webp", "img_card2": "img/o-hands.webp", "img_card3": "img/o-team.webp", "img_card4": "img/o-family.webp", "img_maker": "img/boaz-cube.webp", "img_portrait": "img/boaz-portrait.webp", "img_shop": "img/shop-hero.webp", "img_rec": "img/rec-ayalon.webp"}, "faq": [{"q": "צריך להזמין מראש?", "a": "כן. כל הפעילויות בהזמנה מראש. הכי מהיר דרך עוזר ההזמנות: רואים מיד מועדים פנויים מהיומן של בועז, מקבלים מחיר ושומרים את המועד. לשאלות אפשר תמיד לכתוב לבועז בוואטסאפ."}, {"q": "כמה זה עולה?", "a": "{מחיר עד 10} ₪ למשתתף בקבוצה של 5 עד 10, ו־{מחיר 11-20} ₪ למשתתף בקבוצה של 11 עד 20. כיבוד ממאפיית המשפחה בתוספת {כיבוד} ₪."}, {"q": "אפשר לשלם באתר?", "a": "כן. בסוף השיחה עם עוזר ההזמנות מקבלים מחיר מדויק ומשלמים מקדמה של {מקדמה} ₪ בתשלום מאובטח: אשראי, Bit, Apple Pay או Google Pay. המועד ננעל ביומן של בועז, ואת היתרה משלמים ביום הסדנה."}, {"q": "איפה הסטודיו נמצא?", "a": "במתחם מתן, רחוב היצירה 1 בראש העין, קומה ב׳, מעל מאפיית המשפחה ומתחם VR-FUN."}, {"q": "יש מעלית?", "a": "לא. הסדנה בקומה ב׳ והעלייה במדרגות בלבד. אם קשה לכם לעלות, בועז יכול להגיע אליכם עם המזוודות."}, {"q": "בועז מגיע גם אלינו הביתה או למשרד?", "a": "כן. בסדנה אצלכם בועז מגיע עם מזוודות הפאזלים, יושבים סביב שולחן ומקרינים את הפתרונות על המסך שלכם. מחיר הנסיעה נקבע לפי המיקום. הסטודיו עצמו בראש העין, דקות מפתח תקווה, אלעד, שוהם וכפר סבא."}, {"q": "מתאים לכל הגילאים?", "a": "כן. במזוודות יש פאזלים קלים לילדים לצד פאזלים שמאתגרים מבוגרים, ובועז מתאים את המזוודה לקבוצה."}, {"q": "אפשר להגיע בסוף השבוע?", "a": "כן. בשישי בין 10:00 ל־15:00 ובמוצאי שבת בין 19:00 ל־22:00. בימי שני הסטודיו פתוח רק עד 14:00."}], "prices": {"p10": 120, "p20": 100, "food": 20, "dep": 300}, "hours": [[10, 22], [10, 14], [10, 22], [10, 22], [10, 22], [10, 15], [19, 22]], "phone": "050-871-1961", "email": "boazmatan@gmail.com"};
 const CGROUPS = [
   ['פרטי העסק', 'מופיעים בכל האתר, בכפתורי הוואטסאפ ובקישורי החיוג.', [['phone', 'טלפון', 0, 1], ['email', 'מייל', 0, 1], ['directions', 'איך מגיעים', 1]]],
   ['עמוד הבית: פתיח וסדנאות', '', [['hero_lead', 'פתיח מתחת לכותרת הראשית', 1], ['acts_lead', 'סוגי הסדנאות: טקסט פתיחה', 1], ['card1_t', 'כרטיס 1: כותרת'], ['card1_p', 'כרטיס 1: טקסט', 1], ['card2_t', 'כרטיס 2: כותרת'], ['card2_p', 'כרטיס 2: טקסט', 1], ['card3_t', 'כרטיס 3: כותרת'], ['card3_p', 'כרטיס 3: טקסט', 1], ['card4_t', 'כרטיס 4: כותרת'], ['card4_p', 'כרטיס 4: טקסט', 1]]],
