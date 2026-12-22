@@ -432,6 +432,20 @@ footer .lg{font-size:18px}
 .qbtn.alt{color:#555;box-shadow:inset 0 0 0 1.5px #ddd}
 .qbtn.pay{background:#16201e;color:#fff;box-shadow:none;font-weight:600}
 .qbtn.pay:hover{background:#2a3634}
+.cal{flex:1 1 100%;max-width:340px;margin-inline:auto;background:#fff;border-radius:16px;padding:10px 10px 6px;box-shadow:inset 0 0 0 1.5px #e4ddd3}
+.cal-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+.cal-h b{font-size:15px;font-weight:600;color:#16201e}
+.cal-nav{width:36px;height:36px;border:0;border-radius:50%;background:#f1ece5;color:var(--wa-d);font-size:22px;line-height:1;cursor:pointer;display:grid;place-items:center}
+.cal-nav:hover{background:#e9f8f1}.cal-nav[disabled]{opacity:.3;cursor:default;background:#f1ece5}
+.cal-g{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;text-align:center}
+.cal-w{font-size:12px;color:#8a8f93;padding:2px 0 4px}
+.cal-d{height:34px;border:0;border-radius:10px;font-size:14px;display:grid;place-items:center;font-variant-numeric:tabular-nums}
+button.cal-d{background:#e9f8f1;color:var(--wa-d);font-weight:600;cursor:pointer;box-shadow:inset 0 0 0 1.5px #cfe9de}
+button.cal-d:hover{background:var(--wa-d);color:#fff}
+.cal-d.off{color:#c3c0bb}
+.cal-nav:focus-visible,button.cal-d:focus-visible{outline:2px solid var(--wa-d);outline-offset:2px}
+.cal-f{margin:6px 0 0;font-size:12px;color:#8a8f93;text-align:center}
+.qr:has(.cal){max-height:none}
 .chat{position:relative}
 .msg.ok{border-inline-start:4px solid #25d366;background:#f3fff6}
 .paysheet{position:absolute;inset:auto 0 0;z-index:6;background:#fff;color:#111;border-radius:22px 22px 0 0;padding:20px 18px 18px;display:grid;gap:14px;box-shadow:0 -20px 60px -10px rgba(0,0,0,.35);animation:sheetUp .45s var(--ease) both}
@@ -2009,6 +2023,30 @@ const calLink = () => {
   const loc = st.k === 'home' ? 'אצל המזמינים' : 'מתחם מתן, היצירה 1, קומה ב׳, ראש העין';
   return 'https://calendar.google.com/calendar/render?action=TEMPLATE&ctz=Asia/Jerusalem&text=' + encodeURIComponent('סדנת פאזלים · BO AZ DESIGN') + '&dates=' + a + '/' + b + '&location=' + encodeURIComponent(loc) + '&details=' + encodeURIComponent(`הזמנה ${st.id} · ${st.n} משתתפים`);
 };
+/* month calendar for picking a day: free days are buttons, the rest greyed out; browse months back and forth */
+const MONTHS = ['ינואר', 'פברואר', 'מרץ', 'אפריל', 'מאי', 'יוני', 'יולי', 'אוגוסט', 'ספטמבר', 'אוקטובר', 'נובמבר', 'דצמבר'];
+const calendar = (at, on) => {
+  const free = new Map(st.free.map(d => [d.date, d])), first = st.free[0], last = st.free[st.free.length - 1];
+  const t = new Date(), lo = [t.getFullYear(), t.getMonth() + 1], hi = [last.y, last.m];
+  const idx = ([y, m]) => y * 12 + m;
+  let cur = at || [first.y, first.m];
+  const draw = () => {
+    const [y, m] = cur, start = new Date(y, m - 1, 1).getDay(), n = new Date(y, m, 0).getDate();
+    const cnt = st.free.filter(d => d.y === y && d.m === m).length;
+    let h = `<div class="cal" role="group" aria-label="בחירת תאריך"><div class="cal-h"><button type="button" class="cal-nav" data-go="-1" aria-label="לחודש הקודם"${idx(cur) <= idx(lo) ? ' disabled' : ''}>›</button><b>${MONTHS[m - 1]} ${y}</b><button type="button" class="cal-nav" data-go="1" aria-label="לחודש הבא"${idx(cur) >= idx(hi) ? ' disabled' : ''}>‹</button></div><div class="cal-g">`;
+    h += ['א', 'ב', 'ג', 'ד', 'ה', 'ו', 'ש'].map(x => `<span class="cal-w">${x}</span>`).join('') + '<span></span>'.repeat(start);
+    for (let d = 1; d <= n; d++) { const k = `${y}-${pad(m)}-${pad(d)}`, f = free.get(k); h += f ? `<button type="button" class="cal-d" data-k="${k}" aria-label="${f.label}, ${f.times.length} שעות פנויות">${d}</button>` : `<span class="cal-d off">${d}</span>`; }
+    h += `</div><p class="cal-f">${cnt ? `${cnt} ימים פנויים בחודש הזה` : 'אין ימים פנויים בחודש הזה'}</p></div>`;
+    qr.innerHTML = h;
+  };
+  qr.onclick = e => {
+    const b = e.target.closest('button'); if (!b || !qr.querySelector('.cal') || busy) return;
+    if (b.dataset.go) { const v = idx(cur) + Number(b.dataset.go) - 1; cur = [Math.floor(v / 12), v % 12 + 1]; draw(); return; }
+    const o = free.get(b.dataset.k); if (!o) return;
+    qr.onclick = null; qr.innerHTML = ''; closeInput(); bubble(log, o.label, 'me'); on(o);
+  };
+  draw();
+};
 const flow = {
   async start(pre) {
     run++; st = {}; log.innerHTML = ''; qr.innerHTML = ''; closeInput(); chat.querySelector('.paysheet')?.remove();
@@ -2043,22 +2081,21 @@ const flow = {
     await say('בודק ביומן של בועז…');
     if (BKS) {
       let j;
-      try { j = await bk('?days=45'); } catch (e) { await say(e.message + '\nאפשר גם לקבוע ישירות מול בועז:'); qr.innerHTML = waBtn('וואטסאפ לבועז', 'היי בועז, רציתי לקבוע סדנה'); return; }
+      try { j = await bk('?days=180'); } catch (e) { await say(e.message + '\nאפשר גם לקבוע ישירות מול בועז:'); qr.innerHTML = waBtn('וואטסאפ לבועז', 'היי בועז, רציתי לקבוע סדנה'); return; }
       DEP = Number(j.deposit) || DEP; st.free = j.days.map(dayOf);
       if (!st.free.length) { await say('בשבועות הקרובים היומן מלא. כתבו לבועז ונמצא מועד.'); qr.innerHTML = waBtn('וואטסאפ לבועז', 'היי בועז, רציתי לקבוע סדנה'); return; }
       return flow.days(0);
     }
     await say('אלה הימים הקרובים שיש בהם מקום פנוי. מה מתאים?'); setQ(nextDays().map(d => ({...d, disabled: d.n % 5 === 0})), o => { st.day = o.label; st.d = o; flow.time(o); });
   },
-  async days(off) {
-    await say(off ? 'ועוד ימים פנויים:' : 'אלה הימים הקרובים שיש בהם מקום פנוי. מה מתאים?');
-    const list = st.free.slice(off, off + 8);
-    setQ(list.concat(st.free.length > off + 8 ? [{label: 'תאריכים נוספים', alt: true, more: true}] : []), o => o.more ? flow.days(off + 8) : (st.day = o.label, st.d = o, flow.time(o)));
+  async days(back) {
+    await say(back ? 'בחרו יום אחר בלוח:' : 'בחרו יום בלוח. הימים המודגשים פנויים, ואפשר לדפדף בין החודשים.');
+    calendar(st.d ? [st.d.y, st.d.m] : null, o => { st.day = o.label; st.d = o; flow.time(o); });
   },
   async time(d) {
     if (BKS) {
       await say(`השעות הפנויות ב${d.label.startsWith('מוצ') ? '' : 'יום '}${d.label}:\n(סדנה נמשכת שעתיים)`);
-      return setQ(d.times.concat([{label: 'יום אחר', alt: true, back: true}]), o => o.back ? flow.days(0) : (st.time = o.label, flow.food()));
+      return setQ(d.times.concat([{label: 'יום אחר', alt: true, back: true}]), o => o.back ? flow.days(1) : (st.time = o.label, flow.food()));
     }
     await say(`השעות הפנויות ב${d.label.startsWith('מוצ') ? '' : 'יום '}${d.label}:`);
     setQ(SLOTS[d.key].map((s, i) => ({label: s, disabled: (d.n + i) % 3 === 0 && SLOTS[d.key].length > 1})).concat([{label: 'תאריך אחר', alt: true, back: true}]), o => o.back ? flow.date() : (st.time = o.label, flow.food()));
